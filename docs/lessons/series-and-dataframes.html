@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Series and DataFrames | LearnFromRiyan</title>
+<meta name="description" content="Tables with names for the rows and columns: the heart of pandas.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%230b6238'/%3E%3Cpath d='M9 8h14M9 16h14M9 24h9' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fontsource/marcellus@5.3.1/files/marcellus-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>@view-transition { navigation: auto; }</style>
+<script>(function (page) {
+  function saved(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+  function prefers(what) { return matchMedia("(prefers-" + what + ")").matches; }
+  var themes = { emerald: "dark", gold: "dark", frost: "light" }, look = saved("pylearner-theme");
+  look = { dark: "emerald", light: "frost" }[look] || look;
+  if (!themes.hasOwnProperty(look)) look = prefers("color-scheme: dark") ? "emerald" : "frost";
+  page.look = look; page.theme = themes[look];
+  if (saved("pylearner-menu") === "closed") page.menu = "closed";
+  try {
+    var seen = +localStorage.getItem("pylearner-seen");
+    localStorage.setItem("pylearner-seen", Date.now());
+    if (Date.now() - seen > 1800000 && !prefers("reduced-motion: reduce")) page.splash = "on";
+  } catch (e) { /* without a memory it would play on every page */ }
+})(document.documentElement.dataset);</script>
+<link rel="stylesheet" href="../style.css">
+<script src="../app.js" defer></script><script src="../python.js" defer></script><script src="../code.js" defer></script><script src="../motion.js" defer></script>
+</head>
+<body data-root="../" data-kind="lesson" data-key="9.4" data-url="lessons/series-and-dataframes.html" data-exercises="3" data-questions="3" data-word="lesson">
+<a class="skip" href="#main">Skip to the page</a>
+<div class="splash" aria-hidden="true"><div class="half"><b><span>LearnFromRiyan</span><i style="--n:0;top:0.0%"></i><i style="--n:1;top:16.6%"></i><i style="--n:2;top:33.2%"></i></b></div><div class="half"><b><span>LearnFromRiyan</span><i style="--n:3;top:49.8%"></i><i style="--n:4;top:66.4%"></i><i style="--n:5;top:83.0%"></i></b></div></div>
+<div class="glow" aria-hidden="true"><i></i><i></i><i></i></div>
+<header class="top">
+<button type="button" id="menu" aria-expanded="false" aria-controls="side"><span class="bars" aria-hidden="true"></span><span class="word">Menu</span></button>
+<a class="brand" href="../index.html">LearnFromRiyan</a>
+<button type="button" class="open-search">Search</button>
+<div class="themes"><button type="button" id="theme" aria-expanded="false" aria-controls="theme-list">Theme</button>
+<div id="theme-list" role="group" aria-label="Theme" hidden><button type="button" data-look="emerald" aria-pressed="false"><i class="swatch" aria-hidden="true"></i>Emerald</button><button type="button" data-look="gold" aria-pressed="false"><i class="swatch" aria-hidden="true"></i>Black and gold</button><button type="button" data-look="frost" aria-pressed="false"><i class="swatch" aria-hidden="true"></i>Frosted glass</button></div></div>
+</header>
+<div class="shell">
+<nav id="side" aria-label="Course"><details class="group" data-group="module-1"><summary>1. Basics<span class="tally"></span></summary><ul><li><a href="../lessons/setting-up-and-running-python.html" data-lesson="1.1">1.1 Setting up and running Python</a></li><li><a href="../lessons/your-first-program.html" data-lesson="1.2">1.2 Your first program</a></li><li><a href="../lessons/reading-error-messages.html" data-lesson="1.3">1.3 Reading error messages</a></li><li><a href="../lessons/variables.html" data-lesson="1.4">1.4 Variables</a></li><li><a href="../lessons/numbers-and-arithmetic.html" data-lesson="1.5">1.5 Numbers and arithmetic</a></li><li><a href="../lessons/strings.html" data-lesson="1.6">1.6 Strings</a></li><li><a href="../lessons/indexing-and-slicing.html" data-lesson="1.7">1.7 Indexing and slicing</a></li><li><a href="../lessons/string-methods.html" data-lesson="1.8">1.8 String methods</a></li><li><a href="../lessons/f-strings.html" data-lesson="1.9">1.9 Formatting with f-strings</a></li><li><a href="../lessons/input-and-converting-types.html" data-lesson="1.10">1.10 Input and converting types</a></li><li><a href="../lessons/true-false-and-comparisons.html" data-lesson="1.11">1.11 True, False and comparisons</a></li></ul></details><details class="group" data-group="module-2"><summary>2. Control flow and functions<span class="tally"></span></summary><ul><li><a href="../lessons/making-decisions-with-if.html" data-lesson="2.1">2.1 Making decisions with if</a></li><li><a href="../lessons/repeating-with-while.html" data-lesson="2.2">2.2 Repeating with while</a></li><li><a href="../lessons/repeating-with-for.html" data-lesson="2.3">2.3 Repeating with for</a></li><li><a href="../lessons/controlling-loops.html" data-lesson="2.4">2.4 Controlling loops</a></li><li><a href="../lessons/choosing-with-match.html" data-lesson="2.5">2.5 Choosing with match</a></li><li><a href="../lessons/using-ready-made-code.html" data-lesson="2.6">2.6 Using ready-made code</a></li><li><a href="../lessons/writing-functions.html" data-lesson="2.7">2.7 Writing functions</a></li><li><a href="../lessons/return-values.html" data-lesson="2.8">2.8 Return values</a></li><li><a href="../lessons/default-and-keyword-arguments.html" data-lesson="2.9">2.9 Default and keyword arguments</a></li><li><a href="../lessons/scope-and-the-call-stack.html" data-lesson="2.10">2.10 Scope and the call stack</a></li><li><a href="../lessons/breaking-a-problem-into-functions.html" data-lesson="2.11">2.11 Breaking a problem into functions</a></li><li><a href="../lessons/recursion-a-first-look.html" data-lesson="2.12">2.12 Recursion, a first look</a></li></ul></details><details class="group" data-group="module-3"><summary>3. Data structures and comprehensions<span class="tally"></span></summary><ul><li><a href="../lessons/lists.html" data-lesson="3.1">3.1 Lists</a></li><li><a href="../lessons/list-methods.html" data-lesson="3.2">3.2 List methods</a></li><li><a href="../lessons/looping-over-collections.html" data-lesson="3.3">3.3 Looping over collections</a></li><li><a href="../lessons/tuples-and-unpacking.html" data-lesson="3.4">3.4 Tuples and unpacking</a></li><li><a href="../lessons/dictionaries.html" data-lesson="3.5">3.5 Dictionaries</a></li><li><a href="../lessons/references-and-copying.html" data-lesson="3.6">3.6 References and copying</a></li><li><a href="../lessons/sets.html" data-lesson="3.7">3.7 Sets</a></li><li><a href="../lessons/nested-data.html" data-lesson="3.8">3.8 Nested data</a></li><li><a href="../lessons/comprehensions.html" data-lesson="3.9">3.9 Comprehensions</a></li><li><a href="../lessons/functions-as-values.html" data-lesson="3.10">3.10 Functions as values</a></li><li><a href="../lessons/flexible-arguments.html" data-lesson="3.11">3.11 Flexible arguments</a></li><li><a href="../lessons/matching-the-shape-of-data.html" data-lesson="3.12">3.12 Matching the shape of data</a></li></ul></details><details class="group" data-group="module-4"><summary>4. Files, errors, modules and packages<span class="tally"></span></summary><ul><li><a href="../lessons/handling-exceptions.html" data-lesson="4.1">4.1 Handling exceptions</a></li><li><a href="../lessons/raising-exceptions.html" data-lesson="4.2">4.2 Raising exceptions</a></li><li><a href="../lessons/reading-and-writing-text-files.html" data-lesson="4.3">4.3 Reading and writing text files</a></li><li><a href="../lessons/paths-and-folders.html" data-lesson="4.4">4.4 Paths and folders</a></li><li><a href="../lessons/text-unicode-and-bytes.html" data-lesson="4.5">4.5 Text, Unicode and bytes</a></li><li><a href="../lessons/csv-files.html" data-lesson="4.6">4.6 CSV files</a></li><li><a href="../lessons/json-data.html" data-lesson="4.7">4.7 JSON data</a></li><li><a href="../lessons/writing-your-own-modules.html" data-lesson="4.8">4.8 Writing your own modules</a></li><li><a href="../lessons/packages.html" data-lesson="4.9">4.9 Packages</a></li><li><a href="../lessons/virtual-environments.html" data-lesson="4.10">4.10 Virtual environments and installing packages</a></li><li><a href="../lessons/laying-out-a-project.html" data-lesson="4.11">4.11 Laying out a project</a></li><li><a href="../lessons/command-line-programs.html" data-lesson="4.12">4.12 Command-line programs</a></li></ul></details><details class="group" data-group="module-5"><summary>5. Object-oriented Python<span class="tally"></span></summary><ul><li><a href="../lessons/classes-and-objects.html" data-lesson="5.1">5.1 Classes and objects</a></li><li><a href="../lessons/methods-and-attributes.html" data-lesson="5.2">5.2 Methods and attributes</a></li><li><a href="../lessons/printing-and-comparing-objects.html" data-lesson="5.3">5.3 Printing and comparing objects</a></li><li><a href="../lessons/properties.html" data-lesson="5.4">5.4 Properties</a></li><li><a href="../lessons/class-methods-and-static-methods.html" data-lesson="5.5">5.5 Class methods and static methods</a></li><li><a href="../lessons/inheritance.html" data-lesson="5.6">5.6 Inheritance</a></li><li><a href="../lessons/composition.html" data-lesson="5.7">5.7 Composition</a></li><li><a href="../lessons/making-objects-feel-built-in.html" data-lesson="5.8">5.8 Making objects feel built in</a></li><li><a href="../lessons/type-hints-the-basics.html" data-lesson="5.9">5.9 Type hints, the basics</a></li><li><a href="../lessons/data-classes.html" data-lesson="5.10">5.10 Data classes</a></li><li><a href="../lessons/enumerations.html" data-lesson="5.11">5.11 Enumerations</a></li><li><a href="../lessons/your-own-exceptions.html" data-lesson="5.12">5.12 Your own exceptions</a></li><li><a href="../lessons/interfaces.html" data-lesson="5.13">5.13 Interfaces</a></li></ul></details><details class="group" data-group="module-6"><summary>6. Advanced Python<span class="tally"></span></summary><ul><li><a href="../lessons/iterators.html" data-lesson="6.1">6.1 Iterators</a></li><li><a href="../lessons/generators.html" data-lesson="6.2">6.2 Generators</a></li><li><a href="../lessons/generator-expressions-and-itertools.html" data-lesson="6.3">6.3 Generator expressions and itertools</a></li><li><a href="../lessons/closures.html" data-lesson="6.4">6.4 Closures</a></li><li><a href="../lessons/decorators.html" data-lesson="6.5">6.5 Decorators</a></li><li><a href="../lessons/decorators-with-arguments-and-functools.html" data-lesson="6.6">6.6 Decorators with arguments, and functools</a></li><li><a href="../lessons/context-managers.html" data-lesson="6.7">6.7 Context managers</a></li><li><a href="../lessons/type-hints-in-depth.html" data-lesson="6.8">6.8 Type hints in depth</a></li><li><a href="../lessons/attribute-lookup-and-descriptors.html" data-lesson="6.9">6.9 Attribute lookup and descriptors</a></li><li><a href="../lessons/metaclasses-and-class-creation.html" data-lesson="6.10">6.10 Metaclasses and how classes are made</a></li><li><a href="../lessons/how-python-runs-your-code.html" data-lesson="6.11">6.11 How Python runs your code</a></li><li><a href="../lessons/concurrency-choosing-a-tool.html" data-lesson="6.12">6.12 Doing several things at once: choosing a tool</a></li><li><a href="../lessons/threads-and-processes.html" data-lesson="6.13">6.13 Threads and processes</a></li><li><a href="../lessons/async-programming.html" data-lesson="6.14">6.14 Async programming</a></li></ul></details><details class="group" data-group="module-7"><summary>7. Standard library, testing and clean code<span class="tally"></span></summary><ul><li><a href="../lessons/regular-expressions.html" data-lesson="7.1">7.1 Regular expressions</a></li><li><a href="../lessons/dates-and-times.html" data-lesson="7.2">7.2 Dates and times</a></li><li><a href="../lessons/the-collections-module.html" data-lesson="7.3">7.3 The collections module</a></li><li><a href="../lessons/numbers-done-right.html" data-lesson="7.4">7.4 Numbers done right</a></li><li><a href="../lessons/databases-with-sqlite.html" data-lesson="7.5">7.5 Databases with SQLite</a></li><li><a href="../lessons/getting-data-from-the-web.html" data-lesson="7.6">7.6 Getting data from the web</a></li><li><a href="../lessons/logging.html" data-lesson="7.7">7.7 Logging</a></li><li><a href="../lessons/debugging.html" data-lesson="7.8">7.8 Debugging</a></li><li><a href="../lessons/testing-with-pytest.html" data-lesson="7.9">7.9 Testing with pytest</a></li><li><a href="../lessons/better-tests.html" data-lesson="7.10">7.10 Better tests</a></li><li><a href="../lessons/measuring-and-improving-speed.html" data-lesson="7.11">7.11 Measuring and improving speed</a></li><li><a href="../lessons/clean-code.html" data-lesson="7.12">7.12 Clean code</a></li><li><a href="../lessons/designing-larger-programs.html" data-lesson="7.13">7.13 Designing larger programs</a></li><li><a href="../lessons/version-control-with-git.html" data-lesson="7.14">7.14 Version control with Git</a></li></ul></details><details class="group" data-group="module-8"><summary>8. Algorithms and data structures<span class="tally"></span></summary><ul><li><a href="../lessons/big-o.html" data-lesson="8.1">8.1 Big O</a></li><li><a href="../lessons/searching.html" data-lesson="8.2">8.2 Searching</a></li><li><a href="../lessons/simple-sorts.html" data-lesson="8.3">8.3 Simple sorts</a></li><li><a href="../lessons/fast-sorts.html" data-lesson="8.4">8.4 Fast sorts</a></li><li><a href="../lessons/stacks-and-queues.html" data-lesson="8.5">8.5 Stacks and queues</a></li><li><a href="../lessons/linked-lists.html" data-lesson="8.6">8.6 Linked lists</a></li><li><a href="../lessons/hash-tables.html" data-lesson="8.7">8.7 Hash tables</a></li><li><a href="../lessons/recursion-in-depth.html" data-lesson="8.8">8.8 Recursion in depth and backtracking</a></li><li><a href="../lessons/trees.html" data-lesson="8.9">8.9 Trees</a></li><li><a href="../lessons/heaps-and-priority-queues.html" data-lesson="8.10">8.10 Heaps and priority queues</a></li><li><a href="../lessons/graphs.html" data-lesson="8.11">8.11 Graphs</a></li><li><a href="../lessons/shortest-paths.html" data-lesson="8.12">8.12 Shortest paths</a></li><li><a href="../lessons/dynamic-programming.html" data-lesson="8.13">8.13 Dynamic programming</a></li></ul></details><details class="group" data-group="module-9" open><summary>9. Data, charts, machine learning and language<span class="tally"></span></summary><ul><li><a href="../lessons/numpy-arrays.html" data-lesson="9.1">9.1 NumPy arrays</a></li><li><a href="../lessons/selecting-from-arrays.html" data-lesson="9.2">9.2 Selecting from arrays</a></li><li><a href="../lessons/array-maths-and-broadcasting.html" data-lesson="9.3">9.3 Array maths and broadcasting</a></li><li><a href="../lessons/series-and-dataframes.html" data-lesson="9.4" aria-current=page>9.4 Series and DataFrames</a><ul><li><a href="#what-it-is-and-when-to-use-it">What it is and when to use it</a></li><li><a href="#the-syntax">The syntax</a></li><li><a href="#examples">Examples</a></li><li><a href="#common-mistakes">Common mistakes</a></li><li><a href="#exercises">Exercises</a></li><li><a href="#quiz">Quiz</a></li></ul></li><li><a href="../lessons/loading-and-selecting-data.html" data-lesson="9.5">9.5 Loading and selecting data</a></li><li><a href="../lessons/cleaning-data.html" data-lesson="9.6">9.6 Cleaning data</a></li><li><a href="../lessons/grouping-and-summarising.html" data-lesson="9.7">9.7 Grouping and summarising</a></li><li><a href="../lessons/joining-and-reshaping.html" data-lesson="9.8">9.8 Joining and reshaping</a></li><li><a href="../lessons/dates-in-pandas.html" data-lesson="9.9">9.9 Dates in pandas</a></li><li><a href="../lessons/charts-with-matplotlib.html" data-lesson="9.10">9.10 Charts with Matplotlib</a></li><li><a href="../lessons/charts-that-explain.html" data-lesson="9.11">9.11 Charts that explain</a></li><li><a href="../lessons/statistics-for-data-work.html" data-lesson="9.12">9.12 Statistics for data work</a></li><li><a href="../lessons/machine-learning-predicting-numbers.html" data-lesson="9.13">9.13 Machine learning: predicting numbers</a></li><li><a href="../lessons/machine-learning-predicting-categories.html" data-lesson="9.14">9.14 Machine learning: predicting categories</a></li><li><a href="../lessons/machine-learning-a-full-workflow.html" data-lesson="9.15">9.15 Machine learning: a full workflow</a></li><li><a href="../lessons/working-with-language.html" data-lesson="9.16">9.16 Working with language</a></li></ul></details><details class="group" data-group="module-10"><summary>10. Web development<span class="tally"></span></summary><ul><li><a href="../lessons/how-the-web-works.html" data-lesson="10.1">10.1 How the web works</a></li><li><a href="../lessons/flask-your-first-app.html" data-lesson="10.2">10.2 Flask: your first app</a></li><li><a href="../lessons/flask-templates-and-forms.html" data-lesson="10.3">10.3 Flask: templates and forms</a></li><li><a href="../lessons/flask-storing-data.html" data-lesson="10.4">10.4 Flask: storing data</a></li><li><a href="../lessons/flask-users-and-security.html" data-lesson="10.5">10.5 Flask: users and security</a></li><li><a href="../lessons/flask-structure-and-tests.html" data-lesson="10.6">10.6 Flask: structure and tests</a></li><li><a href="../lessons/fastapi-your-first-api.html" data-lesson="10.7">10.7 FastAPI: your first API</a></li><li><a href="../lessons/fastapi-validating-data.html" data-lesson="10.8">10.8 FastAPI: validating data</a></li><li><a href="../lessons/fastapi-dependencies-and-databases.html" data-lesson="10.9">10.9 FastAPI: dependencies and databases</a></li><li><a href="../lessons/fastapi-security-and-tests.html" data-lesson="10.10">10.10 FastAPI: security and tests</a></li><li><a href="../lessons/django-your-first-project.html" data-lesson="10.11">10.11 Django: your first project</a></li><li><a href="../lessons/django-models-and-admin.html" data-lesson="10.12">10.12 Django: models and admin</a></li><li><a href="../lessons/django-templates-and-forms.html" data-lesson="10.13">10.13 Django: templates and forms</a></li><li><a href="../lessons/django-users-and-tests.html" data-lesson="10.14">10.14 Django: users and tests</a></li><li><a href="../lessons/putting-a-site-online.html" data-lesson="10.15">10.15 Putting a site online</a></li></ul></details><details class="group" data-group="module-11"><summary>11. Specialist guides<span class="tally"></span></summary><ul><li><a href="../lessons/tkinter.html" data-lesson="11.1">11.1 Desktop apps with Tkinter</a></li><li><a href="../lessons/pygame.html" data-lesson="11.2">11.2 Games with Pygame</a></li><li><a href="../lessons/kivy.html" data-lesson="11.3">11.3 Touch and mobile apps with Kivy</a></li><li><a href="../lessons/office-files-and-email.html" data-lesson="11.4">11.4 Office files and email</a></li><li><a href="../lessons/images.html" data-lesson="11.5">11.5 Working with images</a></li><li><a href="../lessons/sockets.html" data-lesson="11.6">11.6 Network programming with sockets</a></li><li><a href="../lessons/scipy-and-sympy.html" data-lesson="11.7">11.7 Science maths with SciPy and SymPy</a></li><li><a href="../lessons/simulation.html" data-lesson="11.8">11.8 Simulation and complex systems</a></li><li><a href="../lessons/sound-and-signals.html" data-lesson="11.9">11.9 Sound and signals</a></li><li><a href="../lessons/maps.html" data-lesson="11.10">11.10 Maps and geographic data</a></li><li><a href="../lessons/biology.html" data-lesson="11.11">11.11 Biology with Biopython</a></li><li><a href="../lessons/gpu-computing.html" data-lesson="11.12">11.12 GPU computing with PyOpenCL</a></li><li><a href="../lessons/pyramid-and-tornado.html" data-lesson="11.13">11.13 Other web frameworks: Pyramid and Tornado</a></li></ul></details><details class="group" data-group="module-12"><summary>12. Projects<span class="tally"></span></summary><ul><li><a href="../lessons/number-guessing-game.html" data-lesson="12.1">12.1 Number guessing game</a></li><li><a href="../lessons/tip-and-bill-splitter.html" data-lesson="12.2">12.2 Tip and bill splitter</a></li><li><a href="../lessons/hangman.html" data-lesson="12.3">12.3 Hangman</a></li><li><a href="../lessons/quiz-game.html" data-lesson="12.4">12.4 Quiz game</a></li><li><a href="../lessons/secret-messages.html" data-lesson="12.5">12.5 Secret messages</a></li><li><a href="../lessons/expense-tracker.html" data-lesson="12.6">12.6 Expense tracker</a></li><li><a href="../lessons/to-do-command-line.html" data-lesson="12.7">12.7 To-do list for the command line</a></li><li><a href="../lessons/text-adventure.html" data-lesson="12.8">12.8 Text adventure</a></li><li><a href="../lessons/contact-book.html" data-lesson="12.9">12.9 Contact book with a database</a></li><li><a href="../lessons/log-analyser.html" data-lesson="12.10">12.10 Log file analyser</a></li><li><a href="../lessons/unbeatable-tic-tac-toe.html" data-lesson="12.11">12.11 Unbeatable tic-tac-toe</a></li><li><a href="../lessons/maze-maker.html" data-lesson="12.12">12.12 Maze maker and solver</a></li><li><a href="../lessons/sales-report.html" data-lesson="12.13">12.13 Sales data report</a></li><li><a href="../lessons/spam-filter.html" data-lesson="12.14">12.14 Spam filter</a></li><li><a href="../lessons/small-language.html" data-lesson="12.15">12.15 A small programming language</a></li><li><a href="../lessons/static-site-generator.html" data-lesson="12.16">12.16 Static site generator</a></li><li><a href="../lessons/blog-with-flask.html" data-lesson="12.17">12.17 A blog with Flask</a></li><li><a href="../lessons/task-api-with-fastapi.html" data-lesson="12.18">12.18 A task API with FastAPI</a></li><li><a href="../lessons/library-with-django.html" data-lesson="12.19">12.19 Library catalogue with Django</a></li></ul></details><details class="group" data-group="how-to"><summary>How do I…<span class="tally"></span></summary><ul><li><a href="../how-to/average-per-group.html">calculate an average per group?</a></li><li><a href="../how-to/calculate-days-between-two-dates.html">calculate the days between two dates?</a></li><li><a href="../how-to/check-if-a-file-exists.html">check if a file exists?</a></li><li><a href="../how-to/check-the-type-of-a-value.html">check the type of a value?</a></li><li><a href="../how-to/copy-a-list-or-dictionary.html">copy a list or dictionary?</a></li><li><a href="../how-to/copy-move-or-delete-a-file.html">copy, move or delete a file?</a></li><li><a href="../how-to/count-the-words-in-a-text.html">count the words in a text?</a></li><li><a href="../how-to/find-the-most-common-item.html">count things and find the most common one?</a></li><li><a href="../how-to/deal-with-missing-values.html">deal with missing values in a table?</a></li><li><a href="../how-to/do-several-things-at-once.html">do several slow things at the same time?</a></li><li><a href="../how-to/download-a-file.html">download a file from the web?</a></li><li><a href="../how-to/find-all-numbers-in-a-text.html">find all the numbers in a text?</a></li><li><a href="../how-to/find-the-largest-items.html">find the largest few items?</a></li><li><a href="../how-to/find-the-position-of-an-item.html">find the position of an item?</a></li><li><a href="../how-to/find-similar-words.html">find words that are nearly the same?</a></li><li><a href="../how-to/flatten-a-nested-list.html">flatten a list of lists?</a></li><li><a href="../how-to/install-a-package.html">install a package?</a></li><li><a href="../how-to/remember-results.html">keep a function from doing the same work twice?</a></li><li><a href="../how-to/read-a-setting-from-the-environment.html">keep a password or key out of my code?</a></li><li><a href="../how-to/ask-until-the-answer-is-valid.html">keep asking until the answer is valid?</a></li><li><a href="../how-to/filter-a-list.html">keep only some items of a list?</a></li><li><a href="../how-to/line-up-text-in-columns.html">line up text in columns?</a></li><li><a href="../how-to/list-all-files-in-a-folder.html">list all the files in a folder?</a></li><li><a href="../how-to/make-a-bar-chart.html">make a bar chart?</a></li><li><a href="../how-to/make-a-random-choice.html">make a random choice?</a></li><li><a href="../how-to/make-a-safe-password.html">make a safe password or a random code?</a></li><li><a href="../how-to/zip-and-unzip-files.html">make or open a zip file?</a></li><li><a href="../how-to/print-an-object-nicely.html">make print show something useful for my object?</a></li><li><a href="../how-to/measure-how-long-something-takes.html">measure how long something takes?</a></li><li><a href="../how-to/merge-two-dictionaries.html">merge two dictionaries?</a></li><li><a href="../how-to/print-without-a-new-line.html">print without starting a new line?</a></li><li><a href="../how-to/read-a-csv-file.html">read a CSV file?</a></li><li><a href="../how-to/read-a-file.html">read a text file?</a></li><li><a href="../how-to/read-an-excel-file.html">read an Excel file?</a></li><li><a href="../how-to/read-and-write-json.html">read and write JSON?</a></li><li><a href="../how-to/remove-an-item-from-a-list.html">remove an item from a list or a dictionary?</a></li><li><a href="../how-to/remove-duplicates-from-a-list.html">remove duplicates from a list?</a></li><li><a href="../how-to/rename-many-files.html">rename many files at once?</a></li><li><a href="../how-to/repeat-something-n-times.html">repeat something a number of times?</a></li><li><a href="../how-to/replace-text-in-a-file.html">replace text in a file?</a></li><li><a href="../how-to/reverse-a-list-or-text.html">reverse a list or a text?</a></li><li><a href="../how-to/round-a-number.html">round a number?</a></li><li><a href="../how-to/run-a-python-file.html">run a Python file?</a></li><li><a href="../how-to/save-objects-to-a-file.html">save my own objects to a file?</a></li><li><a href="../how-to/send-an-email.html">send an email?</a></li><li><a href="../how-to/send-data-to-an-api.html">send data to an API?</a></li><li><a href="../how-to/share-a-folder-on-your-network.html">share a folder on my network?</a></li><li><a href="../how-to/show-the-date-and-time.html">show today&#x27;s date and the time?</a></li><li><a href="../how-to/sort-a-dictionary-by-value.html">sort a dictionary by its values?</a></li><li><a href="../how-to/sort-a-list-of-dictionaries.html">sort a list of dictionaries?</a></li><li><a href="../how-to/sort-a-list-of-objects.html">sort a list of my own objects?</a></li><li><a href="../how-to/sort-a-list.html">sort a list?</a></li><li><a href="../how-to/split-a-list-into-chunks.html">split a list into chunks?</a></li><li><a href="../how-to/split-a-text-at-several-signs.html">split a text at several different signs?</a></li><li><a href="../how-to/run-another-program.html">start another program from Python?</a></li><li><a href="../how-to/stop-a-program.html">stop a program early?</a></li><li><a href="../how-to/swap-two-variables.html">swap two variables?</a></li><li><a href="../how-to/join-a-list-into-text.html">turn a list into text?</a></li><li><a href="../how-to/turn-text-into-a-number.html">turn text into a number?</a></li><li><a href="../how-to/write-to-a-file.html">write to a file?</a></li></ul></details><details class="group" data-group="syntax"><summary>Syntax reference<span class="tally"></span></summary><ul><li><a href="../syntax/values-and-operators.html">Values and operators</a></li><li><a href="../syntax/strings.html">Strings</a></li><li><a href="../syntax/control-flow.html">Control flow</a></li><li><a href="../syntax/functions.html">Functions</a></li><li><a href="../syntax/collections.html">Lists, tuples, dictionaries and sets</a></li><li><a href="../syntax/files-and-errors.html">Files and errors</a></li><li><a href="../syntax/classes.html">Classes</a></li><li><a href="../syntax/advanced-features.html">Advanced features</a></li></ul></details><a class="single" href="../progress.html">Your progress</a></nav>
+<main id="main" class="lesson">
+<h1>Series and DataFrames</h1>
+<p class="lead">Tables with names for the rows and columns: the heart of pandas.</p>
+<p class="facts">Lesson 9.4, in Data, charts, machine learning and language.
+ You should already know NumPy arrays (lesson 9.1) and dictionaries (lesson 3.5).
+</p>
+<h2 id="what-it-is-and-when-to-use-it">What it is and when to use it</h2>
+<p>NumPy knows numbers and positions. But your data has names: columns called “price” and “city”, rows with a date. And some columns are text, others are numbers. <strong>pandas</strong> is made for that. It’s like a spreadsheet, but in code: everything you do is written down, and you can do it again tomorrow with new data.</p>
+<p>There are two types:</p>
+<ul><li>A <strong>DataFrame</strong> is a table: rows, and columns with names.</li><li>A <strong>Series</strong> is one column (or one row): values with a label for each.</li></ul>
+<p>The labels of the rows are called the <strong>index</strong>. If you don’t give any, they’re 0, 1, 2 and so on.</p>
+<p>You’d use pandas for everything that you’d use a spreadsheet for, and that has to be repeated, or is too large, or has to be checked.</p>
+<p>Install it with <code>python -m pip install pandas</code>.</p>
+<h2 id="the-syntax">The syntax</h2>
+<div class="syntax"><pre class="show"><code>import pandas as pd
+
+shop = pd.DataFrame({
+    &quot;product&quot;: [&quot;tea&quot;, &quot;cake&quot;, &quot;pie&quot;],
+    &quot;price&quot;: [2.5, 18.0, 12.0],
+    &quot;stock&quot;: [40, 3, 7],
+})
+prices = shop[&quot;price&quot;]
+shop[&quot;value&quot;] = shop[&quot;price&quot;] * shop[&quot;stock&quot;]</code></pre><dl><div><dt><code>import pandas as pd</code></dt><dd>Everyone calls it <code class="short">pd</code>.</dd></div><div><dt><code>pd.DataFrame({</code></dt><dd>Makes a table from a dictionary: the keys are the columns.</dd></div><div><dt><code>shop[&quot;price&quot;]</code></dt><dd>One column. That’s a Series.</dd></div><div><dt><code>shop[&quot;value&quot;] =</code></dt><dd>A new column. It’s calculated for all the rows at once.</dd></div></dl></div>
+<h3 id="get-to-know-a-table">Get to know a table</h3>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Code</th><th scope="col">Shows</th></tr></thead><tbody><tr><td><code class="short">df.head(3)</code></td><td>the first 3 rows</td></tr><tr><td><code class="short">df.shape</code></td><td>rows and columns</td></tr><tr><td><code class="short">df.columns</code></td><td>the names of the columns</td></tr><tr><td><code class="short">df.dtypes</code></td><td>the type of each column</td></tr><tr><td><code class="short">df.info()</code></td><td>types and missing values</td></tr><tr><td><code class="short">df.describe()</code></td><td>count, average, lowest, highest ...</td></tr><tr><td><code>df[&quot;city&quot;].value_counts()</code></td><td>how often each value occurs</td></tr></tbody></table></div>
+<h2 id="examples">Examples</h2>
+<h3 id="your-first-table">Your first table</h3>
+<figure class="code" id="code-1" data-typed=""><figcaption>Look at it</figcaption><div class="editor"><div class="layers"><pre aria-hidden="true"><code>import pandas as pd
+
+shop = pd.DataFrame({
+    &quot;product&quot;: [&quot;tea&quot;, &quot;cake&quot;, &quot;pie&quot;, &quot;juice&quot;],
+    &quot;price&quot;: [2.5, 18.0, 12.0, 3.2],
+    &quot;stock&quot;: [40, 3, 7, 25],
+})
+print(shop)
+print(shop.shape, list(shop.columns))
+print(shop[&quot;price&quot;].mean())
+</code></pre><textarea rows="10" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code: Look at it" aria-describedby="editor-help">
+import pandas as pd
+
+shop = pd.DataFrame({
+    &quot;product&quot;: [&quot;tea&quot;, &quot;cake&quot;, &quot;pie&quot;, &quot;juice&quot;],
+    &quot;price&quot;: [2.5, 18.0, 12.0, 3.2],
+    &quot;stock&quot;: [40, 3, 7, 25],
+})
+print(shop)
+print(shop.shape, list(shop.columns))
+print(shop[&quot;price&quot;].mean())</textarea></div></div><div class="actions"><button type="button" class="run">Run</button><button type="button" class="plain reset" hidden>Undo my changes</button><span class="state" role="status"></span></div><div class="paper"><p>Output</p><pre tabindex="0" aria-label="Output">  product  price  stock
+0     tea    2.5     40
+1    cake   18.0      3
+2     pie   12.0      7
+3   juice    3.2     25
+(4, 3) [&#x27;product&#x27;, &#x27;price&#x27;, &#x27;stock&#x27;]
+8.925</pre></div></figure>
+<p>The numbers on the left are the index. They aren’t a column.</p>
+<h3 id="new-columns">New columns</h3>
+<figure class="code" id="code-2" data-typed=""><figcaption>Calculated for every row</figcaption><div class="editor"><div class="layers"><pre aria-hidden="true"><code>import pandas as pd
+
+shop = pd.DataFrame({
+    &quot;product&quot;: [&quot;tea&quot;, &quot;cake&quot;, &quot;pie&quot;],
+    &quot;price&quot;: [2.5, 18.0, 12.0],
+    &quot;stock&quot;: [40, 3, 7],
+})
+shop[&quot;value&quot;] = shop[&quot;price&quot;] * shop[&quot;stock&quot;]
+shop[&quot;name&quot;] = shop[&quot;product&quot;].str.capitalize()
+shop[&quot;low&quot;] = shop[&quot;stock&quot;] &lt; 10
+print(shop)
+print(&quot;Total value:&quot;, shop[&quot;value&quot;].sum())
+print(&quot;Low on stock:&quot;, shop[&quot;low&quot;].sum(), &quot;products&quot;)
+</code></pre><textarea rows="13" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code: Calculated for every row" aria-describedby="editor-help">
+import pandas as pd
+
+shop = pd.DataFrame({
+    &quot;product&quot;: [&quot;tea&quot;, &quot;cake&quot;, &quot;pie&quot;],
+    &quot;price&quot;: [2.5, 18.0, 12.0],
+    &quot;stock&quot;: [40, 3, 7],
+})
+shop[&quot;value&quot;] = shop[&quot;price&quot;] * shop[&quot;stock&quot;]
+shop[&quot;name&quot;] = shop[&quot;product&quot;].str.capitalize()
+shop[&quot;low&quot;] = shop[&quot;stock&quot;] &lt; 10
+print(shop)
+print(&quot;Total value:&quot;, shop[&quot;value&quot;].sum())
+print(&quot;Low on stock:&quot;, shop[&quot;low&quot;].sum(), &quot;products&quot;)</textarea></div></div><div class="actions"><button type="button" class="run">Run</button><button type="button" class="plain reset" hidden>Undo my changes</button><span class="state" role="status"></span></div><div class="paper"><p>Output</p><pre tabindex="0" aria-label="Output">  product  price  stock  value  name    low
+0     tea    2.5     40  100.0   Tea  False
+1    cake   18.0      3   54.0  Cake   True
+2     pie   12.0      7   84.0   Pie   True
+Total value: 238.0
+Low on stock: 2 products</pre></div></figure>
+<p>For texts, there’s <code class="short">.str</code>, with the string methods you know: <code class="short">.str.upper()</code>, <code class="short">.str.contains(&quot;tea&quot;)</code>, <code class="short">.str.replace(...)</code>. They work on the whole column.</p>
+<h3 id="labels-that-mean-something">Labels that mean something</h3>
+<figure class="code" id="code-3" data-typed=""><figcaption>An index of names</figcaption><div class="editor"><div class="layers"><pre aria-hidden="true"><code>import pandas as pd
+
+population = pd.Series({&quot;Oslo&quot;: 0.7, &quot;Lima&quot;: 11.0, &quot;Cairo&quot;: 22.6}, name=&quot;millions&quot;)
+print(population)
+print(population[&quot;Lima&quot;], population.idxmax())
+
+growth = pd.Series({&quot;Cairo&quot;: 0.4, &quot;Oslo&quot;: 0.01, &quot;Paris&quot;: 0.02})
+print(population + growth)
+</code></pre><textarea rows="8" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code: An index of names" aria-describedby="editor-help">
+import pandas as pd
+
+population = pd.Series({&quot;Oslo&quot;: 0.7, &quot;Lima&quot;: 11.0, &quot;Cairo&quot;: 22.6}, name=&quot;millions&quot;)
+print(population)
+print(population[&quot;Lima&quot;], population.idxmax())
+
+growth = pd.Series({&quot;Cairo&quot;: 0.4, &quot;Oslo&quot;: 0.01, &quot;Paris&quot;: 0.02})
+print(population + growth)</textarea></div></div><div class="actions"><button type="button" class="run">Run</button><button type="button" class="plain reset" hidden>Undo my changes</button><span class="state" role="status"></span></div><div class="paper"><p>Output</p><pre tabindex="0" aria-label="Output">Oslo      0.7
+Lima     11.0
+Cairo    22.6
+Name: millions, dtype: float64
+11.0 Cairo
+Cairo    23.00
+Lima       NaN
+Oslo      0.71
+Paris      NaN
+dtype: float64</pre></div></figure>
+<p>Look at the last part. pandas doesn’t add the first to the first. It looks for the <strong>same label</strong>. The order doesn’t matter. If a label is missing on one side, the result is <code class="short">NaN</code>: unknown. That’s a great protection against rows that got mixed up.</p>
+<h3 id="a-realistic-one-a-first-look-at-new-data">A realistic one: a first look at new data</h3>
+<figure class="still"><figcaption>The file bikes.csv<span class="mark name">bikes.csv</span></figcaption><pre class="show plain"><code>station,date,bikes,weather
+Park,2026-06-01,120,sun
+Park,2026-06-02,45,rain
+Harbour,2026-06-01,310,sun
+Harbour,2026-06-02,150,rain
+Harbour,2026-06-03,290,sun
+Zoo,2026-06-01,80,sun</code></pre></figure><p class="note">The code on this page finds this file in its folder. Every run starts with a fresh copy.</p>
+<figure class="code" id="code-4" data-typed=""><figcaption>Five questions to ask any table</figcaption><div class="editor"><div class="layers"><pre aria-hidden="true"><code>import pandas as pd
+
+rides = pd.read_csv(&quot;bikes.csv&quot;)
+
+print(&quot;1. How large is it?&quot;, rides.shape)
+print(&quot;2. What does it look like?&quot;)
+print(rides.head(3))
+print(&quot;3. What types are they?&quot;)
+print(rides.dtypes)
+print(&quot;4. What are the numbers like?&quot;)
+print(rides[&quot;bikes&quot;].describe().round(1))
+print(&quot;5. Which values occur?&quot;)
+print(rides[&quot;station&quot;].value_counts())
+</code></pre><textarea rows="13" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code: Five questions to ask any table" aria-describedby="editor-help">
+import pandas as pd
+
+rides = pd.read_csv(&quot;bikes.csv&quot;)
+
+print(&quot;1. How large is it?&quot;, rides.shape)
+print(&quot;2. What does it look like?&quot;)
+print(rides.head(3))
+print(&quot;3. What types are they?&quot;)
+print(rides.dtypes)
+print(&quot;4. What are the numbers like?&quot;)
+print(rides[&quot;bikes&quot;].describe().round(1))
+print(&quot;5. Which values occur?&quot;)
+print(rides[&quot;station&quot;].value_counts())</textarea></div></div><div class="actions"><button type="button" class="run">Run</button><button type="button" class="plain reset" hidden>Undo my changes</button><span class="state" role="status"></span></div><div class="paper"><p>Output</p><pre tabindex="0" aria-label="Output">1. How large is it? (6, 4)
+2. What does it look like?
+   station        date  bikes weather
+0     Park  2026-06-01    120     sun
+1     Park  2026-06-02     45    rain
+2  Harbour  2026-06-01    310     sun
+3. What types are they?
+station      str
+date         str
+bikes      int64
+weather      str
+dtype: object
+4. What are the numbers like?
+count      6.0
+mean     165.8
+std      110.0
+min       45.0
+25%       90.0
+50%      135.0
+75%      255.0
+max      310.0
+Name: bikes, dtype: float64
+5. Which values occur?
+station
+Harbour    3
+Park       2
+Zoo        1
+Name: count, dtype: int64</pre></div></figure>
+<p>Always do this first. You see at once if the date is still text (it is here), if a number is impossibly high, or if “Harbour” is also spelled “harbor” somewhere.</p>
+<p class="try"><strong>Try this:</strong> what does <code>rides.describe(include=&quot;all&quot;)</code> add?</p>
+<h2 id="common-mistakes">Common mistakes</h2>
+<h3 id="one-bracket-or-two">One bracket or two?</h3>
+<figure class="code" id="code-5" data-typed=""><figcaption>A Series or a DataFrame</figcaption><div class="editor"><div class="layers"><pre aria-hidden="true"><code>import pandas as pd
+
+shop = pd.DataFrame({&quot;product&quot;: [&quot;tea&quot;, &quot;cake&quot;], &quot;price&quot;: [2.5, 18.0], &quot;stock&quot;: [40, 3]})
+print(type(shop[&quot;price&quot;]).__name__)
+print(type(shop[[&quot;price&quot;]]).__name__)
+print(shop[[&quot;product&quot;, &quot;price&quot;]])
+</code></pre><textarea rows="6" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code: A Series or a DataFrame" aria-describedby="editor-help">
+import pandas as pd
+
+shop = pd.DataFrame({&quot;product&quot;: [&quot;tea&quot;, &quot;cake&quot;], &quot;price&quot;: [2.5, 18.0], &quot;stock&quot;: [40, 3]})
+print(type(shop[&quot;price&quot;]).__name__)
+print(type(shop[[&quot;price&quot;]]).__name__)
+print(shop[[&quot;product&quot;, &quot;price&quot;]])</textarea></div></div><div class="actions"><button type="button" class="run">Run</button><button type="button" class="plain reset" hidden>Undo my changes</button><span class="state" role="status"></span></div><div class="paper"><p>Output</p><pre tabindex="0" aria-label="Output">Series
+DataFrame
+  product  price
+0     tea    2.5
+1    cake   18.0</pre></div></figure>
+<p>With a name you get one column, a Series. With a <strong>list</strong> of names, you get a DataFrame, also if there’s only one name in the list.</p>
+<h3 id="columns-of-different-lengths">Columns of different lengths</h3>
+<figure class="code" id="code-6" data-typed=""><figcaption>It doesn’t fit<span class="mark wrong">Has a bug</span></figcaption><div class="editor"><div class="layers"><pre aria-hidden="true"><code>import pandas as pd
+
+pd.DataFrame({&quot;product&quot;: [&quot;tea&quot;, &quot;cake&quot;], &quot;price&quot;: [2.5, 18.0, 12.0]})
+</code></pre><textarea rows="3" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code: It doesn&#x27;t fit" aria-describedby="editor-help">
+import pandas as pd
+
+pd.DataFrame({&quot;product&quot;: [&quot;tea&quot;, &quot;cake&quot;], &quot;price&quot;: [2.5, 18.0, 12.0]})</textarea></div></div><div class="actions"><button type="button" class="run">Run</button><button type="button" class="plain reset" hidden>Undo my changes</button><span class="state" role="status"></span></div><div class="paper"><p>Output</p><pre tabindex="0" aria-label="Output"><span class="error">Traceback (most recent call last):
+  File &quot;main.py&quot;, line 3, in &lt;module&gt;
+    pd.DataFrame({&quot;product&quot;: [&quot;tea&quot;, &quot;cake&quot;], &quot;price&quot;: [2.5, 18.0, 12.0]})
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  (lines inside Python&#x27;s libraries left out)
+ValueError: All arrays must be of the same length</span></pre></div></figure>
+<p>Each column needs a value for every row. Use <code class="short">None</code> for what you don’t know.</p>
+<h3 id="a-name-that-isn-t-there">A name that isn’t there</h3>
+<figure class="code" id="code-7" data-typed=""><figcaption>Which column?<span class="mark wrong">Has a bug</span></figcaption><div class="editor"><div class="layers"><pre aria-hidden="true"><code>import pandas as pd
+
+shop = pd.DataFrame({&quot;product&quot;: [&quot;tea&quot;], &quot;price &quot;: [2.5]})
+print(shop[&quot;price&quot;])
+</code></pre><textarea rows="4" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code: Which column?" aria-describedby="editor-help">
+import pandas as pd
+
+shop = pd.DataFrame({&quot;product&quot;: [&quot;tea&quot;], &quot;price &quot;: [2.5]})
+print(shop[&quot;price&quot;])</textarea></div></div><div class="actions"><button type="button" class="run">Run</button><button type="button" class="plain reset" hidden>Undo my changes</button><span class="state" role="status"></span></div><div class="paper"><p>Output</p><pre tabindex="0" aria-label="Output"><span class="error">Traceback (most recent call last):
+  (lines inside Python&#x27;s libraries left out)
+KeyError: &#x27;price&#x27;
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File &quot;main.py&quot;, line 4, in &lt;module&gt;
+    print(shop[&quot;price&quot;])
+          ~~~~^^^^^^^^^
+  (lines inside Python&#x27;s libraries left out)
+KeyError: &#x27;price&#x27;</span></pre></div></figure>
+<p>The last line of the error says which name pandas couldn’t find. Here the column is called <code class="short">&quot;price &quot;</code>, with a space at the end. That happens a lot in files from others. <code>print(list(shop.columns))</code> shows it, and <code>shop.columns = shop.columns.str.strip()</code> repairs it.</p>
+<h3 id="a-loop-over-the-rows">A loop over the rows</h3>
+<p><code>for i, row in df.iterrows()</code> is slow, and nearly always unnecessary. Think in columns: <code>df[&quot;total&quot;] = df[&quot;price&quot;] * df[&quot;amount&quot;]</code>.</p>
+<h2 id="exercises">Exercises</h2>
+<section class="exercise" id="exercise-make-frame" data-key="make-frame"><h3>Exercise 1: Make a table<span class="solved" hidden>Solved</span></h3><p>Write <code>marks_table(names, maths, english)</code>. It gets three lists, and returns a DataFrame with the columns <code class="short">name</code>, <code class="short">maths</code>, <code class="short">english</code> and <code class="short">average</code>.</p><figure class="code" data-typed=""><div class="editor"><div class="layers"><pre aria-hidden="true"><code>import pandas as pd
+
+def marks_table(names, maths, english):
+    return pd.DataFrame({&quot;name&quot;: names})
+
+print(marks_table([&quot;Ana&quot;, &quot;Bo&quot;], [8, 6], [7, 9]))
+</code></pre><textarea rows="6" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Your code: Make a table" aria-describedby="editor-help">
+import pandas as pd
+
+def marks_table(names, maths, english):
+    return pd.DataFrame({&quot;name&quot;: names})
+
+print(marks_table([&quot;Ana&quot;, &quot;Bo&quot;], [8, 6], [7, 9]))</textarea></div></div><div class="actions"><button type="button" class="check">Check my answer</button><button type="button" class="second run">Run</button><button type="button" class="plain reset" hidden>Start again</button><span class="state" role="status"></span></div><div class="paper" hidden><p>Output</p><pre tabindex="0" aria-label="Output"></pre></div><ul class="results" aria-live="polite" hidden></ul></figure><div class="help"><button type="button" class="plain hint">Show a hint</button><ol class="hints"><li hidden>First make a DataFrame with three columns.</li><li hidden><code>table[&quot;average&quot;] = (table[&quot;maths&quot;] + table[&quot;english&quot;]) / 2</code></li></ol><details><summary>Show the solution</summary><pre class="show"><code>import pandas as pd
+
+def marks_table(names, maths, english):
+    table = pd.DataFrame({&quot;name&quot;: names, &quot;maths&quot;: maths, &quot;english&quot;: english})
+    table[&quot;average&quot;] = (table[&quot;maths&quot;] + table[&quot;english&quot;]) / 2
+    return table
+
+print(marks_table([&quot;Ana&quot;, &quot;Bo&quot;], [8, 6], [7, 9]))</code></pre></details></div><script type="application/json" class="tests">"_t = marks_table([\"Ana\", \"Bo\"], [8, 6], [9, 7])\n# The right columns\nassert list(_t.columns) == [\"name\", \"maths\", \"english\", \"average\"], f\"The columns are {list(_t.columns)}.\"\n# The averages\nassert _t[\"average\"].tolist() == [8.5, 6.5], f\"The averages are {_t['average'].tolist()}.\"\nassert marks_table([\"x\"], [10], [5])[\"average\"].tolist() == [7.5]"</script></section>
+<section class="exercise" id="exercise-text-column" data-key="text-column"><h3>Exercise 2: Tidy up a text column<span class="solved" hidden>Solved</span></h3><p>Write <code class="short">tidy(table)</code>. It returns a copy of the table in which the texts in the column <code class="short">city</code> have no spaces around them, and start with a capital, with the rest in small letters. The original stays the same.</p><figure class="code" data-typed=""><div class="editor"><div class="layers"><pre aria-hidden="true"><code>import pandas as pd
+
+def tidy(table):
+    return table
+
+print(tidy(pd.DataFrame({&quot;city&quot;: [&quot; oslo&quot;, &quot;LIMA &quot;], &quot;n&quot;: [1, 2]})))
+</code></pre><textarea rows="6" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Your code: Tidy up a text column" aria-describedby="editor-help">
+import pandas as pd
+
+def tidy(table):
+    return table
+
+print(tidy(pd.DataFrame({&quot;city&quot;: [&quot; oslo&quot;, &quot;LIMA &quot;], &quot;n&quot;: [1, 2]})))</textarea></div></div><div class="actions"><button type="button" class="check">Check my answer</button><button type="button" class="second run">Run</button><button type="button" class="plain reset" hidden>Start again</button><span class="state" role="status"></span></div><div class="paper" hidden><p>Output</p><pre tabindex="0" aria-label="Output"></pre></div><ul class="results" aria-live="polite" hidden></ul></figure><div class="help"><button type="button" class="plain hint">Show a hint</button><ol class="hints"><li hidden><code class="short">table.copy()</code> makes a copy.</li><li hidden><code class="short">.str.strip()</code> and then <code class="short">.str.capitalize()</code>.</li></ol><details><summary>Show the solution</summary><pre class="show"><code>import pandas as pd
+
+def tidy(table):
+    result = table.copy()
+    result[&quot;city&quot;] = result[&quot;city&quot;].str.strip().str.capitalize()
+    return result
+
+print(tidy(pd.DataFrame({&quot;city&quot;: [&quot; oslo&quot;, &quot;LIMA &quot;], &quot;n&quot;: [1, 2]})))</code></pre></details></div><script type="application/json" class="tests">"_t = pd.DataFrame({\"city\": [\" oslo\", \"LIMA \", \"Cairo\"], \"n\": [1, 2, 3]})\n_got = tidy(_t)\n# Tidy names\nassert _got[\"city\"].tolist() == [\"Oslo\", \"Lima\", \"Cairo\"], f\"I got {_got['city'].tolist()}.\"\n# The rest is still there\nassert _got[\"n\"].tolist() == [1, 2, 3]\n# The original stays the same\nassert _t[\"city\"].tolist() == [\" oslo\", \"LIMA \", \"Cairo\"], \"The original table changed.\""</script></section>
+<section class="exercise" id="exercise-align-stock" data-key="align-stock"><h3>Exercise 3: Two lists of stock<span class="solved" hidden>Solved</span></h3><p><code class="short">shop</code> and <code class="short">store</code> are Series with product names as labels. Write <code>total_stock(shop, store)</code>. It returns a Series with the stock of both together, for <strong>all</strong> products. If a product is missing in one of them, it counts as 0.</p><figure class="code" data-typed=""><div class="editor"><div class="layers"><pre aria-hidden="true"><code>import pandas as pd
+
+def total_stock(shop, store):
+    return shop + store
+
+print(total_stock(pd.Series({&quot;tea&quot;: 5, &quot;pie&quot;: 2}), pd.Series({&quot;tea&quot;: 40, &quot;cake&quot;: 10})))
+</code></pre><textarea rows="6" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Your code: Two lists of stock" aria-describedby="editor-help">
+import pandas as pd
+
+def total_stock(shop, store):
+    return shop + store
+
+print(total_stock(pd.Series({&quot;tea&quot;: 5, &quot;pie&quot;: 2}), pd.Series({&quot;tea&quot;: 40, &quot;cake&quot;: 10})))</textarea></div></div><div class="actions"><button type="button" class="check">Check my answer</button><button type="button" class="second run">Run</button><button type="button" class="plain reset" hidden>Start again</button><span class="state" role="status"></span></div><div class="paper" hidden><p>Output</p><pre tabindex="0" aria-label="Output"></pre></div><ul class="results" aria-live="polite" hidden></ul></figure><div class="help"><button type="button" class="plain hint">Show a hint</button><ol class="hints"><li hidden><code class="short">shop + store</code> gives <code class="short">NaN</code> for what’s missing on one side.</li><li hidden><code>shop.add(store, fill_value=0)</code> does the same, and uses 0 for what’s missing.</li></ol><details><summary>Show the solution</summary><pre class="show"><code>import pandas as pd
+
+def total_stock(shop, store):
+    return shop.add(store, fill_value=0)
+
+print(total_stock(pd.Series({&quot;tea&quot;: 5, &quot;pie&quot;: 2}), pd.Series({&quot;tea&quot;: 40, &quot;cake&quot;: 10})))</code></pre></details></div><script type="application/json" class="tests">"_got = total_stock(pd.Series({\"tea\": 5, \"pie\": 2}), pd.Series({\"tea\": 40, \"cake\": 10}))\n# All three products\nassert _got.to_dict() == {\"cake\": 10, \"pie\": 2, \"tea\": 45}, f\"I got {_got.to_dict()}.\"\n# The order doesn't matter\nassert total_stock(pd.Series({\"a\": 1, \"b\": 2}), pd.Series({\"b\": 20, \"a\": 10})).to_dict() == {\"a\": 11, \"b\": 22}"</script></section>
+<h2 id="quiz">Quiz</h2>
+<div class="quiz"><ol><li class="question"><p>What’s the index of a DataFrame?</p><ul class="answers"><li><button type="button" class="answer">The first column</button><p class="why" hidden>It’s shown on the left, but it isn’t a column.</p></li><li><button type="button" class="answer" data-right>The labels of the rows</button><p class="why" hidden>Numbers from 0, unless you choose something else.</p></li><li><button type="button" class="answer">A list of the columns</button><p class="why" hidden>That’s <code class="short">df.columns</code>.</p></li></ul></li><li class="question"><p>What do you get from <code class="short">df[&quot;price&quot;]</code>?</p><ul class="answers"><li><button type="button" class="answer">A list</button><p class="why" hidden>It’s more than that.</p></li><li><button type="button" class="answer" data-right>A Series: one column with its labels</button><p class="why" hidden>With <code class="short">df[[&quot;price&quot;]]</code>, you’d get a DataFrame.</p></li><li><button type="button" class="answer">The first row</button><p class="why" hidden>That’s <code class="short">df.iloc[0]</code>, in the next lesson.</p></li></ul></li><li class="question"><p>You add two Series with the same labels in a different order. What happens?</p><ul class="answers"><li><button type="button" class="answer">The first is added to the first</button><p class="why" hidden>That’s how NumPy does it.</p></li><li><button type="button" class="answer" data-right>Values with the same label are added</button><p class="why" hidden>So the order doesn’t matter.</p></li><li><button type="button" class="answer">An error</button><p class="why" hidden>It works fine.</p></li></ul></li></ol><p class="score" role="status"></p></div>
+<script type="application/json" class="given">{"bikes.csv": "station,date,bikes,weather\nPark,2026-06-01,120,sun\nPark,2026-06-02,45,rain\nHarbour,2026-06-01,310,sun\nHarbour,2026-06-02,150,rain\nHarbour,2026-06-03,290,sun\nZoo,2026-06-01,80,sun\n"}</script>
+<h2 id="related">Related pages</h2><ul class="entry">
+<li><a href="../lessons/csv-files.html">CSV files</a><span>Read and write tables that also open in Excel or Google Sheets.</span></li>
+<li><a href="../lessons/numpy-arrays.html">NumPy arrays</a><span>Work with thousands of numbers at once, without writing loops.</span></li>
+<li><a href="../lessons/loading-and-selecting-data.html">Loading and selecting data</a><span>Read a file into a table, and pick exactly the rows and columns you need.</span></li>
+<li><a href="../lessons/cleaning-data.html">Cleaning data</a><span>Find what’s missing, wrong or double, and decide what to do about it.</span></li>
+</ul>
+<h2 id="sources">Sources</h2><p>The explanations, examples and exercises here were written for this site. These are the books and pages they draw on, and all are free to read online.</p><ul>
+<li><a href="https://wesmckinney.com/book/pandas-basics.html">Python for Data Analysis, 3rd edition</a> by Wes McKinney: chapter 5, Getting Started with pandas</li>
+<li><a href="https://pandas.pydata.org/docs/user_guide/10min.html">pandas documentation</a> by the pandas development team: 10 minutes to pandas, and Intro to data structures</li>
+</ul>
+<div class="ending"><p id="finished" role="status"></p><button type="button" id="finish">Mark this lesson as finished</button>
+<nav class="pager" aria-label="Lessons"><a href="../lessons/array-maths-and-broadcasting.html">Previous: Array maths and broadcasting</a><a href="../lessons/loading-and-selecting-data.html">Next: Loading and selecting data</a></nav></div>
+</main>
+</div>
+<p id="editor-help" hidden>Press Control and Enter to run. To leave the code box, press Escape and then Tab.</p>
+<dialog id="search" aria-label="Search">
+<form><label for="search-field">Search the site<input id="search-field" type="search" autocomplete="off"></label><button type="button" class="plain" id="search-close">Close</button></form>
+<p id="search-note" role="status"></p><ul id="search-results"></ul>
+</dialog>
+</body>
+</html>

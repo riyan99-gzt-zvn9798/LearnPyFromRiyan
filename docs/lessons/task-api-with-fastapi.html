@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A task API with FastAPI | LearnFromRiyan</title>
+<meta name="description" content="A service that an app on your phone could use: with users, tokens, filters, and tests for everything.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%230b6238'/%3E%3Cpath d='M9 8h14M9 16h14M9 24h9' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fontsource/marcellus@5.3.1/files/marcellus-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>@view-transition { navigation: auto; }</style>
+<script>(function (page) {
+  function saved(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+  function prefers(what) { return matchMedia("(prefers-" + what + ")").matches; }
+  var themes = { emerald: "dark", gold: "dark", frost: "light" }, look = saved("pylearner-theme");
+  look = { dark: "emerald", light: "frost" }[look] || look;
+  if (!themes.hasOwnProperty(look)) look = prefers("color-scheme: dark") ? "emerald" : "frost";
+  page.look = look; page.theme = themes[look];
+  if (saved("pylearner-menu") === "closed") page.menu = "closed";
+  try {
+    var seen = +localStorage.getItem("pylearner-seen");
+    localStorage.setItem("pylearner-seen", Date.now());
+    if (Date.now() - seen > 1800000 && !prefers("reduced-motion: reduce")) page.splash = "on";
+  } catch (e) { /* without a memory it would play on every page */ }
+})(document.documentElement.dataset);</script>
+<link rel="stylesheet" href="../style.css">
+<script src="../app.js" defer></script><script src="../python.js" defer></script><script src="../code.js" defer></script><script src="../motion.js" defer></script>
+</head>
+<body data-root="../" data-kind="lesson" data-key="12.18" data-url="lessons/task-api-with-fastapi.html" data-exercises="3" data-questions="0" data-word="project">
+<a class="skip" href="#main">Skip to the page</a>
+<div class="splash" aria-hidden="true"><div class="half"><b><span>LearnFromRiyan</span><i style="--n:0;top:0.0%"></i><i style="--n:1;top:16.6%"></i><i style="--n:2;top:33.2%"></i></b></div><div class="half"><b><span>LearnFromRiyan</span><i style="--n:3;top:49.8%"></i><i style="--n:4;top:66.4%"></i><i style="--n:5;top:83.0%"></i></b></div></div>
+<div class="glow" aria-hidden="true"><i></i><i></i><i></i></div>
+<header class="top">
+<button type="button" id="menu" aria-expanded="false" aria-controls="side"><span class="bars" aria-hidden="true"></span><span class="word">Menu</span></button>
+<a class="brand" href="../index.html">LearnFromRiyan</a>
+<button type="button" class="open-search">Search</button>
+<div class="themes"><button type="button" id="theme" aria-expanded="false" aria-controls="theme-list">Theme</button>
+<div id="theme-list" role="group" aria-label="Theme" hidden><button type="button" data-look="emerald" aria-pressed="false"><i class="swatch" aria-hidden="true"></i>Emerald</button><button type="button" data-look="gold" aria-pressed="false"><i class="swatch" aria-hidden="true"></i>Black and gold</button><button type="button" data-look="frost" aria-pressed="false"><i class="swatch" aria-hidden="true"></i>Frosted glass</button></div></div>
+</header>
+<div class="shell">
+<nav id="side" aria-label="Course"><details class="group" data-group="module-1"><summary>1. Basics<span class="tally"></span></summary><ul><li><a href="../lessons/setting-up-and-running-python.html" data-lesson="1.1">1.1 Setting up and running Python</a></li><li><a href="../lessons/your-first-program.html" data-lesson="1.2">1.2 Your first program</a></li><li><a href="../lessons/reading-error-messages.html" data-lesson="1.3">1.3 Reading error messages</a></li><li><a href="../lessons/variables.html" data-lesson="1.4">1.4 Variables</a></li><li><a href="../lessons/numbers-and-arithmetic.html" data-lesson="1.5">1.5 Numbers and arithmetic</a></li><li><a href="../lessons/strings.html" data-lesson="1.6">1.6 Strings</a></li><li><a href="../lessons/indexing-and-slicing.html" data-lesson="1.7">1.7 Indexing and slicing</a></li><li><a href="../lessons/string-methods.html" data-lesson="1.8">1.8 String methods</a></li><li><a href="../lessons/f-strings.html" data-lesson="1.9">1.9 Formatting with f-strings</a></li><li><a href="../lessons/input-and-converting-types.html" data-lesson="1.10">1.10 Input and converting types</a></li><li><a href="../lessons/true-false-and-comparisons.html" data-lesson="1.11">1.11 True, False and comparisons</a></li></ul></details><details class="group" data-group="module-2"><summary>2. Control flow and functions<span class="tally"></span></summary><ul><li><a href="../lessons/making-decisions-with-if.html" data-lesson="2.1">2.1 Making decisions with if</a></li><li><a href="../lessons/repeating-with-while.html" data-lesson="2.2">2.2 Repeating with while</a></li><li><a href="../lessons/repeating-with-for.html" data-lesson="2.3">2.3 Repeating with for</a></li><li><a href="../lessons/controlling-loops.html" data-lesson="2.4">2.4 Controlling loops</a></li><li><a href="../lessons/choosing-with-match.html" data-lesson="2.5">2.5 Choosing with match</a></li><li><a href="../lessons/using-ready-made-code.html" data-lesson="2.6">2.6 Using ready-made code</a></li><li><a href="../lessons/writing-functions.html" data-lesson="2.7">2.7 Writing functions</a></li><li><a href="../lessons/return-values.html" data-lesson="2.8">2.8 Return values</a></li><li><a href="../lessons/default-and-keyword-arguments.html" data-lesson="2.9">2.9 Default and keyword arguments</a></li><li><a href="../lessons/scope-and-the-call-stack.html" data-lesson="2.10">2.10 Scope and the call stack</a></li><li><a href="../lessons/breaking-a-problem-into-functions.html" data-lesson="2.11">2.11 Breaking a problem into functions</a></li><li><a href="../lessons/recursion-a-first-look.html" data-lesson="2.12">2.12 Recursion, a first look</a></li></ul></details><details class="group" data-group="module-3"><summary>3. Data structures and comprehensions<span class="tally"></span></summary><ul><li><a href="../lessons/lists.html" data-lesson="3.1">3.1 Lists</a></li><li><a href="../lessons/list-methods.html" data-lesson="3.2">3.2 List methods</a></li><li><a href="../lessons/looping-over-collections.html" data-lesson="3.3">3.3 Looping over collections</a></li><li><a href="../lessons/tuples-and-unpacking.html" data-lesson="3.4">3.4 Tuples and unpacking</a></li><li><a href="../lessons/dictionaries.html" data-lesson="3.5">3.5 Dictionaries</a></li><li><a href="../lessons/references-and-copying.html" data-lesson="3.6">3.6 References and copying</a></li><li><a href="../lessons/sets.html" data-lesson="3.7">3.7 Sets</a></li><li><a href="../lessons/nested-data.html" data-lesson="3.8">3.8 Nested data</a></li><li><a href="../lessons/comprehensions.html" data-lesson="3.9">3.9 Comprehensions</a></li><li><a href="../lessons/functions-as-values.html" data-lesson="3.10">3.10 Functions as values</a></li><li><a href="../lessons/flexible-arguments.html" data-lesson="3.11">3.11 Flexible arguments</a></li><li><a href="../lessons/matching-the-shape-of-data.html" data-lesson="3.12">3.12 Matching the shape of data</a></li></ul></details><details class="group" data-group="module-4"><summary>4. Files, errors, modules and packages<span class="tally"></span></summary><ul><li><a href="../lessons/handling-exceptions.html" data-lesson="4.1">4.1 Handling exceptions</a></li><li><a href="../lessons/raising-exceptions.html" data-lesson="4.2">4.2 Raising exceptions</a></li><li><a href="../lessons/reading-and-writing-text-files.html" data-lesson="4.3">4.3 Reading and writing text files</a></li><li><a href="../lessons/paths-and-folders.html" data-lesson="4.4">4.4 Paths and folders</a></li><li><a href="../lessons/text-unicode-and-bytes.html" data-lesson="4.5">4.5 Text, Unicode and bytes</a></li><li><a href="../lessons/csv-files.html" data-lesson="4.6">4.6 CSV files</a></li><li><a href="../lessons/json-data.html" data-lesson="4.7">4.7 JSON data</a></li><li><a href="../lessons/writing-your-own-modules.html" data-lesson="4.8">4.8 Writing your own modules</a></li><li><a href="../lessons/packages.html" data-lesson="4.9">4.9 Packages</a></li><li><a href="../lessons/virtual-environments.html" data-lesson="4.10">4.10 Virtual environments and installing packages</a></li><li><a href="../lessons/laying-out-a-project.html" data-lesson="4.11">4.11 Laying out a project</a></li><li><a href="../lessons/command-line-programs.html" data-lesson="4.12">4.12 Command-line programs</a></li></ul></details><details class="group" data-group="module-5"><summary>5. Object-oriented Python<span class="tally"></span></summary><ul><li><a href="../lessons/classes-and-objects.html" data-lesson="5.1">5.1 Classes and objects</a></li><li><a href="../lessons/methods-and-attributes.html" data-lesson="5.2">5.2 Methods and attributes</a></li><li><a href="../lessons/printing-and-comparing-objects.html" data-lesson="5.3">5.3 Printing and comparing objects</a></li><li><a href="../lessons/properties.html" data-lesson="5.4">5.4 Properties</a></li><li><a href="../lessons/class-methods-and-static-methods.html" data-lesson="5.5">5.5 Class methods and static methods</a></li><li><a href="../lessons/inheritance.html" data-lesson="5.6">5.6 Inheritance</a></li><li><a href="../lessons/composition.html" data-lesson="5.7">5.7 Composition</a></li><li><a href="../lessons/making-objects-feel-built-in.html" data-lesson="5.8">5.8 Making objects feel built in</a></li><li><a href="../lessons/type-hints-the-basics.html" data-lesson="5.9">5.9 Type hints, the basics</a></li><li><a href="../lessons/data-classes.html" data-lesson="5.10">5.10 Data classes</a></li><li><a href="../lessons/enumerations.html" data-lesson="5.11">5.11 Enumerations</a></li><li><a href="../lessons/your-own-exceptions.html" data-lesson="5.12">5.12 Your own exceptions</a></li><li><a href="../lessons/interfaces.html" data-lesson="5.13">5.13 Interfaces</a></li></ul></details><details class="group" data-group="module-6"><summary>6. Advanced Python<span class="tally"></span></summary><ul><li><a href="../lessons/iterators.html" data-lesson="6.1">6.1 Iterators</a></li><li><a href="../lessons/generators.html" data-lesson="6.2">6.2 Generators</a></li><li><a href="../lessons/generator-expressions-and-itertools.html" data-lesson="6.3">6.3 Generator expressions and itertools</a></li><li><a href="../lessons/closures.html" data-lesson="6.4">6.4 Closures</a></li><li><a href="../lessons/decorators.html" data-lesson="6.5">6.5 Decorators</a></li><li><a href="../lessons/decorators-with-arguments-and-functools.html" data-lesson="6.6">6.6 Decorators with arguments, and functools</a></li><li><a href="../lessons/context-managers.html" data-lesson="6.7">6.7 Context managers</a></li><li><a href="../lessons/type-hints-in-depth.html" data-lesson="6.8">6.8 Type hints in depth</a></li><li><a href="../lessons/attribute-lookup-and-descriptors.html" data-lesson="6.9">6.9 Attribute lookup and descriptors</a></li><li><a href="../lessons/metaclasses-and-class-creation.html" data-lesson="6.10">6.10 Metaclasses and how classes are made</a></li><li><a href="../lessons/how-python-runs-your-code.html" data-lesson="6.11">6.11 How Python runs your code</a></li><li><a href="../lessons/concurrency-choosing-a-tool.html" data-lesson="6.12">6.12 Doing several things at once: choosing a tool</a></li><li><a href="../lessons/threads-and-processes.html" data-lesson="6.13">6.13 Threads and processes</a></li><li><a href="../lessons/async-programming.html" data-lesson="6.14">6.14 Async programming</a></li></ul></details><details class="group" data-group="module-7"><summary>7. Standard library, testing and clean code<span class="tally"></span></summary><ul><li><a href="../lessons/regular-expressions.html" data-lesson="7.1">7.1 Regular expressions</a></li><li><a href="../lessons/dates-and-times.html" data-lesson="7.2">7.2 Dates and times</a></li><li><a href="../lessons/the-collections-module.html" data-lesson="7.3">7.3 The collections module</a></li><li><a href="../lessons/numbers-done-right.html" data-lesson="7.4">7.4 Numbers done right</a></li><li><a href="../lessons/databases-with-sqlite.html" data-lesson="7.5">7.5 Databases with SQLite</a></li><li><a href="../lessons/getting-data-from-the-web.html" data-lesson="7.6">7.6 Getting data from the web</a></li><li><a href="../lessons/logging.html" data-lesson="7.7">7.7 Logging</a></li><li><a href="../lessons/debugging.html" data-lesson="7.8">7.8 Debugging</a></li><li><a href="../lessons/testing-with-pytest.html" data-lesson="7.9">7.9 Testing with pytest</a></li><li><a href="../lessons/better-tests.html" data-lesson="7.10">7.10 Better tests</a></li><li><a href="../lessons/measuring-and-improving-speed.html" data-lesson="7.11">7.11 Measuring and improving speed</a></li><li><a href="../lessons/clean-code.html" data-lesson="7.12">7.12 Clean code</a></li><li><a href="../lessons/designing-larger-programs.html" data-lesson="7.13">7.13 Designing larger programs</a></li><li><a href="../lessons/version-control-with-git.html" data-lesson="7.14">7.14 Version control with Git</a></li></ul></details><details class="group" data-group="module-8"><summary>8. Algorithms and data structures<span class="tally"></span></summary><ul><li><a href="../lessons/big-o.html" data-lesson="8.1">8.1 Big O</a></li><li><a href="../lessons/searching.html" data-lesson="8.2">8.2 Searching</a></li><li><a href="../lessons/simple-sorts.html" data-lesson="8.3">8.3 Simple sorts</a></li><li><a href="../lessons/fast-sorts.html" data-lesson="8.4">8.4 Fast sorts</a></li><li><a href="../lessons/stacks-and-queues.html" data-lesson="8.5">8.5 Stacks and queues</a></li><li><a href="../lessons/linked-lists.html" data-lesson="8.6">8.6 Linked lists</a></li><li><a href="../lessons/hash-tables.html" data-lesson="8.7">8.7 Hash tables</a></li><li><a href="../lessons/recursion-in-depth.html" data-lesson="8.8">8.8 Recursion in depth and backtracking</a></li><li><a href="../lessons/trees.html" data-lesson="8.9">8.9 Trees</a></li><li><a href="../lessons/heaps-and-priority-queues.html" data-lesson="8.10">8.10 Heaps and priority queues</a></li><li><a href="../lessons/graphs.html" data-lesson="8.11">8.11 Graphs</a></li><li><a href="../lessons/shortest-paths.html" data-lesson="8.12">8.12 Shortest paths</a></li><li><a href="../lessons/dynamic-programming.html" data-lesson="8.13">8.13 Dynamic programming</a></li></ul></details><details class="group" data-group="module-9"><summary>9. Data, charts, machine learning and language<span class="tally"></span></summary><ul><li><a href="../lessons/numpy-arrays.html" data-lesson="9.1">9.1 NumPy arrays</a></li><li><a href="../lessons/selecting-from-arrays.html" data-lesson="9.2">9.2 Selecting from arrays</a></li><li><a href="../lessons/array-maths-and-broadcasting.html" data-lesson="9.3">9.3 Array maths and broadcasting</a></li><li><a href="../lessons/series-and-dataframes.html" data-lesson="9.4">9.4 Series and DataFrames</a></li><li><a href="../lessons/loading-and-selecting-data.html" data-lesson="9.5">9.5 Loading and selecting data</a></li><li><a href="../lessons/cleaning-data.html" data-lesson="9.6">9.6 Cleaning data</a></li><li><a href="../lessons/grouping-and-summarising.html" data-lesson="9.7">9.7 Grouping and summarising</a></li><li><a href="../lessons/joining-and-reshaping.html" data-lesson="9.8">9.8 Joining and reshaping</a></li><li><a href="../lessons/dates-in-pandas.html" data-lesson="9.9">9.9 Dates in pandas</a></li><li><a href="../lessons/charts-with-matplotlib.html" data-lesson="9.10">9.10 Charts with Matplotlib</a></li><li><a href="../lessons/charts-that-explain.html" data-lesson="9.11">9.11 Charts that explain</a></li><li><a href="../lessons/statistics-for-data-work.html" data-lesson="9.12">9.12 Statistics for data work</a></li><li><a href="../lessons/machine-learning-predicting-numbers.html" data-lesson="9.13">9.13 Machine learning: predicting numbers</a></li><li><a href="../lessons/machine-learning-predicting-categories.html" data-lesson="9.14">9.14 Machine learning: predicting categories</a></li><li><a href="../lessons/machine-learning-a-full-workflow.html" data-lesson="9.15">9.15 Machine learning: a full workflow</a></li><li><a href="../lessons/working-with-language.html" data-lesson="9.16">9.16 Working with language</a></li></ul></details><details class="group" data-group="module-10"><summary>10. Web development<span class="tally"></span></summary><ul><li><a href="../lessons/how-the-web-works.html" data-lesson="10.1">10.1 How the web works</a></li><li><a href="../lessons/flask-your-first-app.html" data-lesson="10.2">10.2 Flask: your first app</a></li><li><a href="../lessons/flask-templates-and-forms.html" data-lesson="10.3">10.3 Flask: templates and forms</a></li><li><a href="../lessons/flask-storing-data.html" data-lesson="10.4">10.4 Flask: storing data</a></li><li><a href="../lessons/flask-users-and-security.html" data-lesson="10.5">10.5 Flask: users and security</a></li><li><a href="../lessons/flask-structure-and-tests.html" data-lesson="10.6">10.6 Flask: structure and tests</a></li><li><a href="../lessons/fastapi-your-first-api.html" data-lesson="10.7">10.7 FastAPI: your first API</a></li><li><a href="../lessons/fastapi-validating-data.html" data-lesson="10.8">10.8 FastAPI: validating data</a></li><li><a href="../lessons/fastapi-dependencies-and-databases.html" data-lesson="10.9">10.9 FastAPI: dependencies and databases</a></li><li><a href="../lessons/fastapi-security-and-tests.html" data-lesson="10.10">10.10 FastAPI: security and tests</a></li><li><a href="../lessons/django-your-first-project.html" data-lesson="10.11">10.11 Django: your first project</a></li><li><a href="../lessons/django-models-and-admin.html" data-lesson="10.12">10.12 Django: models and admin</a></li><li><a href="../lessons/django-templates-and-forms.html" data-lesson="10.13">10.13 Django: templates and forms</a></li><li><a href="../lessons/django-users-and-tests.html" data-lesson="10.14">10.14 Django: users and tests</a></li><li><a href="../lessons/putting-a-site-online.html" data-lesson="10.15">10.15 Putting a site online</a></li></ul></details><details class="group" data-group="module-11"><summary>11. Specialist guides<span class="tally"></span></summary><ul><li><a href="../lessons/tkinter.html" data-lesson="11.1">11.1 Desktop apps with Tkinter</a></li><li><a href="../lessons/pygame.html" data-lesson="11.2">11.2 Games with Pygame</a></li><li><a href="../lessons/kivy.html" data-lesson="11.3">11.3 Touch and mobile apps with Kivy</a></li><li><a href="../lessons/office-files-and-email.html" data-lesson="11.4">11.4 Office files and email</a></li><li><a href="../lessons/images.html" data-lesson="11.5">11.5 Working with images</a></li><li><a href="../lessons/sockets.html" data-lesson="11.6">11.6 Network programming with sockets</a></li><li><a href="../lessons/scipy-and-sympy.html" data-lesson="11.7">11.7 Science maths with SciPy and SymPy</a></li><li><a href="../lessons/simulation.html" data-lesson="11.8">11.8 Simulation and complex systems</a></li><li><a href="../lessons/sound-and-signals.html" data-lesson="11.9">11.9 Sound and signals</a></li><li><a href="../lessons/maps.html" data-lesson="11.10">11.10 Maps and geographic data</a></li><li><a href="../lessons/biology.html" data-lesson="11.11">11.11 Biology with Biopython</a></li><li><a href="../lessons/gpu-computing.html" data-lesson="11.12">11.12 GPU computing with PyOpenCL</a></li><li><a href="../lessons/pyramid-and-tornado.html" data-lesson="11.13">11.13 Other web frameworks: Pyramid and Tornado</a></li></ul></details><details class="group" data-group="module-12" open><summary>12. Projects<span class="tally"></span></summary><ul><li><a href="../lessons/number-guessing-game.html" data-lesson="12.1">12.1 Number guessing game</a></li><li><a href="../lessons/tip-and-bill-splitter.html" data-lesson="12.2">12.2 Tip and bill splitter</a></li><li><a href="../lessons/hangman.html" data-lesson="12.3">12.3 Hangman</a></li><li><a href="../lessons/quiz-game.html" data-lesson="12.4">12.4 Quiz game</a></li><li><a href="../lessons/secret-messages.html" data-lesson="12.5">12.5 Secret messages</a></li><li><a href="../lessons/expense-tracker.html" data-lesson="12.6">12.6 Expense tracker</a></li><li><a href="../lessons/to-do-command-line.html" data-lesson="12.7">12.7 To-do list for the command line</a></li><li><a href="../lessons/text-adventure.html" data-lesson="12.8">12.8 Text adventure</a></li><li><a href="../lessons/contact-book.html" data-lesson="12.9">12.9 Contact book with a database</a></li><li><a href="../lessons/log-analyser.html" data-lesson="12.10">12.10 Log file analyser</a></li><li><a href="../lessons/unbeatable-tic-tac-toe.html" data-lesson="12.11">12.11 Unbeatable tic-tac-toe</a></li><li><a href="../lessons/maze-maker.html" data-lesson="12.12">12.12 Maze maker and solver</a></li><li><a href="../lessons/sales-report.html" data-lesson="12.13">12.13 Sales data report</a></li><li><a href="../lessons/spam-filter.html" data-lesson="12.14">12.14 Spam filter</a></li><li><a href="../lessons/small-language.html" data-lesson="12.15">12.15 A small programming language</a></li><li><a href="../lessons/static-site-generator.html" data-lesson="12.16">12.16 Static site generator</a></li><li><a href="../lessons/blog-with-flask.html" data-lesson="12.17">12.17 A blog with Flask</a></li><li><a href="../lessons/task-api-with-fastapi.html" data-lesson="12.18" aria-current=page>12.18 A task API with FastAPI</a><ul><li><a href="#what-you-ll-make">What you&#x27;ll make</a></li><li><a href="#step-by-step">Step by step</a></li><li><a href="#the-whole-program">The whole program</a></li><li><a href="#go-further">Go further</a></li></ul></li><li><a href="../lessons/library-with-django.html" data-lesson="12.19">12.19 Library catalogue with Django</a></li></ul></details><details class="group" data-group="how-to"><summary>How do I…<span class="tally"></span></summary><ul><li><a href="../how-to/average-per-group.html">calculate an average per group?</a></li><li><a href="../how-to/calculate-days-between-two-dates.html">calculate the days between two dates?</a></li><li><a href="../how-to/check-if-a-file-exists.html">check if a file exists?</a></li><li><a href="../how-to/check-the-type-of-a-value.html">check the type of a value?</a></li><li><a href="../how-to/copy-a-list-or-dictionary.html">copy a list or dictionary?</a></li><li><a href="../how-to/copy-move-or-delete-a-file.html">copy, move or delete a file?</a></li><li><a href="../how-to/count-the-words-in-a-text.html">count the words in a text?</a></li><li><a href="../how-to/find-the-most-common-item.html">count things and find the most common one?</a></li><li><a href="../how-to/deal-with-missing-values.html">deal with missing values in a table?</a></li><li><a href="../how-to/do-several-things-at-once.html">do several slow things at the same time?</a></li><li><a href="../how-to/download-a-file.html">download a file from the web?</a></li><li><a href="../how-to/find-all-numbers-in-a-text.html">find all the numbers in a text?</a></li><li><a href="../how-to/find-the-largest-items.html">find the largest few items?</a></li><li><a href="../how-to/find-the-position-of-an-item.html">find the position of an item?</a></li><li><a href="../how-to/find-similar-words.html">find words that are nearly the same?</a></li><li><a href="../how-to/flatten-a-nested-list.html">flatten a list of lists?</a></li><li><a href="../how-to/install-a-package.html">install a package?</a></li><li><a href="../how-to/remember-results.html">keep a function from doing the same work twice?</a></li><li><a href="../how-to/read-a-setting-from-the-environment.html">keep a password or key out of my code?</a></li><li><a href="../how-to/ask-until-the-answer-is-valid.html">keep asking until the answer is valid?</a></li><li><a href="../how-to/filter-a-list.html">keep only some items of a list?</a></li><li><a href="../how-to/line-up-text-in-columns.html">line up text in columns?</a></li><li><a href="../how-to/list-all-files-in-a-folder.html">list all the files in a folder?</a></li><li><a href="../how-to/make-a-bar-chart.html">make a bar chart?</a></li><li><a href="../how-to/make-a-random-choice.html">make a random choice?</a></li><li><a href="../how-to/make-a-safe-password.html">make a safe password or a random code?</a></li><li><a href="../how-to/zip-and-unzip-files.html">make or open a zip file?</a></li><li><a href="../how-to/print-an-object-nicely.html">make print show something useful for my object?</a></li><li><a href="../how-to/measure-how-long-something-takes.html">measure how long something takes?</a></li><li><a href="../how-to/merge-two-dictionaries.html">merge two dictionaries?</a></li><li><a href="../how-to/print-without-a-new-line.html">print without starting a new line?</a></li><li><a href="../how-to/read-a-csv-file.html">read a CSV file?</a></li><li><a href="../how-to/read-a-file.html">read a text file?</a></li><li><a href="../how-to/read-an-excel-file.html">read an Excel file?</a></li><li><a href="../how-to/read-and-write-json.html">read and write JSON?</a></li><li><a href="../how-to/remove-an-item-from-a-list.html">remove an item from a list or a dictionary?</a></li><li><a href="../how-to/remove-duplicates-from-a-list.html">remove duplicates from a list?</a></li><li><a href="../how-to/rename-many-files.html">rename many files at once?</a></li><li><a href="../how-to/repeat-something-n-times.html">repeat something a number of times?</a></li><li><a href="../how-to/replace-text-in-a-file.html">replace text in a file?</a></li><li><a href="../how-to/reverse-a-list-or-text.html">reverse a list or a text?</a></li><li><a href="../how-to/round-a-number.html">round a number?</a></li><li><a href="../how-to/run-a-python-file.html">run a Python file?</a></li><li><a href="../how-to/save-objects-to-a-file.html">save my own objects to a file?</a></li><li><a href="../how-to/send-an-email.html">send an email?</a></li><li><a href="../how-to/send-data-to-an-api.html">send data to an API?</a></li><li><a href="../how-to/share-a-folder-on-your-network.html">share a folder on my network?</a></li><li><a href="../how-to/show-the-date-and-time.html">show today&#x27;s date and the time?</a></li><li><a href="../how-to/sort-a-dictionary-by-value.html">sort a dictionary by its values?</a></li><li><a href="../how-to/sort-a-list-of-dictionaries.html">sort a list of dictionaries?</a></li><li><a href="../how-to/sort-a-list-of-objects.html">sort a list of my own objects?</a></li><li><a href="../how-to/sort-a-list.html">sort a list?</a></li><li><a href="../how-to/split-a-list-into-chunks.html">split a list into chunks?</a></li><li><a href="../how-to/split-a-text-at-several-signs.html">split a text at several different signs?</a></li><li><a href="../how-to/run-another-program.html">start another program from Python?</a></li><li><a href="../how-to/stop-a-program.html">stop a program early?</a></li><li><a href="../how-to/swap-two-variables.html">swap two variables?</a></li><li><a href="../how-to/join-a-list-into-text.html">turn a list into text?</a></li><li><a href="../how-to/turn-text-into-a-number.html">turn text into a number?</a></li><li><a href="../how-to/write-to-a-file.html">write to a file?</a></li></ul></details><details class="group" data-group="syntax"><summary>Syntax reference<span class="tally"></span></summary><ul><li><a href="../syntax/values-and-operators.html">Values and operators</a></li><li><a href="../syntax/strings.html">Strings</a></li><li><a href="../syntax/control-flow.html">Control flow</a></li><li><a href="../syntax/functions.html">Functions</a></li><li><a href="../syntax/collections.html">Lists, tuples, dictionaries and sets</a></li><li><a href="../syntax/files-and-errors.html">Files and errors</a></li><li><a href="../syntax/classes.html">Classes</a></li><li><a href="../syntax/advanced-features.html">Advanced features</a></li></ul></details><a class="single" href="../progress.html">Your progress</a></nav>
+<main id="main" class="lesson">
+<h1>A task API with FastAPI</h1>
+<p class="lead">A service that an app on your phone could use: with users, tokens, filters, and tests for everything.</p>
+<p class="facts">Project 12.18, in Projects.
+ You should already know FastAPI (lessons 10.7 to 10.10).
+</p>
+<h2 id="what-you-ll-make">What you’ll make</h2>
+<figure class="still"><figcaption>What another program can do with it</figcaption><pre class="show"><code>POST   /users                   make an account, and get a token
+POST   /tasks                   add a task
+GET    /tasks?done=false&amp;tag=home&amp;sort=due
+PATCH  /tasks/7                 change a part of it
+DELETE /tasks/7
+GET    /summary                 how many, how many done, how many too late</code></pre></figure>
+<p>It’s the to-do list from <a href="../lessons/to-do-command-line.html">project 12.7</a> again, but this time as a service: for many users at once, and for every kind of app. Each user only sees their own tasks.</p>
+<p>An API is a promise to other programmers. They can’t see your code, only what goes in and what comes out. So this project is about being precise: which data is good, which error comes when, and tests that show it.</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">File</th><th scope="col">What’s in it</th></tr></thead><tbody><tr><td><code class="short">models.py</code></td><td>the tables (SQLAlchemy)</td></tr><tr><td><code class="short">schemas.py</code></td><td>what goes in and comes out (Pydantic)</td></tr><tr><td><code class="short">service.py</code></td><td>the rules: what can you do with tasks?</td></tr><tr><td><code class="short">main.py</code></td><td>addresses, status codes, who are you?</td></tr></tbody></table></div>
+<p><code class="short">service.py</code> doesn’t know anything about HTTP. It could just as well be used by a program for the terminal.</p>
+<h2 id="step-by-step">Step by step</h2>
+<h3 id="step-1-what-s-a-good-task">Step 1: what’s a good task?</h3>
+<section class="exercise" id="exercise-api-schema" data-key="api-schema"><h3>Exercise 1: The model for new tasks<span class="solved" hidden>Solved</span></h3><p>Write the Pydantic model <code class="short">TaskIn</code>:</p>
+<ul><li><code class="short">title</code>: a text. Spaces around it are taken off, and after that it has 1 to 100 characters.</li><li><code class="short">due</code>: a date, or <code class="short">None</code> (that’s also the default)</li><li><code class="short">tags</code>: a list of texts, empty by default. They become small letters without spaces around them, without doubles, and sorted. Empty ones are left out. At most 5 are allowed.</li><li>Fields that aren’t known are refused.</li></ul><figure class="code" data-typed=""><div class="editor"><div class="layers"><pre aria-hidden="true"><code>from datetime import date
+from pydantic import BaseModel, ConfigDict, Field, field_validator
+
+class TaskIn(BaseModel):
+    title: str
+
+print(TaskIn(title=&quot; Paint the door &quot;, due=&quot;2027-03-01&quot;, tags=[&quot;Home&quot;, &quot;home &quot;]))
+</code></pre><textarea rows="7" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Your code: The model for new tasks" aria-describedby="editor-help">
+from datetime import date
+from pydantic import BaseModel, ConfigDict, Field, field_validator
+
+class TaskIn(BaseModel):
+    title: str
+
+print(TaskIn(title=&quot; Paint the door &quot;, due=&quot;2027-03-01&quot;, tags=[&quot;Home&quot;, &quot;home &quot;]))</textarea></div></div><div class="actions"><button type="button" class="check">Check my answer</button><button type="button" class="second run">Run</button><button type="button" class="plain reset" hidden>Start again</button><span class="state" role="status"></span></div><div class="paper" hidden><p>Output</p><pre tabindex="0" aria-label="Output"></pre></div><ul class="results" aria-live="polite" hidden></ul></figure><div class="help"><button type="button" class="plain hint">Show a hint</button><ol class="hints"><li hidden><code>model_config = ConfigDict(extra=&quot;forbid&quot;, str_strip_whitespace=True)</code> does two of these things at once, before the length is checked.</li><li hidden><code>@field_validator(&quot;tags&quot;)</code> with <code>sorted({tag.strip().lower() for tag in tags} - {&quot;&quot;})</code>, and a <code class="short">ValueError</code> if there are more than 5.</li></ol><details><summary>Show the solution</summary><pre class="show"><code>from datetime import date
+from pydantic import BaseModel, ConfigDict, Field, field_validator
+
+class TaskIn(BaseModel):
+    model_config = ConfigDict(extra=&quot;forbid&quot;, str_strip_whitespace=True)
+
+    title: str = Field(min_length=1, max_length=100)
+    due: date | None = None
+    tags: list[str] = []
+
+    @field_validator(&quot;tags&quot;)
+    @classmethod
+    def tidy(cls, tags):
+        tidied = sorted({tag.strip().lower() for tag in tags} - {&quot;&quot;})
+        if len(tidied) &gt; 5:
+            raise ValueError(&quot;at most 5 tags&quot;)
+        return tidied
+
+print(TaskIn(title=&quot; Paint the door &quot;, due=&quot;2027-03-01&quot;, tags=[&quot;Home&quot;, &quot;home &quot;]))</code></pre></details></div><script type="application/json" class="tests">"from pydantic import ValidationError as _VE\ndef _wrong(**data):\n    try:\n        return f\"no error, but {TaskIn(**data)}\"\n    except _VE as _problem:\n        return {_e[\"loc\"][0] for _e in _problem.errors()}\n# Only a title\n_t = TaskIn(title=\"  tea \")\nassert _t.model_dump() == {\"title\": \"tea\", \"due\": None, \"tags\": []}, f\"I got {_t.model_dump()}.\"\n# The title\nassert _wrong(title=\"   \") == {\"title\"}, f\"A title of only spaces isn't a title. I got {_wrong(title='   ')}.\"\nassert _wrong(title=\"x\" * 101) == {\"title\"} and TaskIn(title=\" \" + \"x\" * 100 + \" \").title == \"x\" * 100 and _wrong() == {\"title\"}\n# The date\nassert TaskIn(title=\"a\", due=\"2027-03-01\").due == date(2027, 3, 1) and _wrong(title=\"a\", due=\"soon\") == {\"due\"}\n# Tags\nassert TaskIn(title=\"a\", tags=[\"Work\", \" home\", \"HOME\", \"\", \"work\"]).tags == [\"home\", \"work\"], f\"I got {TaskIn(title='a', tags=['Work', ' home', 'HOME', '', 'work']).tags}.\"\nassert _wrong(title=\"a\", tags=list(\"abcdef\")) == {\"tags\"} and len(TaskIn(title=\"a\", tags=[\"a\", \"A\", \"b\", \"c\", \"d\", \"e\"]).tags) == 5, \"6 tags of which 2 are the same are 5 tags, and that's allowed.\"\nassert TaskIn(title=\"a\").tags is not TaskIn(title=\"b\").tags\n# Unknown fields\nassert _wrong(title=\"a\", done=True) == {\"done\"}, \"A field that isn't known, such as `done`, should be refused.\""</script></section>
+<h3 id="step-2-find-what-s-asked-for">Step 2: find what’s asked for</h3>
+<section class="exercise" id="exercise-api-find" data-key="api-find"><h3>Exercise 2: Filters that work together<span class="solved" hidden>Solved</span></h3><p>Write <code>find(db, owner, done=None, text=&quot;&quot;, sort=&quot;id&quot;)</code>. It returns a list with the tasks of this owner. With <code class="short">done=True</code> or <code class="short">done=False</code>, only those. With a <code class="short">text</code>, only tasks that have it in the title, whatever the capitals. <code class="short">sort=&quot;due&quot;</code> puts the earliest date first, and tasks without a date at the end. With the same date, and with <code class="short">sort=&quot;id&quot;</code>, the lowest number comes first. Do it all in one query.</p><figure class="code" data-typed=""><div class="editor"><div class="layers"><pre aria-hidden="true"><code>from datetime import date
+from sqlalchemy import create_engine, select
+from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column
+
+class Base(DeclarativeBase):
+    pass
+
+class Task(Base):
+    __tablename__ = &quot;tasks&quot;
+    id: Mapped[int] = mapped_column(primary_key=True)
+    owner: Mapped[str]
+    title: Mapped[str]
+    due: Mapped[date | None]
+    done: Mapped[bool] = mapped_column(default=False)
+
+def find(db, owner, done=None, text=&quot;&quot;, sort=&quot;id&quot;):
+    return db.scalars(select(Task)).all()
+</code></pre><textarea rows="17" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Your code: Filters that work together" aria-describedby="editor-help">
+from datetime import date
+from sqlalchemy import create_engine, select
+from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column
+
+class Base(DeclarativeBase):
+    pass
+
+class Task(Base):
+    __tablename__ = &quot;tasks&quot;
+    id: Mapped[int] = mapped_column(primary_key=True)
+    owner: Mapped[str]
+    title: Mapped[str]
+    due: Mapped[date | None]
+    done: Mapped[bool] = mapped_column(default=False)
+
+def find(db, owner, done=None, text=&quot;&quot;, sort=&quot;id&quot;):
+    return db.scalars(select(Task)).all()</textarea></div></div><div class="actions"><button type="button" class="check">Check my answer</button><button type="button" class="second run">Run</button><button type="button" class="plain reset" hidden>Start again</button><span class="state" role="status"></span></div><div class="paper" hidden><p>Output</p><pre tabindex="0" aria-label="Output"></pre></div><ul class="results" aria-live="polite" hidden></ul></figure><div class="help"><button type="button" class="plain hint">Show a hint</button><ol class="hints"><li hidden>Begin with <code>query = select(Task).where(Task.owner == owner)</code>, and make it longer with each filter.</li><li hidden><code>Task.title.icontains(text, autoescape=True)</code> doesn’t look at capitals.</li><li hidden><code>query.order_by(Task.due.is_(None), Task.due, Task.id)</code>: <code class="short">False</code> comes before <code class="short">True</code>.</li></ol><details><summary>Show the solution</summary><pre class="show"><code>from datetime import date
+from sqlalchemy import create_engine, select
+from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column
+
+class Base(DeclarativeBase):
+    pass
+
+class Task(Base):
+    __tablename__ = &quot;tasks&quot;
+    id: Mapped[int] = mapped_column(primary_key=True)
+    owner: Mapped[str]
+    title: Mapped[str]
+    due: Mapped[date | None]
+    done: Mapped[bool] = mapped_column(default=False)
+
+def find(db, owner, done=None, text=&quot;&quot;, sort=&quot;id&quot;):
+    query = select(Task).where(Task.owner == owner)
+    if done is not None:
+        query = query.where(Task.done == done)
+    if text:
+        query = query.where(Task.title.icontains(text, autoescape=True))
+    if sort == &quot;due&quot;:
+        query = query.order_by(Task.due.is_(None), Task.due)
+    return db.scalars(query.order_by(Task.id)).all()</code></pre></details></div><script type="application/json" class="tests">"from sqlalchemy import event as _event\n_e = create_engine(\"sqlite://\"); Base.metadata.create_all(_e); _db = Session(_e)\n_db.add_all([Task(owner=\"ana\", title=\"Paint the door\", due=date(2027, 3, 1)), Task(owner=\"ana\", title=\"call Bo\", done=True), Task(owner=\"bo\", title=\"Paint a cat\"),\n             Task(owner=\"ana\", title=\"Buy paint\", due=date(2027, 2, 1)), Task(owner=\"ana\", title=\"100% tea\", due=date(2027, 3, 1), done=True)])\n_db.commit()\n_ids = lambda *a, **k: [_t.id for _t in find(_db, *a, **k)]\n# Only your own\nassert _ids(\"ana\") == [1, 2, 4, 5] and _ids(\"bo\") == [3] and _ids(\"cleo\") == [], f\"The tasks of ana are {_ids('ana')}.\"\n# Done or not\nassert _ids(\"ana\", done=True) == [2, 5] and _ids(\"ana\", done=False) == [1, 4], f\"With done=False I got {_ids('ana', done=False)}. Note that False is something else than None.\"\n# A text\nassert _ids(\"ana\", text=\"PAINT\") == [1, 4], f\"For PAINT I got {_ids('ana', text='PAINT')}.\"\nassert _ids(\"ana\", text=\"%\") == [5], \"A % in the text is an ordinary sign.\"\n# The order\nassert _ids(\"ana\", sort=\"due\") == [4, 1, 5, 2], f\"Sorted by date I got {_ids('ana', sort='due')}. Tasks without a date come last.\"\n# Everything together, in one query\n_seen = []\n_event.listen(_e, \"before_cursor_execute\", lambda c, cur, statement, *rest: _seen.append(statement))\nassert _ids(\"ana\", done=False, text=\"paint\", sort=\"due\") == [4, 1] and len(_seen) == 1, f\"It should take one query, and you asked {len(_seen)}.\""</script></section>
+<h3 id="step-3-who-are-you">Step 3: who are you?</h3>
+<section class="exercise" id="exercise-api-token" data-key="api-token"><h3>Exercise 3: Tokens<span class="solved" hidden>Solved</span></h3><p>Write the class <code class="short">Tokens</code>. <code class="short">give(name)</code> makes an account for that name, and returns a new random token. If the name exists already, it raises a <code class="short">ValueError</code>. <code class="short">who(token)</code> returns the name, or <code class="short">None</code>. The tokens themselves may not be kept: only their fingerprint, with SHA-256.</p><figure class="code" data-typed=""><div class="editor"><div class="layers"><pre aria-hidden="true"><code>import hashlib
+import secrets
+
+class Tokens:
+    def __init__(self):
+        self.names = {}
+
+    def give(self, name):
+        return name
+
+    def who(self, token):
+        return self.names.get(token)
+
+tokens = Tokens()
+token = tokens.give(&quot;ana&quot;)
+print(tokens.who(token), tokens.who(&quot;guess&quot;))
+</code></pre><textarea rows="16" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Your code: Tokens" aria-describedby="editor-help">
+import hashlib
+import secrets
+
+class Tokens:
+    def __init__(self):
+        self.names = {}
+
+    def give(self, name):
+        return name
+
+    def who(self, token):
+        return self.names.get(token)
+
+tokens = Tokens()
+token = tokens.give(&quot;ana&quot;)
+print(tokens.who(token), tokens.who(&quot;guess&quot;))</textarea></div></div><div class="actions"><button type="button" class="check">Check my answer</button><button type="button" class="second run">Run</button><button type="button" class="plain reset" hidden>Start again</button><span class="state" role="status"></span></div><div class="paper" hidden><p>Output</p><pre tabindex="0" aria-label="Output"></pre></div><ul class="results" aria-live="polite" hidden></ul></figure><div class="help"><button type="button" class="plain hint">Show a hint</button><ol class="hints"><li hidden><code>hashlib.sha256(token.encode()).hexdigest()</code> is the fingerprint. Use it as the key in the dictionary.</li></ol><details><summary>Show the solution</summary><pre class="show"><code>import hashlib
+import secrets
+
+class Tokens:
+    def __init__(self):
+        self.names = {}
+
+    @staticmethod
+    def fingerprint(token):
+        return hashlib.sha256(token.encode()).hexdigest()
+
+    def give(self, name):
+        if name in self.names.values():
+            raise ValueError(f&quot;{name} exists already&quot;)
+        token = secrets.token_urlsafe(32)
+        self.names[self.fingerprint(token)] = name
+        return token
+
+    def who(self, token):
+        return self.names.get(self.fingerprint(token))
+
+tokens = Tokens()
+token = tokens.give(&quot;ana&quot;)
+print(tokens.who(token), tokens.who(&quot;guess&quot;))</code></pre></details></div><script type="application/json" class="tests">"_t = Tokens()\n_a, _b = _t.give(\"ana\"), _t.give(\"bo\")\n# The right name\nassert _t.who(_a) == \"ana\" and _t.who(_b) == \"bo\", \"who should find the name that belongs to the token.\"\nassert _t.who(\"guess\") is None and _t.who(\"\") is None and _t.who(\"ana\") is None\n# Tokens that nobody can guess\nassert len(_a) >= 32 and _a != _b and Tokens().give(\"ana\") != _a, \"Each token should be random, with at least 32 characters.\"\n# A name only once\ntry:\n    _t.give(\"ana\")\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError(\"The name ana exists already. That should give a ValueError.\")\n# The tokens aren't kept\nassert _a not in str(vars(_t)), \"If someone steals your data, they have all the tokens. Only keep the fingerprints.\"\nassert all(len(_k) == 64 for _k in _t.names) or len(_t.names) == 2"</script></section>
+<h2 id="the-whole-program">The whole program</h2>
+<p>Install <code class="short">&quot;fastapi[standard]&quot;</code>, <code class="short">sqlalchemy</code> and <code class="short">pytest</code>. Then make these files, and next to them in <code class="short">tasks</code> an empty file <code class="short">__init__.py</code>, which makes it a package:</p>
+<figure class="file"><figcaption>Empty<span class="mark name">tasks/__init__.py</span></figcaption><pre class="show"><code></code></pre><div class="actions"><button type="button" class="second copy">Copy the code</button><span class="state" role="status"></span></div></figure>
+<figure class="file"><figcaption>The tables<span class="mark name">tasks/models.py</span></figcaption><pre class="show"><code>from datetime import date
+
+from sqlalchemy import JSON, ForeignKey, String
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
+
+
+class Base(DeclarativeBase):
+    pass
+
+
+class User(Base):
+    __tablename__ = &quot;users&quot;
+    id: Mapped[int] = mapped_column(primary_key=True)
+    name: Mapped[str] = mapped_column(String(40), unique=True)
+    token_hash: Mapped[str] = mapped_column(String(64), unique=True, index=True)
+    tasks: Mapped[list[&quot;Task&quot;]] = relationship(back_populates=&quot;owner&quot;, cascade=&quot;all, delete-orphan&quot;)
+
+
+class Task(Base):
+    __tablename__ = &quot;tasks&quot;
+    id: Mapped[int] = mapped_column(primary_key=True)
+    owner_id: Mapped[int] = mapped_column(ForeignKey(&quot;users.id&quot;), index=True)
+    title: Mapped[str] = mapped_column(String(100))
+    due: Mapped[date | None]
+    done: Mapped[bool] = mapped_column(default=False)
+    tags: Mapped[list[str]] = mapped_column(JSON, default=list)
+    owner: Mapped[User] = relationship(back_populates=&quot;tasks&quot;)</code></pre><div class="actions"><button type="button" class="second copy">Copy the code</button><span class="state" role="status"></span></div></figure>
+<figure class="file"><figcaption>What goes in and comes out<span class="mark name">tasks/schemas.py</span></figcaption><pre class="show"><code>from datetime import date
+from typing import Annotated, Literal
+
+from pydantic import AfterValidator, BaseModel, ConfigDict, Field
+
+
+def tidy(tags: list[str]) -&gt; list[str]:
+    &quot;&quot;&quot;Small letters, sorted, no doubles, and not too many.&quot;&quot;&quot;
+    tidied = sorted({tag.strip().lower() for tag in tags} - {&quot;&quot;})
+    if len(tidied) &gt; 5:
+        raise ValueError(&quot;at most 5 tags&quot;)
+    return tidied
+
+
+Title = Annotated[str, Field(min_length=1, max_length=100)]
+Tags = Annotated[list[str], AfterValidator(tidy)]
+
+
+class In(BaseModel):
+    &quot;&quot;&quot;For everything that comes from outside: strict about what it doesn&#x27;t know.&quot;&quot;&quot;
+
+    model_config = ConfigDict(extra=&quot;forbid&quot;, str_strip_whitespace=True)
+
+
+class UserIn(In):
+    name: str = Field(pattern=r&quot;^[a-z][a-z0-9_-]{1,39}$&quot;, examples=[&quot;ana&quot;])
+
+
+class TaskIn(In):
+    title: Title
+    due: date | None = None
+    tags: Tags = []
+
+
+class TaskChange(In):
+    &quot;&quot;&quot;All fields may be left out. What isn&#x27;t sent, stays as it is.&quot;&quot;&quot;
+
+    title: Title = &quot;&quot;
+    due: date | None = None
+    tags: Tags = []
+    done: bool = False
+
+
+class TaskOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    title: str
+    due: date | None
+    done: bool
+    tags: list[str]
+
+
+class Token(BaseModel):
+    token: str
+
+
+class Summary(BaseModel):
+    total: int
+    done: int
+    too_late: int
+
+
+class Filters(In):
+    &quot;&quot;&quot;The query parameters of GET /tasks.&quot;&quot;&quot;
+
+    done: bool | None = None
+    text: str = &quot;&quot;
+    tag: str = &quot;&quot;
+    sort: Literal[&quot;id&quot;, &quot;due&quot;] = &quot;id&quot;
+    skip: int = Field(default=0, ge=0)
+    limit: int = Field(default=20, ge=1, le=100)</code></pre><div class="actions"><button type="button" class="second copy">Copy the code</button><span class="state" role="status"></span></div></figure>
+<figure class="file"><figcaption>The rules<span class="mark name">tasks/service.py</span></figcaption><pre class="show"><code>&quot;&quot;&quot;What you can do with users and tasks. Nothing here knows about HTTP.&quot;&quot;&quot;
+import hashlib
+import secrets
+from datetime import date
+
+from sqlalchemy import func, select
+from sqlalchemy.exc import IntegrityError
+from sqlalchemy.orm import Session
+
+from .models import Task, User
+from .schemas import Filters, Summary, TaskChange, TaskIn
+
+
+class NotFound(Exception):
+    pass
+
+
+class NameTaken(Exception):
+    pass
+
+
+def fingerprint(token: str) -&gt; str:
+    return hashlib.sha256(token.encode()).hexdigest()
+
+
+def register(db: Session, name: str) -&gt; str:
+    &quot;&quot;&quot;Makes an account. Returns the token, which is shown only this once.&quot;&quot;&quot;
+    token = secrets.token_urlsafe(32)
+    db.add(User(name=name, token_hash=fingerprint(token)))
+    try:
+        db.commit()
+    except IntegrityError:
+        db.rollback()
+        raise NameTaken(name) from None
+    return token
+
+
+def user_of(db: Session, token: str) -&gt; User | None:
+    return db.scalar(select(User).where(User.token_hash == fingerprint(token)))
+
+
+def add(db: Session, user: User, data: TaskIn) -&gt; Task:
+    task = Task(owner=user, **data.model_dump())
+    db.add(task)
+    db.commit()
+    return task
+
+
+def get(db: Session, user: User, number: int) -&gt; Task:
+    &quot;&quot;&quot;Only your own. Someone else&#x27;s task doesn&#x27;t exist, as far as you know.&quot;&quot;&quot;
+    task = db.scalar(select(Task).where(Task.id == number, Task.owner == user))
+    if task is None:
+        raise NotFound(number)
+    return task
+
+
+def find(db: Session, user: User, filters: Filters) -&gt; list[Task]:
+    query = select(Task).where(Task.owner == user)
+    if filters.done is not None:
+        query = query.where(Task.done == filters.done)
+    if filters.text:
+        query = query.where(Task.title.icontains(filters.text, autoescape=True))
+    if filters.tag:
+        query = query.where(func.json(Task.tags).contains(f&#x27;&quot;{filters.tag.lower()}&quot;&#x27;, autoescape=True))
+    if filters.sort == &quot;due&quot;:
+        query = query.order_by(Task.due.is_(None), Task.due)
+    return list(db.scalars(query.order_by(Task.id).offset(filters.skip).limit(filters.limit)))
+
+
+def change(db: Session, user: User, number: int, data: TaskChange) -&gt; Task:
+    task = get(db, user, number)
+    for name, value in data.model_dump(exclude_unset=True).items():
+        setattr(task, name, value)
+    db.commit()
+    return task
+
+
+def delete(db: Session, user: User, number: int) -&gt; None:
+    db.delete(get(db, user, number))
+    db.commit()
+
+
+def summary(db: Session, user: User, today: date) -&gt; Summary:
+    late = Task.due &lt; today
+    total, done, too_late = db.execute(
+        select(func.count(), func.count().filter(Task.done), func.count().filter(late, ~Task.done)).where(Task.owner == user)).one()
+    return Summary(total=total, done=done, too_late=too_late)</code></pre><div class="actions"><button type="button" class="second copy">Copy the code</button><span class="state" role="status"></span></div></figure>
+<figure class="file"><figcaption>The addresses<span class="mark name">tasks/main.py</span></figcaption><pre class="show"><code>import os
+from contextlib import asynccontextmanager
+from datetime import date
+from typing import Annotated
+
+from fastapi import Depends, FastAPI, HTTPException, Query, Request
+from fastapi.responses import JSONResponse
+from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
+from sqlalchemy import create_engine
+from sqlalchemy.orm import Session
+
+from . import service
+from .models import Base, Task, User
+from .schemas import Filters, Summary, TaskChange, TaskIn, TaskOut, Token, UserIn
+
+engine = create_engine(os.environ.get(&quot;DATABASE_URL&quot;, &quot;sqlite:///tasks.db&quot;))
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    Base.metadata.create_all(engine)
+    yield
+
+
+app = FastAPI(title=&quot;Tasks&quot;, version=&quot;1.0&quot;, lifespan=lifespan)
+
+
+# ----- what the pages need ----------------------------------------------------
+
+def get_db():
+    with Session(engine) as db:
+        yield db
+
+
+def get_today() -&gt; date:
+    return date.today()
+
+
+Db = Annotated[Session, Depends(get_db)]
+
+
+def current_user(db: Db, sent: Annotated[HTTPAuthorizationCredentials, Depends(HTTPBearer())]) -&gt; User:
+    user = service.user_of(db, sent.credentials)
+    if user is None:
+        raise HTTPException(401, &quot;unknown token&quot;)
+    return user
+
+
+Me = Annotated[User, Depends(current_user)]
+
+
+@app.exception_handler(service.NotFound)
+def not_found(request: Request, problem: service.NotFound):
+    return JSONResponse({&quot;detail&quot;: &quot;no such task&quot;}, status_code=404)
+
+
+@app.exception_handler(service.NameTaken)
+def name_taken(request: Request, problem: service.NameTaken):
+    return JSONResponse({&quot;detail&quot;: f&quot;the name {problem} is taken&quot;}, status_code=409)
+
+
+# ----- the pages --------------------------------------------------------------
+
+@app.post(&quot;/users&quot;, status_code=201)
+def register(user: UserIn, db: Db) -&gt; Token:
+    &quot;&quot;&quot;Make an account. Keep the token: you can&#x27;t ask for it again.&quot;&quot;&quot;
+    return Token(token=service.register(db, user.name))
+
+
+@app.post(&quot;/tasks&quot;, status_code=201, response_model=TaskOut)
+def add(data: TaskIn, me: Me, db: Db) -&gt; Task:
+    return service.add(db, me, data)
+
+
+@app.get(&quot;/tasks&quot;, response_model=list[TaskOut])
+def find(filters: Annotated[Filters, Query()], me: Me, db: Db) -&gt; list[Task]:
+    return service.find(db, me, filters)
+
+
+@app.get(&quot;/tasks/{number}&quot;, response_model=TaskOut)
+def read(number: int, me: Me, db: Db) -&gt; Task:
+    return service.get(db, me, number)
+
+
+@app.patch(&quot;/tasks/{number}&quot;, response_model=TaskOut)
+def change(number: int, data: TaskChange, me: Me, db: Db) -&gt; Task:
+    &quot;&quot;&quot;Change only the fields that you send.&quot;&quot;&quot;
+    return service.change(db, me, number, data)
+
+
+@app.delete(&quot;/tasks/{number}&quot;, status_code=204)
+def delete(number: int, me: Me, db: Db) -&gt; None:
+    service.delete(db, me, number)
+
+
+@app.get(&quot;/summary&quot;)
+def summary(me: Me, db: Db, today: Annotated[date, Depends(get_today)]) -&gt; Summary:
+    return service.summary(db, me, today)</code></pre><div class="actions"><button type="button" class="second copy">Copy the code</button><span class="state" role="status"></span></div></figure>
+<ul><li>The errors <code class="short">NotFound</code> and <code class="short">NameTaken</code> are from the service. In one place, <code class="short">main.py</code> says which status belongs to them. So not a single page has to think about it.</li><li><code class="short">get_today</code> looks like an unnecessary function. But in a test you can replace it, and then it’s 1 March for ever.</li><li><code class="short">change</code> uses <code class="short">exclude_unset</code>: with <code class="short">{&quot;due&quot;: null}</code> you take the date away, and without <code class="short">due</code> it stays.</li></ul>
+<p>And the tests:</p>
+<figure class="file"><figcaption>Two users, who don’t see each other’s things<span class="mark name">tests/test_api.py</span></figcaption><pre class="show"><code>from datetime import date
+
+import pytest
+from fastapi.testclient import TestClient
+from sqlalchemy import create_engine
+from sqlalchemy.orm import Session
+
+from tasks.main import app, get_db, get_today
+from tasks.models import Base
+
+
+@pytest.fixture
+def api(tmp_path):
+    engine = create_engine(f&quot;sqlite:///{tmp_path / &#x27;test.db&#x27;}&quot;)
+    Base.metadata.create_all(engine)
+
+    def test_db():
+        with Session(engine) as db:
+            yield db
+
+    app.dependency_overrides = {get_db: test_db, get_today: lambda: date(2027, 3, 1)}
+    yield TestClient(app)
+    app.dependency_overrides = {}
+    engine.dispose()
+
+
+@pytest.fixture
+def login(api):
+    def make(name):
+        client = TestClient(app)
+        client.headers[&quot;Authorization&quot;] = f&quot;Bearer {api.post(&#x27;/users&#x27;, json={&#x27;name&#x27;: name}).json()[&#x27;token&#x27;]}&quot;
+        return client
+    return make
+
+
+def test_add_and_read(login):
+    ana = login(&quot;ana&quot;)
+    reply = ana.post(&quot;/tasks&quot;, json={&quot;title&quot;: &quot; Paint the door &quot;, &quot;due&quot;: &quot;2027-03-05&quot;, &quot;tags&quot;: [&quot;Home&quot;, &quot;home&quot;]})
+    assert reply.status_code == 201
+    assert reply.json() == {&quot;id&quot;: 1, &quot;title&quot;: &quot;Paint the door&quot;, &quot;due&quot;: &quot;2027-03-05&quot;, &quot;done&quot;: False, &quot;tags&quot;: [&quot;home&quot;]}
+    assert ana.get(&quot;/tasks/1&quot;).json() == reply.json()
+
+
+@pytest.mark.parametrize(&quot;data&quot;, [{}, {&quot;title&quot;: &quot;&quot;}, {&quot;title&quot;: &quot;x&quot;, &quot;due&quot;: &quot;soon&quot;}, {&quot;title&quot;: &quot;x&quot;, &quot;owner_id&quot;: 2}])
+def test_bad_tasks(login, data):
+    assert login(&quot;ana&quot;).post(&quot;/tasks&quot;, json=data).status_code == 422
+
+
+def test_change_only_what_was_sent(login):
+    ana = login(&quot;ana&quot;)
+    ana.post(&quot;/tasks&quot;, json={&quot;title&quot;: &quot;a&quot;, &quot;due&quot;: &quot;2027-03-05&quot;, &quot;tags&quot;: [&quot;x&quot;]})
+    assert ana.patch(&quot;/tasks/1&quot;, json={&quot;done&quot;: True}).json() == {&quot;id&quot;: 1, &quot;title&quot;: &quot;a&quot;, &quot;due&quot;: &quot;2027-03-05&quot;, &quot;done&quot;: True, &quot;tags&quot;: [&quot;x&quot;]}
+    assert ana.patch(&quot;/tasks/1&quot;, json={&quot;due&quot;: None}).json()[&quot;due&quot;] is None
+    assert ana.patch(&quot;/tasks/1&quot;, json={&quot;title&quot;: &quot;&quot;}).status_code == 422
+
+
+def test_filters(login):
+    ana = login(&quot;ana&quot;)
+    for title, due, tags in [(&quot;Paint door&quot;, &quot;2027-03-09&quot;, [&quot;home&quot;]), (&quot;Call Bo&quot;, None, [&quot;work&quot;, &quot;home&quot;]), (&quot;Buy paint&quot;, &quot;2027-03-02&quot;, [])]:
+        ana.post(&quot;/tasks&quot;, json={&quot;title&quot;: title, &quot;due&quot;: due, &quot;tags&quot;: tags})
+    ana.patch(&quot;/tasks/2&quot;, json={&quot;done&quot;: True})
+
+    def numbers(query):
+        return [task[&quot;id&quot;] for task in ana.get(f&quot;/tasks?{query}&quot;).json()]
+
+    assert numbers(&quot;&quot;) == [1, 2, 3]
+    assert numbers(&quot;sort=due&quot;) == [3, 1, 2]
+    assert numbers(&quot;done=false&quot;) == [1, 3]
+    assert numbers(&quot;text=PAINT&amp;sort=due&quot;) == [3, 1]
+    assert numbers(&quot;tag=home&quot;) == [1, 2] and numbers(&quot;tag=hom&quot;) == []
+    assert numbers(&quot;skip=1&amp;limit=1&quot;) == [2]
+    assert ana.get(&quot;/tasks?sort=title&quot;).status_code == 422
+
+
+def test_summary(login):
+    ana = login(&quot;ana&quot;)
+    for due in [&quot;2027-02-28&quot;, &quot;2027-02-28&quot;, &quot;2027-03-01&quot;, None]:
+        ana.post(&quot;/tasks&quot;, json={&quot;title&quot;: &quot;x&quot;, &quot;due&quot;: due})
+    ana.patch(&quot;/tasks/1&quot;, json={&quot;done&quot;: True})
+    assert ana.get(&quot;/summary&quot;).json() == {&quot;total&quot;: 4, &quot;done&quot;: 1, &quot;too_late&quot;: 1}
+
+
+def test_other_people(api, login):
+    ana, bo = login(&quot;ana&quot;), login(&quot;bo&quot;)
+    ana.post(&quot;/tasks&quot;, json={&quot;title&quot;: &quot;a secret&quot;})
+    assert bo.get(&quot;/tasks&quot;).json() == []
+    assert bo.get(&quot;/summary&quot;).json()[&quot;total&quot;] == 0
+    for reply in [bo.get(&quot;/tasks/1&quot;), bo.patch(&quot;/tasks/1&quot;, json={&quot;done&quot;: True}), bo.delete(&quot;/tasks/1&quot;)]:
+        assert reply.status_code == 404
+    assert ana.get(&quot;/tasks/1&quot;).json()[&quot;done&quot;] is False
+
+
+def test_every_page_but_one_needs_a_token(api):
+    for path, methods in app.openapi()[&quot;paths&quot;].items():
+        for method in methods:
+            if path != &quot;/users&quot;:
+                reply = api.request(method, path.replace(&quot;{number}&quot;, &quot;1&quot;), headers={&quot;Authorization&quot;: &quot;Bearer guess&quot;})
+                assert reply.status_code == 401, (method, path)
+
+
+def test_a_name_only_once(api):
+    assert api.post(&quot;/users&quot;, json={&quot;name&quot;: &quot;ana&quot;}).status_code == 201
+    assert api.post(&quot;/users&quot;, json={&quot;name&quot;: &quot;ana&quot;}).status_code == 409
+    assert api.post(&quot;/users&quot;, json={&quot;name&quot;: &quot;Not a name!&quot;}).status_code == 422</code></pre><div class="actions"><button type="button" class="second copy">Copy the code</button><span class="state" role="status"></span></div></figure>
+<figure class="terminal"><figcaption>Run the tests</figcaption><pre tabindex="0" aria-label="Run the tests"><span class="prompt">$ </span><kbd>python -m pytest -q</kbd>
+<samp>...........                                                              [100%]</samp>
+<samp>11 passed in 1.18s</samp></pre></figure>
+<p>Start it with <code>python -m uvicorn tasks.main:app --reload</code>, and open <code>http://127.0.0.1:8000/docs</code>. There you can try everything: first make a user, then click on <em>Authorize</em>, and paste the token.</p>
+<p class="download"><a href="../files/12-18-task-api-with-fastapi.zip" download>All the files</a> (zip file, 5 KB). Unpack them, and run the tests first.</p>
+<h2 id="go-further">Go further</h2>
+<ul><li>A page or an app that uses it. Even <a href="../lessons/to-do-command-line.html">the to-do command</a> could: with <code class="short">httpx</code> instead of a file.</li><li>Tasks that come back each week. What happens if you tick one off?</li><li>Share a task with someone else. Think about the rules first: who may change it, who may delete it?</li><li>A new token, for when you’ve lost the old one. How do you know that it’s really you?</li><li>Change a table without losing data, with Alembic.</li></ul>
+<h2 id="related">Related pages</h2><ul class="entry">
+<li><a href="../lessons/better-tests.html">Better tests</a><span>Many cases in one test, ready-made data, and stand-ins for the outside world.</span></li>
+<li><a href="../lessons/designing-larger-programs.html">Designing larger programs</a><span>Keep the rules of your program apart from screens, files and databases.</span></li>
+<li><a href="../lessons/fastapi-validating-data.html">FastAPI: validating data</a><span>Describe what your data looks like, and let Pydantic check everything that comes in.</span></li>
+<li><a href="../lessons/fastapi-dependencies-and-databases.html">FastAPI: dependencies and databases</a><span>Let FastAPI hand each function what it needs: a database session, settings, the current user.</span></li>
+<li><a href="../lessons/fastapi-security-and-tests.html">FastAPI: security and tests</a><span>Give each user a token, check who may do what, and prove that it works.</span></li>
+<li><a href="../lessons/putting-a-site-online.html">Putting a site online</a><span>From your own computer to the whole world: settings, secrets, servers and a checklist.</span></li>
+<li><a href="../lessons/to-do-command-line.html">To-do list for the command line</a><span>A real command, with help, options and clear errors, that you’ll use every day.</span></li>
+</ul>
+<h2 id="sources">Sources</h2><p>The explanations, examples and exercises here were written for this site. These are the books and pages they draw on, and all are free to read online.</p><ul>
+<li><a href="https://github.com/fastapi/full-stack-fastapi-template">Full Stack FastAPI and PostgreSQL</a> by Sebastián Ramírez: the layout of the backend</li>
+<li><a href="https://fastapi.tiangolo.com/tutorial/dependencies/">FastAPI Documentation</a> by Sebastián Ramírez: Request Body, and Dependencies</li>
+<li><a href="https://www.cosmicpython.com/book/chapter_04_service_layer.html">Architecture Patterns with Python</a> by Harry J.W. Percival and Bob Gregory: Our First Use Case: Flask API and Service Layer</li>
+</ul>
+<div class="ending"><p id="finished" role="status"></p><button type="button" id="finish">Mark this project as finished</button>
+<nav class="pager" aria-label="Lessons"><a href="../lessons/blog-with-flask.html">Previous: A blog with Flask</a><a href="../lessons/library-with-django.html">Next: Library catalogue with Django</a></nav></div>
+</main>
+</div>
+<p id="editor-help" hidden>Press Control and Enter to run. To leave the code box, press Escape and then Tab.</p>
+<dialog id="search" aria-label="Search">
+<form><label for="search-field">Search the site<input id="search-field" type="search" autocomplete="off"></label><button type="button" class="plain" id="search-close">Close</button></form>
+<p id="search-note" role="status"></p><ul id="search-results"></ul>
+</dialog>
+</body>
+</html>

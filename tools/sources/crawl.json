@@ -1,0 +1,639 @@
+{
+ "CL002": {
+  "root": "https://documen.tician.de/pyopencl/",
+  "prefix": null,
+  "max": 20,
+  "g": "5"
+ },
+ "DJ001": {
+  "root": "https://docs.allauth.org/en/latest/",
+  "prefix": null,
+  "max": 30,
+  "g": "1"
+ },
+ "DJ002": {
+  "root": "https://django-autocomplete-light.readthedocs.io/en/master/",
+  "prefix": null,
+  "max": 20,
+  "g": "0"
+ },
+ "DJ003": {
+  "root": "https://django-filter.readthedocs.io/en/stable/",
+  "prefix": null,
+  "max": 20,
+  "g": "3"
+ },
+ "DJ004": {
+  "root": "https://tutorial.djangogirls.org/en/",
+  "prefix": null,
+  "max": 35,
+  "g": "4"
+ },
+ "DJ016": {
+  "root": "https://django-storages.readthedocs.io/en/latest/",
+  "prefix": null,
+  "max": 20,
+  "g": "5"
+ },
+ "DJ017": {
+  "root": "https://django-tinymce.readthedocs.io/en/latest/",
+  "prefix": null,
+  "max": 10,
+  "g": "0"
+ },
+ "DJ018": {
+  "root": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/Django",
+  "prefix": null,
+  "max": 25,
+  "g": "0"
+ },
+ "DJ019": {
+  "root": "https://www.agiliq.com/books/djenofdjango/",
+  "prefix": null,
+  "max": 20,
+  "g": "2"
+ },
+ "DJ021": {
+  "root": "https://www.tangowithdjango.com/book17/",
+  "prefix": null,
+  "max": 30,
+  "g": "3"
+ },
+ "DJ022": {
+  "root": "https://python-social-auth.readthedocs.io/en/latest/",
+  "prefix": null,
+  "max": 30,
+  "g": "4"
+ },
+ "DOC1": {
+  "root": "https://docs.python.org/3/tutorial/index.html",
+  "prefix": null,
+  "max": 20,
+  "g": "1"
+ },
+ "DOC2": {
+  "root": "https://docs.python.org/3/howto/index.html",
+  "prefix": null,
+  "max": 30,
+  "g": "1"
+ },
+ "DOC3": {
+  "root": "https://docs.python.org/3/reference/index.html",
+  "prefix": null,
+  "max": 12,
+  "g": "3"
+ },
+ "DOC4": {
+  "root": "https://docs.djangoproject.com/en/6.1/",
+  "prefix": "https://docs.djangoproject.com/en/6.1/intro/",
+  "max": 15,
+  "g": "1"
+ },
+ "FA001": {
+  "root": "https://lyz-code.github.io/blue-book/fastapi/",
+  "prefix": null,
+  "max": 2,
+  "g": "3"
+ },
+ "FA002": {
+  "root": "https://fastapi.tiangolo.com/tutorial/",
+  "prefix": "https://fastapi.tiangolo.com/",
+  "max": 60,
+  "g": "0"
+ },
+ "FA004": {
+  "root": "https://testdriven.io/blog/topics/fastapi/",
+  "prefix": "https://testdriven.io/blog/",
+  "max": 20,
+  "g": "1"
+ },
+ "FL001": {
+  "root": "https://explore-flask.readthedocs.io/en/latest/",
+  "prefix": null,
+  "max": 20,
+  "g": "4"
+ },
+ "FL002": {
+  "root": "https://flask.palletsprojects.com/en/stable/",
+  "prefix": null,
+  "max": 50,
+  "g": "3"
+ },
+ "FL003": {
+  "root": "https://www.tutorialspoint.com/flask/index.htm",
+  "prefix": null,
+  "max": 35,
+  "g": "4"
+ },
+ "FL004": {
+  "root": "https://blog.miguelgrinberg.com/post/the-flask-mega-tutorial-part-i-hello-world",
+  "prefix": "https://blog.miguelgrinberg.com/post/the-flask-mega-tutorial",
+  "max": 28,
+  "g": "5"
+ },
+ "GE001": {
+  "root": "https://learnbyexample.github.io/100_page_python_intro/",
+  "prefix": null,
+  "max": 30,
+  "g": "0"
+ },
+ "GE003": {
+  "root": "https://en.wikibooks.org/wiki/A_Beginner%27s_Python_Tutorial",
+  "prefix": "https://en.wikibooks.org/wiki/A_Beginner%27s_Python_Tutorial",
+  "max": 25,
+  "g": "1"
+ },
+ "GE004": {
+  "root": "https://python.swaroopch.com/",
+  "prefix": null,
+  "max": 30,
+  "g": "2"
+ },
+ "GE006": {
+  "root": "https://www.brianheinold.net/python/python_book.html",
+  "prefix": "https://www.brianheinold.net/python/",
+  "max": 50,
+  "g": "3"
+ },
+ "GE007": {
+  "root": "https://jakevdp.github.io/WhirlwindTourOfPython/",
+  "prefix": null,
+  "max": 25,
+  "g": "4"
+ },
+ "GE010": {
+  "root": "https://www.cosmicpython.com/book/preface",
+  "prefix": "https://www.cosmicpython.com/book/",
+  "max": 35,
+  "g": "5"
+ },
+ "GE011": {
+  "root": "https://automatetheboringstuff.com/3e/",
+  "prefix": null,
+  "max": 40,
+  "g": "0"
+ },
+ "GE013": {
+  "root": "https://inventwithpython.com/beyond/",
+  "prefix": null,
+  "max": 30,
+  "g": "1"
+ },
+ "GE014": {
+  "root": "https://biopython.org/docs/latest/Tutorial/index.html",
+  "prefix": "https://biopython.org/docs/latest/Tutorial/",
+  "max": 30,
+  "g": "0"
+ },
+ "GE017": {
+  "root": "https://slott56.github.io/building-skills-oo-design-book/build/html/",
+  "prefix": null,
+  "max": 60,
+  "g": "0"
+ },
+ "GE021": {
+  "root": "https://www.thedigitalcatbooks.com/pycabook-introduction/",
+  "prefix": "https://www.thedigitalcatbooks.com/pycabook-",
+  "max": 20,
+  "g": "3"
+ },
+ "GE023": {
+  "root": "https://composingprograms.com/3ed/",
+  "prefix": null,
+  "max": 50,
+  "g": "0"
+ },
+ "GE024": {
+  "root": "https://inferentialthinking.com/",
+  "prefix": "https://inferentialthinking.com/",
+  "max": 60,
+  "g": "5"
+ },
+ "GE025": {
+  "root": "https://inventwithpython.com/cracking/",
+  "prefix": null,
+  "max": 35,
+  "g": "0"
+ },
+ "GE026": {
+  "root": "https://cs50.harvard.edu/python/",
+  "prefix": "https://cs50.harvard.edu/python/",
+  "max": 40,
+  "g": "1"
+ },
+ "GE028": {
+  "root": "https://allendowney.github.io/DSIRP/",
+  "prefix": null,
+  "max": 40,
+  "g": "2"
+ },
+ "GE029": {
+  "root": "https://diveintopython3.net/",
+  "prefix": "https://diveintopython3.net/",
+  "max": 30,
+  "g": "0"
+ },
+ "GE031": {
+  "root": "https://programming-books.arslexis.io/essential/python/",
+  "prefix": null,
+  "max": 60,
+  "g": "3"
+ },
+ "GE032": {
+  "root": "https://www.fullstackpython.com/table-of-contents.html",
+  "prefix": "https://www.fullstackpython.com/",
+  "max": 50,
+  "g": "1"
+ },
+ "GE035": {
+  "root": "https://py.geocompx.org/",
+  "prefix": null,
+  "max": 20,
+  "g": "2"
+ },
+ "GE036": {
+  "root": "https://geographicdata.science/book/",
+  "prefix": "https://geographicdata.science/book/",
+  "max": 30,
+  "g": "3"
+ },
+ "GE037": {
+  "root": "https://developers.google.com/edu/python/",
+  "prefix": "https://developers.google.com/edu/python/",
+  "max": 25,
+  "g": "1"
+ },
+ "GE041": {
+  "root": "http://anh.cs.luc.edu/handsonPythonTutorial/",
+  "prefix": null,
+  "max": 45,
+  "g": "3"
+ },
+ "GE042": {
+  "root": "https://docs.python-guide.org/",
+  "prefix": null,
+  "max": 60,
+  "g": "3"
+ },
+ "GE044": {
+  "root": "https://runestone.academy/ns/books/published/thinkcspy/index.html",
+  "prefix": null,
+  "max": 60,
+  "g": "2"
+ },
+ "GE046": {
+  "root": "https://openbookproject.net/thinkcs/python/english2e/",
+  "prefix": null,
+  "max": 25,
+  "g": "0"
+ },
+ "GE047": {
+  "root": "https://artofproblemsolving.com/assets/pythonbook/",
+  "prefix": null,
+  "max": 35,
+  "g": "5"
+ },
+ "GE048": {
+  "root": "https://openbookproject.net/thinkcs/python/english3e/",
+  "prefix": null,
+  "max": 40,
+  "g": "0"
+ },
+ "GE050": {
+  "root": "https://book.pythontips.com/en/latest/",
+  "prefix": null,
+  "max": 40,
+  "g": "1"
+ },
+ "GE051": {
+  "root": "http://opentechschool.github.io/python-beginners/en/",
+  "prefix": null,
+  "max": 20,
+  "g": "2"
+ },
+ "GE054": {
+  "root": "https://openstax.org/books/introduction-python-programming/pages/1-introduction",
+  "prefix": "https://openstax.org/books/introduction-python-programming/pages/",
+  "max": 130,
+  "g": "1"
+ },
+ "GE057": {
+  "root": "https://inventwithpython.com/invent4thed/",
+  "prefix": null,
+  "max": 30,
+  "g": "4"
+ },
+ "GE061": {
+  "root": "https://learnxinyminutes.com/python/",
+  "prefix": "https://learnxinyminutes.com/python/",
+  "max": 1,
+  "g": "5"
+ },
+ "GE065": {
+  "root": "https://www.learnpythonwithjupyter.com/",
+  "prefix": null,
+  "max": 15,
+  "g": "1"
+ },
+ "GE067": {
+  "root": "http://www.alan-g.me.uk/",
+  "prefix": "http://www.alan-g.me.uk/",
+  "max": 45,
+  "g": "1"
+ },
+ "GE069": {
+  "root": "https://inventwithpython.com/pygame/",
+  "prefix": null,
+  "max": 20,
+  "g": "2"
+ },
+ "GE070": {
+  "root": "https://akuli.github.io/math-tutorial/",
+  "prefix": null,
+  "max": 30,
+  "g": "3"
+ },
+ "GE071": {
+  "root": "https://allendowney.github.io/ModSimPy/",
+  "prefix": null,
+  "max": 40,
+  "g": "4"
+ },
+ "GE074": {
+  "root": "https://www.nltk.org/book/",
+  "prefix": null,
+  "max": 20,
+  "g": "5"
+ },
+ "GE075": {
+  "root": "https://en.wikibooks.org/wiki/Non-Programmer%27s_Tutorial_for_Python_3",
+  "prefix": "https://en.wikibooks.org/wiki/Non-Programmer%27s_Tutorial_for_Python_3",
+  "max": 30,
+  "g": "0"
+ },
+ "GE078": {
+  "root": "http://python3porting.com/",
+  "prefix": null,
+  "max": 20,
+  "g": "1"
+ },
+ "GE081": {
+  "root": "https://learnbyexample.github.io/practice_python_projects/",
+  "prefix": null,
+  "max": 30,
+  "g": "1"
+ },
+ "GE083": {
+  "root": "https://runestone.academy/ns/books/published/pythonds3/index.html",
+  "prefix": null,
+  "max": 70,
+  "g": "3"
+ },
+ "GE084": {
+  "root": "https://programarcadegames.com/index.php?chapter=introduction&lang=en",
+  "prefix": "https://programarcadegames.com/",
+  "max": 45,
+  "g": "2"
+ },
+ "GE085": {
+  "root": "https://python-book.softuni.org/",
+  "prefix": null,
+  "max": 30,
+  "g": "5"
+ },
+ "GE089": {
+  "root": "https://pysdr.org/",
+  "prefix": "https://pysdr.org/content/",
+  "max": 30,
+  "g": "0"
+ },
+ "GE094": {
+  "root": "https://python-3-patterns-idioms-test.readthedocs.io/en/latest/",
+  "prefix": null,
+  "max": 45,
+  "g": "1"
+ },
+ "GE096": {
+  "root": "https://holdenweb.com/pybooks/",
+  "prefix": null,
+  "max": 10,
+  "g": "3"
+ },
+ "GE097": {
+  "root": "https://jakevdp.github.io/PythonDataScienceHandbook/",
+  "prefix": null,
+  "max": 70,
+  "g": "3"
+ },
+ "GE099": {
+  "root": "https://wesmckinney.com/book/",
+  "prefix": null,
+  "max": 25,
+  "g": "3"
+ },
+ "GE100": {
+  "root": "https://www.py4e.com/html3/",
+  "prefix": "https://www.py4e.com/html3/",
+  "max": 25,
+  "g": "0",
+  "note": "chapters are /html3/01-intro ... 16-viz; links are not discoverable"
+ },
+ "GE102": {
+  "root": "https://pyneng.readthedocs.io/en/latest/",
+  "prefix": null,
+  "max": 60,
+  "g": "0"
+ },
+ "GE103": {
+  "root": "https://pymbook.readthedocs.io/en/latest/",
+  "prefix": null,
+  "max": 40,
+  "g": "0"
+ },
+ "GE104": {
+  "root": "https://pymbook.readthedocs.io/en/py3/",
+  "prefix": null,
+  "max": 45,
+  "g": "1"
+ },
+ "GE107": {
+  "root": "https://greenteapress.com/wp/python-in-hydrology/",
+  "prefix": "https://greenteapress.com/pythonhydro/",
+  "max": 10,
+  "g": "0"
+ },
+ "GE109": {
+  "root": "https://www.pythonlikeyoumeanit.com/",
+  "prefix": null,
+  "max": 70,
+  "g": "3"
+ },
+ "GE111": {
+  "root": "https://pymotw.com/3/",
+  "prefix": null,
+  "max": 70,
+  "g": "4"
+ },
+ "GE112": {
+  "root": "https://pymotw.com/2/",
+  "prefix": null,
+  "max": 12,
+  "g": "0"
+ },
+ "GE114": {
+  "root": "https://anandology.com/python-practice-book/index.html",
+  "prefix": null,
+  "max": 15,
+  "g": "5"
+ },
+ "GE115": {
+  "root": "https://en.wikibooks.org/wiki/Python_Programming",
+  "prefix": "https://en.wikibooks.org/wiki/Python_Programming/",
+  "max": 45,
+  "g": "0"
+ },
+ "GE117": {
+  "root": "https://pythonnumericalmethods.studentorg.berkeley.edu/notebooks/Index.html",
+  "prefix": null,
+  "max": 70,
+  "g": "1"
+ },
+ "GE119": {
+  "root": "https://www.tutorialspoint.com/python/index.htm",
+  "prefix": null,
+  "max": 45,
+  "g": "1"
+ },
+ "GE120": {
+  "root": "https://third-bit.com/py-rse/",
+  "prefix": null,
+  "max": 30,
+  "g": "3"
+ },
+ "GE122": {
+  "root": "https://lectures.scientific-python.org/",
+  "prefix": null,
+  "max": 50,
+  "g": "4"
+ },
+ "GE125": {
+  "root": "https://third-bit.com/sdxpy/",
+  "prefix": null,
+  "max": 40,
+  "g": "5"
+ },
+ "GE127": {
+  "root": "https://www.obeythetestinggoat.com/pages/book.html",
+  "prefix": "https://www.obeythetestinggoat.com/book/",
+  "max": 45,
+  "g": "0"
+ },
+ "GE128": {
+  "root": "https://gnosis.cx/TPiP/",
+  "prefix": null,
+  "max": 15,
+  "g": "2"
+ },
+ "GE129": {
+  "root": "https://inventwithpython.com/bigbookpython/",
+  "prefix": null,
+  "max": 90,
+  "g": "3"
+ },
+ "GE131": {
+  "root": "https://jython.readthedocs.io/en/latest/",
+  "prefix": null,
+  "max": 30,
+  "g": "3"
+ },
+ "GE133": {
+  "root": "http://docs.quantifiedcode.com/python-anti-patterns/",
+  "prefix": null,
+  "max": 70,
+  "g": "4"
+ },
+ "GE134": {
+  "root": "https://programminghistorian.org/en/lessons/",
+  "prefix": "https://programminghistorian.org/en/lessons/",
+  "max": 45,
+  "g": "5"
+ },
+ "GE135": {
+  "root": "https://thepythoncodingbook.com/",
+  "prefix": "https://thepythoncodingbook.com/",
+  "max": 35,
+  "g": "0"
+ },
+ "GE136": {
+  "root": "https://python-gtk-3-tutorial.readthedocs.io/en/latest/",
+  "prefix": null,
+  "max": 35,
+  "g": "1"
+ },
+ "GE138": {
+  "root": "https://inventwithpython.com/recursion/",
+  "prefix": null,
+  "max": 20,
+  "g": "4"
+ },
+ "GE140": {
+  "root": "https://greenteapress.com/complexity2/html/index.html",
+  "prefix": null,
+  "max": 25,
+  "g": "3"
+ },
+ "GE141": {
+  "root": "https://greenteapress.com/thinkdsp/html/index.html",
+  "prefix": null,
+  "max": 20,
+  "g": "4"
+ },
+ "GE142": {
+  "root": "https://allendowney.github.io/ThinkPython/",
+  "prefix": null,
+  "max": 30,
+  "g": "3"
+ },
+ "GE147": {
+  "root": "https://web2py.com/book",
+  "prefix": "https://web2py.com/book",
+  "max": 25,
+  "g": "0"
+ },
+ "KI001": {
+  "root": "https://kivy.org/doc/stable/guide-index.html",
+  "prefix": "https://kivy.org/doc/stable/guide/",
+  "max": 25,
+  "g": "0"
+ },
+ "NU001": {
+  "root": "https://www.labri.fr/perso/nrougier/from-python-to-numpy/",
+  "prefix": "https://www.labri.fr/perso/nrougier/from-python-to-numpy/",
+  "max": 3,
+  "g": "1"
+ },
+ "NU003": {
+  "root": "https://numpy.org/doc/stable/user/index.html",
+  "prefix": "https://numpy.org/doc/stable/user/",
+  "max": 40,
+  "g": "0"
+ },
+ "PA001": {
+  "root": "https://www.listendata.com/2017/12/python-pandas-tutorial.html",
+  "prefix": "https://www.listendata.com/2017/12/python-pandas-tutorial.html",
+  "max": 1,
+  "g": "3"
+ },
+ "PA003": {
+  "root": "https://pandas.pydata.org/docs/user_guide/index.html",
+  "prefix": "https://pandas.pydata.org/docs/user_guide/",
+  "max": 40,
+  "g": "4"
+ },
+ "PR001": {
+  "root": "https://docs.pylonsproject.org/projects/pyramid/en/latest/quick_tutorial/index.html",
+  "prefix": null,
+  "max": 30,
+  "g": "0"
+ }
+}

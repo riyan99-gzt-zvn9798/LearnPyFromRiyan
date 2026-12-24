@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iterators | LearnFromRiyan</title>
+<meta name="description" content="What a for loop really does, and how to make your own objects work in one.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%230b6238'/%3E%3Cpath d='M9 8h14M9 16h14M9 24h9' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fontsource/marcellus@5.3.1/files/marcellus-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>@view-transition { navigation: auto; }</style>
+<script>(function (page) {
+  function saved(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+  function prefers(what) { return matchMedia("(prefers-" + what + ")").matches; }
+  var themes = { emerald: "dark", gold: "dark", frost: "light" }, look = saved("pylearner-theme");
+  look = { dark: "emerald", light: "frost" }[look] || look;
+  if (!themes.hasOwnProperty(look)) look = prefers("color-scheme: dark") ? "emerald" : "frost";
+  page.look = look; page.theme = themes[look];
+  if (saved("pylearner-menu") === "closed") page.menu = "closed";
+  try {
+    var seen = +localStorage.getItem("pylearner-seen");
+    localStorage.setItem("pylearner-seen", Date.now());
+    if (Date.now() - seen > 1800000 && !prefers("reduced-motion: reduce")) page.splash = "on";
+  } catch (e) { /* without a memory it would play on every page */ }
+})(document.documentElement.dataset);</script>
+<link rel="stylesheet" href="../style.css">
+<script src="../app.js" defer></script><script src="../python.js" defer></script><script src="../code.js" defer></script><script src="../visual.js" defer></script><script src="../motion.js" defer></script>
+</head>
+<body data-root="../" data-kind="lesson" data-key="6.1" data-url="lessons/iterators.html" data-exercises="3" data-questions="3" data-word="lesson">
+<a class="skip" href="#main">Skip to the page</a>
+<div class="splash" aria-hidden="true"><div class="half"><b><span>LearnFromRiyan</span><i style="--n:0;top:0.0%"></i><i style="--n:1;top:16.6%"></i><i style="--n:2;top:33.2%"></i></b></div><div class="half"><b><span>LearnFromRiyan</span><i style="--n:3;top:49.8%"></i><i style="--n:4;top:66.4%"></i><i style="--n:5;top:83.0%"></i></b></div></div>
+<div class="glow" aria-hidden="true"><i></i><i></i><i></i></div>
+<header class="top">
+<button type="button" id="menu" aria-expanded="false" aria-controls="side"><span class="bars" aria-hidden="true"></span><span class="word">Menu</span></button>
+<a class="brand" href="../index.html">LearnFromRiyan</a>
+<button type="button" class="open-search">Search</button>
+<div class="themes"><button type="button" id="theme" aria-expanded="false" aria-controls="theme-list">Theme</button>
+<div id="theme-list" role="group" aria-label="Theme" hidden><button type="button" data-look="emerald" aria-pressed="false"><i class="swatch" aria-hidden="true"></i>Emerald</button><button type="button" data-look="gold" aria-pressed="false"><i class="swatch" aria-hidden="true"></i>Black and gold</button><button type="button" data-look="frost" aria-pressed="false"><i class="swatch" aria-hidden="true"></i>Frosted glass</button></div></div>
+</header>
+<div class="shell">
+<nav id="side" aria-label="Course"><details class="group" data-group="module-1"><summary>1. Basics<span class="tally"></span></summary><ul><li><a href="../lessons/setting-up-and-running-python.html" data-lesson="1.1">1.1 Setting up and running Python</a></li><li><a href="../lessons/your-first-program.html" data-lesson="1.2">1.2 Your first program</a></li><li><a href="../lessons/reading-error-messages.html" data-lesson="1.3">1.3 Reading error messages</a></li><li><a href="../lessons/variables.html" data-lesson="1.4">1.4 Variables</a></li><li><a href="../lessons/numbers-and-arithmetic.html" data-lesson="1.5">1.5 Numbers and arithmetic</a></li><li><a href="../lessons/strings.html" data-lesson="1.6">1.6 Strings</a></li><li><a href="../lessons/indexing-and-slicing.html" data-lesson="1.7">1.7 Indexing and slicing</a></li><li><a href="../lessons/string-methods.html" data-lesson="1.8">1.8 String methods</a></li><li><a href="../lessons/f-strings.html" data-lesson="1.9">1.9 Formatting with f-strings</a></li><li><a href="../lessons/input-and-converting-types.html" data-lesson="1.10">1.10 Input and converting types</a></li><li><a href="../lessons/true-false-and-comparisons.html" data-lesson="1.11">1.11 True, False and comparisons</a></li></ul></details><details class="group" data-group="module-2"><summary>2. Control flow and functions<span class="tally"></span></summary><ul><li><a href="../lessons/making-decisions-with-if.html" data-lesson="2.1">2.1 Making decisions with if</a></li><li><a href="../lessons/repeating-with-while.html" data-lesson="2.2">2.2 Repeating with while</a></li><li><a href="../lessons/repeating-with-for.html" data-lesson="2.3">2.3 Repeating with for</a></li><li><a href="../lessons/controlling-loops.html" data-lesson="2.4">2.4 Controlling loops</a></li><li><a href="../lessons/choosing-with-match.html" data-lesson="2.5">2.5 Choosing with match</a></li><li><a href="../lessons/using-ready-made-code.html" data-lesson="2.6">2.6 Using ready-made code</a></li><li><a href="../lessons/writing-functions.html" data-lesson="2.7">2.7 Writing functions</a></li><li><a href="../lessons/return-values.html" data-lesson="2.8">2.8 Return values</a></li><li><a href="../lessons/default-and-keyword-arguments.html" data-lesson="2.9">2.9 Default and keyword arguments</a></li><li><a href="../lessons/scope-and-the-call-stack.html" data-lesson="2.10">2.10 Scope and the call stack</a></li><li><a href="../lessons/breaking-a-problem-into-functions.html" data-lesson="2.11">2.11 Breaking a problem into functions</a></li><li><a href="../lessons/recursion-a-first-look.html" data-lesson="2.12">2.12 Recursion, a first look</a></li></ul></details><details class="group" data-group="module-3"><summary>3. Data structures and comprehensions<span class="tally"></span></summary><ul><li><a href="../lessons/lists.html" data-lesson="3.1">3.1 Lists</a></li><li><a href="../lessons/list-methods.html" data-lesson="3.2">3.2 List methods</a></li><li><a href="../lessons/looping-over-collections.html" data-lesson="3.3">3.3 Looping over collections</a></li><li><a href="../lessons/tuples-and-unpacking.html" data-lesson="3.4">3.4 Tuples and unpacking</a></li><li><a href="../lessons/dictionaries.html" data-lesson="3.5">3.5 Dictionaries</a></li><li><a href="../lessons/references-and-copying.html" data-lesson="3.6">3.6 References and copying</a></li><li><a href="../lessons/sets.html" data-lesson="3.7">3.7 Sets</a></li><li><a href="../lessons/nested-data.html" data-lesson="3.8">3.8 Nested data</a></li><li><a href="../lessons/comprehensions.html" data-lesson="3.9">3.9 Comprehensions</a></li><li><a href="../lessons/functions-as-values.html" data-lesson="3.10">3.10 Functions as values</a></li><li><a href="../lessons/flexible-arguments.html" data-lesson="3.11">3.11 Flexible arguments</a></li><li><a href="../lessons/matching-the-shape-of-data.html" data-lesson="3.12">3.12 Matching the shape of data</a></li></ul></details><details class="group" data-group="module-4"><summary>4. Files, errors, modules and packages<span class="tally"></span></summary><ul><li><a href="../lessons/handling-exceptions.html" data-lesson="4.1">4.1 Handling exceptions</a></li><li><a href="../lessons/raising-exceptions.html" data-lesson="4.2">4.2 Raising exceptions</a></li><li><a href="../lessons/reading-and-writing-text-files.html" data-lesson="4.3">4.3 Reading and writing text files</a></li><li><a href="../lessons/paths-and-folders.html" data-lesson="4.4">4.4 Paths and folders</a></li><li><a href="../lessons/text-unicode-and-bytes.html" data-lesson="4.5">4.5 Text, Unicode and bytes</a></li><li><a href="../lessons/csv-files.html" data-lesson="4.6">4.6 CSV files</a></li><li><a href="../lessons/json-data.html" data-lesson="4.7">4.7 JSON data</a></li><li><a href="../lessons/writing-your-own-modules.html" data-lesson="4.8">4.8 Writing your own modules</a></li><li><a href="../lessons/packages.html" data-lesson="4.9">4.9 Packages</a></li><li><a href="../lessons/virtual-environments.html" data-lesson="4.10">4.10 Virtual environments and installing packages</a></li><li><a href="../lessons/laying-out-a-project.html" data-lesson="4.11">4.11 Laying out a project</a></li><li><a href="../lessons/command-line-programs.html" data-lesson="4.12">4.12 Command-line programs</a></li></ul></details><details class="group" data-group="module-5"><summary>5. Object-oriented Python<span class="tally"></span></summary><ul><li><a href="../lessons/classes-and-objects.html" data-lesson="5.1">5.1 Classes and objects</a></li><li><a href="../lessons/methods-and-attributes.html" data-lesson="5.2">5.2 Methods and attributes</a></li><li><a href="../lessons/printing-and-comparing-objects.html" data-lesson="5.3">5.3 Printing and comparing objects</a></li><li><a href="../lessons/properties.html" data-lesson="5.4">5.4 Properties</a></li><li><a href="../lessons/class-methods-and-static-methods.html" data-lesson="5.5">5.5 Class methods and static methods</a></li><li><a href="../lessons/inheritance.html" data-lesson="5.6">5.6 Inheritance</a></li><li><a href="../lessons/composition.html" data-lesson="5.7">5.7 Composition</a></li><li><a href="../lessons/making-objects-feel-built-in.html" data-lesson="5.8">5.8 Making objects feel built in</a></li><li><a href="../lessons/type-hints-the-basics.html" data-lesson="5.9">5.9 Type hints, the basics</a></li><li><a href="../lessons/data-classes.html" data-lesson="5.10">5.10 Data classes</a></li><li><a href="../lessons/enumerations.html" data-lesson="5.11">5.11 Enumerations</a></li><li><a href="../lessons/your-own-exceptions.html" data-lesson="5.12">5.12 Your own exceptions</a></li><li><a href="../lessons/interfaces.html" data-lesson="5.13">5.13 Interfaces</a></li></ul></details><details class="group" data-group="module-6" open><summary>6. Advanced Python<span class="tally"></span></summary><ul><li><a href="../lessons/iterators.html" data-lesson="6.1" aria-current=page>6.1 Iterators</a><ul><li><a href="#what-it-is-and-when-to-use-it">What it is and when to use it</a></li><li><a href="#the-syntax">The syntax</a></li><li><a href="#see-it-happen">See it happen</a></li><li><a href="#examples">Examples</a></li><li><a href="#common-mistakes">Common mistakes</a></li><li><a href="#exercises">Exercises</a></li><li><a href="#quiz">Quiz</a></li></ul></li><li><a href="../lessons/generators.html" data-lesson="6.2">6.2 Generators</a></li><li><a href="../lessons/generator-expressions-and-itertools.html" data-lesson="6.3">6.3 Generator expressions and itertools</a></li><li><a href="../lessons/closures.html" data-lesson="6.4">6.4 Closures</a></li><li><a href="../lessons/decorators.html" data-lesson="6.5">6.5 Decorators</a></li><li><a href="../lessons/decorators-with-arguments-and-functools.html" data-lesson="6.6">6.6 Decorators with arguments, and functools</a></li><li><a href="../lessons/context-managers.html" data-lesson="6.7">6.7 Context managers</a></li><li><a href="../lessons/type-hints-in-depth.html" data-lesson="6.8">6.8 Type hints in depth</a></li><li><a href="../lessons/attribute-lookup-and-descriptors.html" data-lesson="6.9">6.9 Attribute lookup and descriptors</a></li><li><a href="../lessons/metaclasses-and-class-creation.html" data-lesson="6.10">6.10 Metaclasses and how classes are made</a></li><li><a href="../lessons/how-python-runs-your-code.html" data-lesson="6.11">6.11 How Python runs your code</a></li><li><a href="../lessons/concurrency-choosing-a-tool.html" data-lesson="6.12">6.12 Doing several things at once: choosing a tool</a></li><li><a href="../lessons/threads-and-processes.html" data-lesson="6.13">6.13 Threads and processes</a></li><li><a href="../lessons/async-programming.html" data-lesson="6.14">6.14 Async programming</a></li></ul></details><details class="group" data-group="module-7"><summary>7. Standard library, testing and clean code<span class="tally"></span></summary><ul><li><a href="../lessons/regular-expressions.html" data-lesson="7.1">7.1 Regular expressions</a></li><li><a href="../lessons/dates-and-times.html" data-lesson="7.2">7.2 Dates and times</a></li><li><a href="../lessons/the-collections-module.html" data-lesson="7.3">7.3 The collections module</a></li><li><a href="../lessons/numbers-done-right.html" data-lesson="7.4">7.4 Numbers done right</a></li><li><a href="../lessons/databases-with-sqlite.html" data-lesson="7.5">7.5 Databases with SQLite</a></li><li><a href="../lessons/getting-data-from-the-web.html" data-lesson="7.6">7.6 Getting data from the web</a></li><li><a href="../lessons/logging.html" data-lesson="7.7">7.7 Logging</a></li><li><a href="../lessons/debugging.html" data-lesson="7.8">7.8 Debugging</a></li><li><a href="../lessons/testing-with-pytest.html" data-lesson="7.9">7.9 Testing with pytest</a></li><li><a href="../lessons/better-tests.html" data-lesson="7.10">7.10 Better tests</a></li><li><a href="../lessons/measuring-and-improving-speed.html" data-lesson="7.11">7.11 Measuring and improving speed</a></li><li><a href="../lessons/clean-code.html" data-lesson="7.12">7.12 Clean code</a></li><li><a href="../lessons/designing-larger-programs.html" data-lesson="7.13">7.13 Designing larger programs</a></li><li><a href="../lessons/version-control-with-git.html" data-lesson="7.14">7.14 Version control with Git</a></li></ul></details><details class="group" data-group="module-8"><summary>8. Algorithms and data structures<span class="tally"></span></summary><ul><li><a href="../lessons/big-o.html" data-lesson="8.1">8.1 Big O</a></li><li><a href="../lessons/searching.html" data-lesson="8.2">8.2 Searching</a></li><li><a href="../lessons/simple-sorts.html" data-lesson="8.3">8.3 Simple sorts</a></li><li><a href="../lessons/fast-sorts.html" data-lesson="8.4">8.4 Fast sorts</a></li><li><a href="../lessons/stacks-and-queues.html" data-lesson="8.5">8.5 Stacks and queues</a></li><li><a href="../lessons/linked-lists.html" data-lesson="8.6">8.6 Linked lists</a></li><li><a href="../lessons/hash-tables.html" data-lesson="8.7">8.7 Hash tables</a></li><li><a href="../lessons/recursion-in-depth.html" data-lesson="8.8">8.8 Recursion in depth and backtracking</a></li><li><a href="../lessons/trees.html" data-lesson="8.9">8.9 Trees</a></li><li><a href="../lessons/heaps-and-priority-queues.html" data-lesson="8.10">8.10 Heaps and priority queues</a></li><li><a href="../lessons/graphs.html" data-lesson="8.11">8.11 Graphs</a></li><li><a href="../lessons/shortest-paths.html" data-lesson="8.12">8.12 Shortest paths</a></li><li><a href="../lessons/dynamic-programming.html" data-lesson="8.13">8.13 Dynamic programming</a></li></ul></details><details class="group" data-group="module-9"><summary>9. Data, charts, machine learning and language<span class="tally"></span></summary><ul><li><a href="../lessons/numpy-arrays.html" data-lesson="9.1">9.1 NumPy arrays</a></li><li><a href="../lessons/selecting-from-arrays.html" data-lesson="9.2">9.2 Selecting from arrays</a></li><li><a href="../lessons/array-maths-and-broadcasting.html" data-lesson="9.3">9.3 Array maths and broadcasting</a></li><li><a href="../lessons/series-and-dataframes.html" data-lesson="9.4">9.4 Series and DataFrames</a></li><li><a href="../lessons/loading-and-selecting-data.html" data-lesson="9.5">9.5 Loading and selecting data</a></li><li><a href="../lessons/cleaning-data.html" data-lesson="9.6">9.6 Cleaning data</a></li><li><a href="../lessons/grouping-and-summarising.html" data-lesson="9.7">9.7 Grouping and summarising</a></li><li><a href="../lessons/joining-and-reshaping.html" data-lesson="9.8">9.8 Joining and reshaping</a></li><li><a href="../lessons/dates-in-pandas.html" data-lesson="9.9">9.9 Dates in pandas</a></li><li><a href="../lessons/charts-with-matplotlib.html" data-lesson="9.10">9.10 Charts with Matplotlib</a></li><li><a href="../lessons/charts-that-explain.html" data-lesson="9.11">9.11 Charts that explain</a></li><li><a href="../lessons/statistics-for-data-work.html" data-lesson="9.12">9.12 Statistics for data work</a></li><li><a href="../lessons/machine-learning-predicting-numbers.html" data-lesson="9.13">9.13 Machine learning: predicting numbers</a></li><li><a href="../lessons/machine-learning-predicting-categories.html" data-lesson="9.14">9.14 Machine learning: predicting categories</a></li><li><a href="../lessons/machine-learning-a-full-workflow.html" data-lesson="9.15">9.15 Machine learning: a full workflow</a></li><li><a href="../lessons/working-with-language.html" data-lesson="9.16">9.16 Working with language</a></li></ul></details><details class="group" data-group="module-10"><summary>10. Web development<span class="tally"></span></summary><ul><li><a href="../lessons/how-the-web-works.html" data-lesson="10.1">10.1 How the web works</a></li><li><a href="../lessons/flask-your-first-app.html" data-lesson="10.2">10.2 Flask: your first app</a></li><li><a href="../lessons/flask-templates-and-forms.html" data-lesson="10.3">10.3 Flask: templates and forms</a></li><li><a href="../lessons/flask-storing-data.html" data-lesson="10.4">10.4 Flask: storing data</a></li><li><a href="../lessons/flask-users-and-security.html" data-lesson="10.5">10.5 Flask: users and security</a></li><li><a href="../lessons/flask-structure-and-tests.html" data-lesson="10.6">10.6 Flask: structure and tests</a></li><li><a href="../lessons/fastapi-your-first-api.html" data-lesson="10.7">10.7 FastAPI: your first API</a></li><li><a href="../lessons/fastapi-validating-data.html" data-lesson="10.8">10.8 FastAPI: validating data</a></li><li><a href="../lessons/fastapi-dependencies-and-databases.html" data-lesson="10.9">10.9 FastAPI: dependencies and databases</a></li><li><a href="../lessons/fastapi-security-and-tests.html" data-lesson="10.10">10.10 FastAPI: security and tests</a></li><li><a href="../lessons/django-your-first-project.html" data-lesson="10.11">10.11 Django: your first project</a></li><li><a href="../lessons/django-models-and-admin.html" data-lesson="10.12">10.12 Django: models and admin</a></li><li><a href="../lessons/django-templates-and-forms.html" data-lesson="10.13">10.13 Django: templates and forms</a></li><li><a href="../lessons/django-users-and-tests.html" data-lesson="10.14">10.14 Django: users and tests</a></li><li><a href="../lessons/putting-a-site-online.html" data-lesson="10.15">10.15 Putting a site online</a></li></ul></details><details class="group" data-group="module-11"><summary>11. Specialist guides<span class="tally"></span></summary><ul><li><a href="../lessons/tkinter.html" data-lesson="11.1">11.1 Desktop apps with Tkinter</a></li><li><a href="../lessons/pygame.html" data-lesson="11.2">11.2 Games with Pygame</a></li><li><a href="../lessons/kivy.html" data-lesson="11.3">11.3 Touch and mobile apps with Kivy</a></li><li><a href="../lessons/office-files-and-email.html" data-lesson="11.4">11.4 Office files and email</a></li><li><a href="../lessons/images.html" data-lesson="11.5">11.5 Working with images</a></li><li><a href="../lessons/sockets.html" data-lesson="11.6">11.6 Network programming with sockets</a></li><li><a href="../lessons/scipy-and-sympy.html" data-lesson="11.7">11.7 Science maths with SciPy and SymPy</a></li><li><a href="../lessons/simulation.html" data-lesson="11.8">11.8 Simulation and complex systems</a></li><li><a href="../lessons/sound-and-signals.html" data-lesson="11.9">11.9 Sound and signals</a></li><li><a href="../lessons/maps.html" data-lesson="11.10">11.10 Maps and geographic data</a></li><li><a href="../lessons/biology.html" data-lesson="11.11">11.11 Biology with Biopython</a></li><li><a href="../lessons/gpu-computing.html" data-lesson="11.12">11.12 GPU computing with PyOpenCL</a></li><li><a href="../lessons/pyramid-and-tornado.html" data-lesson="11.13">11.13 Other web frameworks: Pyramid and Tornado</a></li></ul></details><details class="group" data-group="module-12"><summary>12. Projects<span class="tally"></span></summary><ul><li><a href="../lessons/number-guessing-game.html" data-lesson="12.1">12.1 Number guessing game</a></li><li><a href="../lessons/tip-and-bill-splitter.html" data-lesson="12.2">12.2 Tip and bill splitter</a></li><li><a href="../lessons/hangman.html" data-lesson="12.3">12.3 Hangman</a></li><li><a href="../lessons/quiz-game.html" data-lesson="12.4">12.4 Quiz game</a></li><li><a href="../lessons/secret-messages.html" data-lesson="12.5">12.5 Secret messages</a></li><li><a href="../lessons/expense-tracker.html" data-lesson="12.6">12.6 Expense tracker</a></li><li><a href="../lessons/to-do-command-line.html" data-lesson="12.7">12.7 To-do list for the command line</a></li><li><a href="../lessons/text-adventure.html" data-lesson="12.8">12.8 Text adventure</a></li><li><a href="../lessons/contact-book.html" data-lesson="12.9">12.9 Contact book with a database</a></li><li><a href="../lessons/log-analyser.html" data-lesson="12.10">12.10 Log file analyser</a></li><li><a href="../lessons/unbeatable-tic-tac-toe.html" data-lesson="12.11">12.11 Unbeatable tic-tac-toe</a></li><li><a href="../lessons/maze-maker.html" data-lesson="12.12">12.12 Maze maker and solver</a></li><li><a href="../lessons/sales-report.html" data-lesson="12.13">12.13 Sales data report</a></li><li><a href="../lessons/spam-filter.html" data-lesson="12.14">12.14 Spam filter</a></li><li><a href="../lessons/small-language.html" data-lesson="12.15">12.15 A small programming language</a></li><li><a href="../lessons/static-site-generator.html" data-lesson="12.16">12.16 Static site generator</a></li><li><a href="../lessons/blog-with-flask.html" data-lesson="12.17">12.17 A blog with Flask</a></li><li><a href="../lessons/task-api-with-fastapi.html" data-lesson="12.18">12.18 A task API with FastAPI</a></li><li><a href="../lessons/library-with-django.html" data-lesson="12.19">12.19 Library catalogue with Django</a></li></ul></details><details class="group" data-group="how-to"><summary>How do I…<span class="tally"></span></summary><ul><li><a href="../how-to/average-per-group.html">calculate an average per group?</a></li><li><a href="../how-to/calculate-days-between-two-dates.html">calculate the days between two dates?</a></li><li><a href="../how-to/check-if-a-file-exists.html">check if a file exists?</a></li><li><a href="../how-to/check-the-type-of-a-value.html">check the type of a value?</a></li><li><a href="../how-to/copy-a-list-or-dictionary.html">copy a list or dictionary?</a></li><li><a href="../how-to/copy-move-or-delete-a-file.html">copy, move or delete a file?</a></li><li><a href="../how-to/count-the-words-in-a-text.html">count the words in a text?</a></li><li><a href="../how-to/find-the-most-common-item.html">count things and find the most common one?</a></li><li><a href="../how-to/deal-with-missing-values.html">deal with missing values in a table?</a></li><li><a href="../how-to/do-several-things-at-once.html">do several slow things at the same time?</a></li><li><a href="../how-to/download-a-file.html">download a file from the web?</a></li><li><a href="../how-to/find-all-numbers-in-a-text.html">find all the numbers in a text?</a></li><li><a href="../how-to/find-the-largest-items.html">find the largest few items?</a></li><li><a href="../how-to/find-the-position-of-an-item.html">find the position of an item?</a></li><li><a href="../how-to/find-similar-words.html">find words that are nearly the same?</a></li><li><a href="../how-to/flatten-a-nested-list.html">flatten a list of lists?</a></li><li><a href="../how-to/install-a-package.html">install a package?</a></li><li><a href="../how-to/remember-results.html">keep a function from doing the same work twice?</a></li><li><a href="../how-to/read-a-setting-from-the-environment.html">keep a password or key out of my code?</a></li><li><a href="../how-to/ask-until-the-answer-is-valid.html">keep asking until the answer is valid?</a></li><li><a href="../how-to/filter-a-list.html">keep only some items of a list?</a></li><li><a href="../how-to/line-up-text-in-columns.html">line up text in columns?</a></li><li><a href="../how-to/list-all-files-in-a-folder.html">list all the files in a folder?</a></li><li><a href="../how-to/make-a-bar-chart.html">make a bar chart?</a></li><li><a href="../how-to/make-a-random-choice.html">make a random choice?</a></li><li><a href="../how-to/make-a-safe-password.html">make a safe password or a random code?</a></li><li><a href="../how-to/zip-and-unzip-files.html">make or open a zip file?</a></li><li><a href="../how-to/print-an-object-nicely.html">make print show something useful for my object?</a></li><li><a href="../how-to/measure-how-long-something-takes.html">measure how long something takes?</a></li><li><a href="../how-to/merge-two-dictionaries.html">merge two dictionaries?</a></li><li><a href="../how-to/print-without-a-new-line.html">print without starting a new line?</a></li><li><a href="../how-to/read-a-csv-file.html">read a CSV file?</a></li><li><a href="../how-to/read-a-file.html">read a text file?</a></li><li><a href="../how-to/read-an-excel-file.html">read an Excel file?</a></li><li><a href="../how-to/read-and-write-json.html">read and write JSON?</a></li><li><a href="../how-to/remove-an-item-from-a-list.html">remove an item from a list or a dictionary?</a></li><li><a href="../how-to/remove-duplicates-from-a-list.html">remove duplicates from a list?</a></li><li><a href="../how-to/rename-many-files.html">rename many files at once?</a></li><li><a href="../how-to/repeat-something-n-times.html">repeat something a number of times?</a></li><li><a href="../how-to/replace-text-in-a-file.html">replace text in a file?</a></li><li><a href="../how-to/reverse-a-list-or-text.html">reverse a list or a text?</a></li><li><a href="../how-to/round-a-number.html">round a number?</a></li><li><a href="../how-to/run-a-python-file.html">run a Python file?</a></li><li><a href="../how-to/save-objects-to-a-file.html">save my own objects to a file?</a></li><li><a href="../how-to/send-an-email.html">send an email?</a></li><li><a href="../how-to/send-data-to-an-api.html">send data to an API?</a></li><li><a href="../how-to/share-a-folder-on-your-network.html">share a folder on my network?</a></li><li><a href="../how-to/show-the-date-and-time.html">show today&#x27;s date and the time?</a></li><li><a href="../how-to/sort-a-dictionary-by-value.html">sort a dictionary by its values?</a></li><li><a href="../how-to/sort-a-list-of-dictionaries.html">sort a list of dictionaries?</a></li><li><a href="../how-to/sort-a-list-of-objects.html">sort a list of my own objects?</a></li><li><a href="../how-to/sort-a-list.html">sort a list?</a></li><li><a href="../how-to/split-a-list-into-chunks.html">split a list into chunks?</a></li><li><a href="../how-to/split-a-text-at-several-signs.html">split a text at several different signs?</a></li><li><a href="../how-to/run-another-program.html">start another program from Python?</a></li><li><a href="../how-to/stop-a-program.html">stop a program early?</a></li><li><a href="../how-to/swap-two-variables.html">swap two variables?</a></li><li><a href="../how-to/join-a-list-into-text.html">turn a list into text?</a></li><li><a href="../how-to/turn-text-into-a-number.html">turn text into a number?</a></li><li><a href="../how-to/write-to-a-file.html">write to a file?</a></li></ul></details><details class="group" data-group="syntax"><summary>Syntax reference<span class="tally"></span></summary><ul><li><a href="../syntax/values-and-operators.html">Values and operators</a></li><li><a href="../syntax/strings.html">Strings</a></li><li><a href="../syntax/control-flow.html">Control flow</a></li><li><a href="../syntax/functions.html">Functions</a></li><li><a href="../syntax/collections.html">Lists, tuples, dictionaries and sets</a></li><li><a href="../syntax/files-and-errors.html">Files and errors</a></li><li><a href="../syntax/classes.html">Classes</a></li><li><a href="../syntax/advanced-features.html">Advanced features</a></li></ul></details><a class="single" href="../progress.html">Your progress</a></nav>
+<main id="main" class="lesson">
+<h1>Iterators</h1>
+<p class="lead">What a <code class="short">for</code> loop really does, and how to make your own objects work in one.</p>
+<p class="facts">Lesson 6.1, in Advanced Python.
+ You should already know `for` loops (lesson 2.5), classes (lesson 5.1) and special methods (lesson 5.8).
+</p>
+<h2 id="what-it-is-and-when-to-use-it">What it is and when to use it</h2>
+<p>A <code class="short">for</code> loop works with lists, strings, dictionaries, files, <code class="short">range</code> and much more. How can one loop handle all of them? Because they all keep to the same agreement. The loop asks: “give me something I can walk through you with.” It gets an <strong>iterator</strong>. Then it keeps asking: “next, please”, until there’s nothing left.</p>
+<ul><li>An <strong>iterable</strong> is something you can loop over: a list, a file, a string.</li><li>An <strong>iterator</strong> is the thing that does the walking. It remembers where it is. It’s like a bookmark, and the iterable is the book.</li></ul>
+<p>You’ll rarely write an iterator by hand. <a href="../lessons/generators.html">The next lesson</a> shows an easier way. But once you know how it works, you understand why some things can be looped over only once, and why a file with a billion lines doesn’t fill your memory.</p>
+<h2 id="the-syntax">The syntax</h2>
+<div class="syntax"><pre class="show"><code>letters = [&quot;a&quot;, &quot;b&quot;]
+it = iter(letters)
+first = next(it)
+last = next(it, &quot;end&quot;)</code></pre><dl><div><dt><code>iter(letters)</code></dt><dd>Asks the list for an iterator.</dd></div><div><dt><code>next(it)</code></dt><dd>The next item. If there isn’t one, you get the error <code class="short">StopIteration</code>.</dd></div><div><dt><code>next(it, &quot;end&quot;)</code></dt><dd>With a second argument, you get that instead of an error.</dd></div></dl></div>
+<p>A <code class="short">for</code> loop is short for this:</p>
+<figure class="still"><figcaption>What for letter in letters: really does</figcaption><pre class="show"><code>it = iter(letters)
+while True:
+    try:
+        letter = next(it)
+    except StopIteration:
+        break
+    print(letter)</code></pre></figure>
+<h3 id="your-own-iterator">Your own iterator</h3>
+<div class="syntax"><pre class="show"><code>class Countdown:
+    def __init__(self, start):
+        self.left = start
+
+    def __iter__(self):
+        return self
+
+    def __next__(self):
+        if self.left == 0:
+            raise StopIteration
+        self.left -= 1
+        return self.left + 1</code></pre><dl><div><dt><code>def __iter__(self):</code></dt><dd>Called by <code class="short">iter(x)</code>, and at the start of a loop. An iterator gives itself.</dd></div><div><dt><code>def __next__(self):</code></dt><dd>Called by <code class="short">next(x)</code>, and for every round of a loop.</dd></div><div><dt><code>raise StopIteration</code></dt><dd>Says: that was all. The loop then stops quietly.</dd></div></dl></div>
+<h2 id="see-it-happen">See it happen</h2>
+<figure class="visual"><figcaption>A bookmark in a list</figcaption><ol class="lines"><li><code>letters = [&quot;a&quot;, &quot;b&quot;]</code></li><li><code>it = iter(letters)</code></li><li><code>x = next(it)</code></li><li><code>y = next(it)</code></li><li><code>z = next(it, &quot;end&quot;)</code></li></ol><div class="stage"></div><p class="caption" aria-live="polite"></p><div class="actions"><button type="button" class="back">Back</button><button type="button" class="next">Next step</button><span class="count"></span></div><script type="application/json">{"steps":[{"line":1,"frames":[{"name":"","vars":[["letters",1]]}],"objects":{"1":{"type":"list","items":[["0",{"text":"'a'"}],["1",{"text":"'b'"}]]}}},{"line":2,"frames":[{"name":"","vars":[["letters",1],["it",2]]}],"objects":{"1":{"type":"list","items":[["0",{"text":"'a'"}],["1",{"text":"'b'"}]]},"2":{"type":"iterator","items":[["next position",{"text":"0"}],["of",{"to":1}]]}}},{"line":3,"frames":[{"name":"","vars":[["letters",1],["it",2],["x",3]]}],"objects":{"1":{"type":"list","items":[["0",{"text":"'a'"}],["1",{"text":"'b'"}]]},"2":{"type":"iterator","items":[["next position",{"text":"1"}],["of",{"to":1}]]},"3":{"type":"str","text":"'a'"}}},{"line":4,"frames":[{"name":"","vars":[["letters",1],["it",2],["x",3],["y",4]]}],"objects":{"1":{"type":"list","items":[["0",{"text":"'a'"}],["1",{"text":"'b'"}]]},"2":{"type":"iterator","items":[["next position",{"text":"2"}],["of",{"to":1}]]},"3":{"type":"str","text":"'a'"},"4":{"type":"str","text":"'b'"}}},{"line":5,"frames":[{"name":"","vars":[["letters",1],["it",2],["x",3],["y",4],["z",5]]}],"objects":{"1":{"type":"list","items":[["0",{"text":"'a'"}],["1",{"text":"'b'"}]]},"2":{"type":"iterator","text":"finished"},"3":{"type":"str","text":"'a'"},"4":{"type":"str","text":"'b'"},"5":{"type":"str","text":"'end'"}}}],"captions":["The book: a list.","The bookmark: an iterator. It knows its list, and the position of the next item.","\u003ccode class=\"short\">next\u003c/code> gives the item at that position, and moves the bookmark.","And again. The list itself hasn’t changed.","There’s nothing left, so you get \u003ccode class=\"short\">&quot;end&quot;\u003c/code>. The iterator is finished for good."]}</script></figure>
+<h2 id="examples">Examples</h2>
+<h3 id="by-hand">By hand</h3>
+<figure class="code" id="code-1" data-typed=""><figcaption>Next, please</figcaption><div class="editor"><div class="layers"><pre aria-hidden="true"><code>steps = iter([&quot;wake up&quot;, &quot;coffee&quot;, &quot;work&quot;])
+
+print(next(steps))
+print(next(steps))
+for step in steps:
+    print(&quot;The loop gets the rest:&quot;, step)
+print(next(steps, &quot;nothing left&quot;))
+</code></pre><textarea rows="7" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code: Next, please" aria-describedby="editor-help">
+steps = iter([&quot;wake up&quot;, &quot;coffee&quot;, &quot;work&quot;])
+
+print(next(steps))
+print(next(steps))
+for step in steps:
+    print(&quot;The loop gets the rest:&quot;, step)
+print(next(steps, &quot;nothing left&quot;))</textarea></div></div><div class="actions"><button type="button" class="run">Run</button><button type="button" class="plain reset" hidden>Undo my changes</button><span class="state" role="status"></span></div><div class="paper"><p>Output</p><pre tabindex="0" aria-label="Output">wake up
+coffee
+The loop gets the rest: work
+nothing left</pre></div></figure>
+<p>An iterator only goes forward. The loop starts where you were, and after it there’s nothing left.</p>
+<h3 id="skip-the-first-line">Skip the first line</h3>
+<figure class="code" id="code-2" data-typed=""><figcaption>One next before the loop</figcaption><div class="editor"><div class="layers"><pre aria-hidden="true"><code>lines = iter([&quot;name,age&quot;, &quot;Ana,31&quot;, &quot;Bo,28&quot;])
+
+header = next(lines)
+print(&quot;Columns:&quot;, header.split(&quot;,&quot;))
+for line in lines:
+    print(line.split(&quot;,&quot;))
+</code></pre><textarea rows="6" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code: One next before the loop" aria-describedby="editor-help">
+lines = iter([&quot;name,age&quot;, &quot;Ana,31&quot;, &quot;Bo,28&quot;])
+
+header = next(lines)
+print(&quot;Columns:&quot;, header.split(&quot;,&quot;))
+for line in lines:
+    print(line.split(&quot;,&quot;))</textarea></div></div><div class="actions"><button type="button" class="run">Run</button><button type="button" class="plain reset" hidden>Undo my changes</button><span class="state" role="status"></span></div><div class="paper"><p>Output</p><pre tabindex="0" aria-label="Output">Columns: [&#x27;name&#x27;, &#x27;age&#x27;]
+[&#x27;Ana&#x27;, &#x27;31&#x27;]
+[&#x27;Bo&#x27;, &#x27;28&#x27;]</pre></div></figure>
+<p>This is a common trick for files too, because an open file is an iterator.</p>
+<h3 id="countdown">Countdown</h3>
+<figure class="code" id="code-3" data-typed=""><figcaption>An iterator of your own</figcaption><div class="editor"><div class="layers"><pre aria-hidden="true"><code>class Countdown:
+    def __init__(self, start):
+        self.left = start
+
+    def __iter__(self):
+        return self
+
+    def __next__(self):
+        if self.left == 0:
+            raise StopIteration
+        self.left -= 1
+        return self.left + 1
+
+print(list(Countdown(3)))
+print(sum(Countdown(4)), max(Countdown(5)))
+for number in Countdown(2):
+    print(number)
+</code></pre><textarea rows="17" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code: An iterator of your own" aria-describedby="editor-help">
+class Countdown:
+    def __init__(self, start):
+        self.left = start
+
+    def __iter__(self):
+        return self
+
+    def __next__(self):
+        if self.left == 0:
+            raise StopIteration
+        self.left -= 1
+        return self.left + 1
+
+print(list(Countdown(3)))
+print(sum(Countdown(4)), max(Countdown(5)))
+for number in Countdown(2):
+    print(number)</textarea></div></div><div class="actions"><button type="button" class="run">Run</button><button type="button" class="plain reset" hidden>Undo my changes</button><span class="state" role="status"></span></div><div class="paper"><p>Output</p><pre tabindex="0" aria-label="Output">[3, 2, 1]
+10 5
+2
+1</pre></div></figure>
+<p>As soon as it works in a <code class="short">for</code> loop, it also works with <code class="short">list</code>, <code class="short">sum</code>, <code class="short">max</code>, <code class="short">sorted</code>, unpacking and <code class="short">in</code>. They all use the same agreement.</p>
+<h3 id="a-realistic-one-read-something-large-in-pages">A realistic one: read something large in pages</h3>
+<figure class="code" id="code-4" data-typed=""><figcaption>A page at a time</figcaption><div class="editor"><div class="layers"><pre aria-hidden="true"><code>class Pages:
+    &quot;&quot;&quot;Goes through a service that gives a few results at a time.&quot;&quot;&quot;
+
+    def __init__(self, fetch):
+        self.fetch = fetch
+
+    def __iter__(self):
+        return PageIterator(self.fetch)
+
+class PageIterator:
+    def __init__(self, fetch):
+        self.fetch, self.page, self.waiting = fetch, 0, []
+
+    def __iter__(self):
+        return self
+
+    def __next__(self):
+        if not self.waiting:
+            self.waiting = list(self.fetch(self.page))
+            self.page += 1
+            if not self.waiting:
+                raise StopIteration
+        return self.waiting.pop(0)
+
+def fake_service(page):
+    print(f&quot;(getting page {page})&quot;)
+    return [&quot;ant&quot;, &quot;bee&quot;, &quot;cat&quot;, &quot;dog&quot;, &quot;eel&quot;][page * 2:page * 2 + 2]
+
+animals = Pages(fake_service)
+for animal in animals:
+    print(animal)
+    if animal == &quot;cat&quot;:
+        break
+print(&quot;Again from the start:&quot;, next(iter(animals)))
+</code></pre><textarea rows="34" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code: A page at a time" aria-describedby="editor-help">
+class Pages:
+    &quot;&quot;&quot;Goes through a service that gives a few results at a time.&quot;&quot;&quot;
+
+    def __init__(self, fetch):
+        self.fetch = fetch
+
+    def __iter__(self):
+        return PageIterator(self.fetch)
+
+class PageIterator:
+    def __init__(self, fetch):
+        self.fetch, self.page, self.waiting = fetch, 0, []
+
+    def __iter__(self):
+        return self
+
+    def __next__(self):
+        if not self.waiting:
+            self.waiting = list(self.fetch(self.page))
+            self.page += 1
+            if not self.waiting:
+                raise StopIteration
+        return self.waiting.pop(0)
+
+def fake_service(page):
+    print(f&quot;(getting page {page})&quot;)
+    return [&quot;ant&quot;, &quot;bee&quot;, &quot;cat&quot;, &quot;dog&quot;, &quot;eel&quot;][page * 2:page * 2 + 2]
+
+animals = Pages(fake_service)
+for animal in animals:
+    print(animal)
+    if animal == &quot;cat&quot;:
+        break
+print(&quot;Again from the start:&quot;, next(iter(animals)))</textarea></div></div><div class="actions"><button type="button" class="run">Run</button><button type="button" class="plain reset" hidden>Undo my changes</button><span class="state" role="status"></span></div><div class="paper"><p>Output</p><pre tabindex="0" aria-label="Output">(getting page 0)
+ant
+bee
+(getting page 1)
+cat
+(getting page 0)
+Again from the start: ant</pre></div></figure>
+<p>Page 2 was never fetched, because the loop stopped at the cat. That’s the strength of iterators: they only do the work you ask for.</p>
+<p>There are two classes here. <code class="short">Pages</code> is the book, and <code class="short">PageIterator</code> is a bookmark. Every loop gets a new bookmark, so you can go through the same pages twice.</p>
+<p class="try"><strong>Try this:</strong> remove the <code class="short">break</code>. How many times is a page fetched, and why one more than you’d think?</p>
+<h2 id="common-mistakes">Common mistakes</h2>
+<h3 id="an-iterator-is-used-up">An iterator is used up</h3>
+<figure class="code" id="code-5" data-typed=""><figcaption>The second time there’s nothing<span class="mark wrong">Has a bug</span></figcaption><div class="editor"><div class="layers"><pre aria-hidden="true"><code>squares = map(lambda n: n * n, [1, 2, 3])
+print(sum(squares))
+print(max(squares, default=&quot;nothing&quot;))
+</code></pre><textarea rows="3" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code: The second time there&#x27;s nothing" aria-describedby="editor-help">
+squares = map(lambda n: n * n, [1, 2, 3])
+print(sum(squares))
+print(max(squares, default=&quot;nothing&quot;))</textarea></div></div><div class="actions"><button type="button" class="run">Run</button><button type="button" class="plain reset" hidden>Undo my changes</button><span class="state" role="status"></span></div><div class="paper"><p>Output</p><pre tabindex="0" aria-label="Output">14
+nothing</pre></div></figure>
+<p><code class="short">map</code>, <code class="short">filter</code>, <code class="short">zip</code>, <code class="short">enumerate</code>, <code class="short">reversed</code> and open files are iterators. After one round, they’re empty. Make a list if you need it twice:</p>
+<figure class="code" id="code-6" data-typed=""><figcaption>A list can be read again<span class="mark fixed">Fixed</span></figcaption><div class="editor"><div class="layers"><pre aria-hidden="true"><code>squares = list(map(lambda n: n * n, [1, 2, 3]))
+print(sum(squares))
+print(max(squares))
+</code></pre><textarea rows="3" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code: A list can be read again" aria-describedby="editor-help">
+squares = list(map(lambda n: n * n, [1, 2, 3]))
+print(sum(squares))
+print(max(squares))</textarea></div></div><div class="actions"><button type="button" class="run">Run</button><button type="button" class="plain reset" hidden>Undo my changes</button><span class="state" role="status"></span></div><div class="paper"><p>Output</p><pre tabindex="0" aria-label="Output">14
+9</pre></div></figure>
+<h3 id="asking-a-list-for-the-next-one">Asking a list for the next one</h3>
+<figure class="code" id="code-7" data-typed=""><figcaption>A list is no iterator<span class="mark wrong">Has a bug</span></figcaption><div class="editor"><div class="layers"><pre aria-hidden="true"><code>letters = [&quot;a&quot;, &quot;b&quot;]
+print(next(letters))
+</code></pre><textarea rows="2" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code: A list is no iterator" aria-describedby="editor-help">
+letters = [&quot;a&quot;, &quot;b&quot;]
+print(next(letters))</textarea></div></div><div class="actions"><button type="button" class="run">Run</button><button type="button" class="plain reset" hidden>Undo my changes</button><span class="state" role="status"></span></div><div class="paper"><p>Output</p><pre tabindex="0" aria-label="Output"><span class="error">Traceback (most recent call last):
+  File &quot;main.py&quot;, line 2, in &lt;module&gt;
+    print(next(letters))
+          ~~~~^^^^^^^^^
+TypeError: &#x27;list&#x27; object is not an iterator</span></pre></div></figure>
+<p>The list is the book. You need a bookmark first: <code class="short">next(iter(letters))</code>.</p>
+<h3 id="never-stopping">Never stopping</h3>
+<p>If <code class="short">__next__</code> never raises <code class="short">StopIteration</code>, the loop goes on for ever, and <code class="short">list(...)</code> fills the memory. That can be on purpose, but then the loop needs a <code class="short">break</code>.</p>
+<h3 id="one-bookmark-for-two-loops">One bookmark for two loops</h3>
+<figure class="code" id="code-8" data-typed=""><figcaption>They eat from the same plate<span class="mark wrong">Has a bug</span></figcaption><div class="editor"><div class="layers"><pre aria-hidden="true"><code>numbers = iter([1, 2, 3, 4])
+print(list(zip(numbers, numbers)))
+</code></pre><textarea rows="2" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code: They eat from the same plate" aria-describedby="editor-help">
+numbers = iter([1, 2, 3, 4])
+print(list(zip(numbers, numbers)))</textarea></div></div><div class="actions"><button type="button" class="run">Run</button><button type="button" class="plain reset" hidden>Undo my changes</button><span class="state" role="status"></span></div><div class="paper"><p>Output</p><pre tabindex="0" aria-label="Output">[(1, 2), (3, 4)]</pre></div></figure>
+<p>This gives pairs, because both arguments are the same iterator. Sometimes that’s just what you want: it’s a well-known trick. If not, make two: <code class="short">zip(items, items)</code> with a list, instead of an iterator.</p>
+<h2 id="exercises">Exercises</h2>
+<section class="exercise" id="exercise-every-other" data-key="every-other"><h3>Exercise 1: Every other item<span class="solved" hidden>Solved</span></h3><p>Write <code class="short">every_other(items)</code>. It returns a list with the first, third, fifth item, and so on. It must work for any iterable, also one without <code class="short">len</code> or <code class="short">[...]</code>, such as a file or a <code class="short">map</code>. Use <code class="short">iter</code> and <code class="short">next</code>.</p><figure class="code" data-typed=""><div class="editor"><div class="layers"><pre aria-hidden="true"><code>def every_other(items):
+    return items[::2]
+
+print(every_other([&quot;a&quot;, &quot;b&quot;, &quot;c&quot;, &quot;d&quot;, &quot;e&quot;]))
+</code></pre><textarea rows="4" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Your code: Every other item" aria-describedby="editor-help">
+def every_other(items):
+    return items[::2]
+
+print(every_other([&quot;a&quot;, &quot;b&quot;, &quot;c&quot;, &quot;d&quot;, &quot;e&quot;]))</textarea></div></div><div class="actions"><button type="button" class="check">Check my answer</button><button type="button" class="second run">Run</button><button type="button" class="plain reset" hidden>Start again</button><span class="state" role="status"></span></div><div class="paper" hidden><p>Output</p><pre tabindex="0" aria-label="Output"></pre></div><ul class="results" aria-live="polite" hidden></ul></figure><div class="help"><button type="button" class="plain hint">Show a hint</button><ol class="hints"><li hidden>Make an iterator, and loop over it. Inside the loop, use <code class="short">next(it, None)</code> to throw one away.</li><li hidden>The loop and the <code class="short">next</code> must use the same iterator: <code class="short">it = iter(items)</code>.</li></ol><details><summary>Show the solution</summary><pre class="show"><code>def every_other(items):
+    result = []
+    it = iter(items)
+    for item in it:
+        result.append(item)
+        next(it, None)
+    return result
+
+print(every_other([&quot;a&quot;, &quot;b&quot;, &quot;c&quot;, &quot;d&quot;, &quot;e&quot;]))</code></pre></details></div><script type="application/json" class="tests">"# With a list\nassert every_other([\"a\", \"b\", \"c\", \"d\", \"e\"]) == [\"a\", \"c\", \"e\"], f\"I got {every_other(['a', 'b', 'c', 'd', 'e'])}.\"\nassert every_other([1, 2]) == [1] and every_other([]) == []\n# With something that has no positions\ntry:\n    _got = every_other(map(str, [1, 2, 3]))\nexcept TypeError as _problem:\n    raise AssertionError(f\"With a map object it stops: {_problem}.\") from None\nassert _got == [\"1\", \"3\"], f\"With a map object I got {_got}.\""</script></section>
+<section class="exercise" id="exercise-my-range" data-key="my-range"><h3>Exercise 2: Even numbers<span class="solved" hidden>Solved</span></h3><p>Write an iterator class <code class="short">Evens(limit)</code>, which gives 0, 2, 4 and so on, up to but not including <code class="short">limit</code>.</p><figure class="code" data-typed=""><div class="editor"><div class="layers"><pre aria-hidden="true"><code>class Evens:
+    def __init__(self, limit):
+        self.limit = limit
+
+print(Evens(7).limit)
+</code></pre><textarea rows="5" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Your code: Even numbers" aria-describedby="editor-help">
+class Evens:
+    def __init__(self, limit):
+        self.limit = limit
+
+print(Evens(7).limit)</textarea></div></div><div class="actions"><button type="button" class="check">Check my answer</button><button type="button" class="second run">Run</button><button type="button" class="plain reset" hidden>Start again</button><span class="state" role="status"></span></div><div class="paper" hidden><p>Output</p><pre tabindex="0" aria-label="Output"></pre></div><ul class="results" aria-live="polite" hidden></ul></figure><div class="help"><button type="button" class="plain hint">Show a hint</button><ol class="hints"><li hidden>Keep the next number in <code class="short">self.number</code>, starting at 0.</li><li hidden>In <code class="short">__next__</code>: if the number is at the limit, raise <code class="short">StopIteration</code>. Otherwise add 2, and return the old one.</li></ol><details><summary>Show the solution</summary><pre class="show"><code>class Evens:
+    def __init__(self, limit):
+        self.limit = limit
+        self.number = 0
+
+    def __iter__(self):
+        return self
+
+    def __next__(self):
+        if self.number &gt;= self.limit:
+            raise StopIteration
+        self.number += 2
+        return self.number - 2
+
+print(list(Evens(7)))</code></pre></details></div><script type="application/json" class="tests">"# Up to 7\nassert hasattr(Evens, \"__iter__\") and hasattr(Evens, \"__next__\"), \"The class needs __iter__ and __next__.\"\nfrom itertools import islice as _islice\n_got = list(_islice(Evens(7), 10))\nassert _got == [0, 2, 4, 6], f\"For Evens(7) I got {_got}.\"\n# The limit itself isn't included\nassert list(_islice(Evens(6), 10)) == [0, 2, 4], f\"For Evens(6) I got {list(_islice(Evens(6), 10))}.\"\n# Nothing for 0\nassert list(_islice(Evens(0), 10)) == []"</script></section>
+<section class="exercise" id="exercise-loop-twice" data-key="loop-twice"><h3>Exercise 3: Twice in a row<span class="solved" hidden>Solved</span></h3><p>You can loop over a <code class="short">Team</code> once, and the second time it’s empty. Repair it, so that every loop starts at the first name.</p><figure class="code" data-typed=""><div class="editor"><div class="layers"><pre aria-hidden="true"><code>class Team:
+    def __init__(self, *names):
+        self.names = iter(names)
+
+    def __iter__(self):
+        return self.names
+
+team = Team(&quot;Ana&quot;, &quot;Bo&quot;)
+print(list(team))
+print(list(team))
+</code></pre><textarea rows="10" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Your code: Twice in a row" aria-describedby="editor-help">
+class Team:
+    def __init__(self, *names):
+        self.names = iter(names)
+
+    def __iter__(self):
+        return self.names
+
+team = Team(&quot;Ana&quot;, &quot;Bo&quot;)
+print(list(team))
+print(list(team))</textarea></div></div><div class="actions"><button type="button" class="check">Check my answer</button><button type="button" class="second run">Run</button><button type="button" class="plain reset" hidden>Start again</button><span class="state" role="status"></span></div><div class="paper" hidden><p>Output</p><pre tabindex="0" aria-label="Output"></pre></div><ul class="results" aria-live="polite" hidden></ul></figure><div class="help"><button type="button" class="plain hint">Show a hint</button><ol class="hints"><li hidden>Keep the names themselves, not an iterator.</li><li hidden><code class="short">__iter__</code> may return a new iterator each time: <code>return iter(self.names)</code>.</li></ol><details><summary>Show the solution</summary><pre class="show"><code>class Team:
+    def __init__(self, *names):
+        self.names = names
+
+    def __iter__(self):
+        return iter(self.names)
+
+team = Team(&quot;Ana&quot;, &quot;Bo&quot;)
+print(list(team))
+print(list(team))</code></pre><p><code>return iter(self.names)</code> is the shortest way to make a class work in a loop, if there’s a list or a tuple inside.</p></details></div><script type="application/json" class="tests">"# Both loops give everyone\n_t = Team(\"Ana\", \"Bo\")\nassert list(_t) == [\"Ana\", \"Bo\"], \"The first loop should give both names.\"\nassert list(_t) == [\"Ana\", \"Bo\"], \"The second loop doesn't give both names.\"\n# Two loops at the same time\nassert [(_a, _b) for _a in _t for _b in _t] == [(\"Ana\", \"Ana\"), (\"Ana\", \"Bo\"), (\"Bo\", \"Ana\"), (\"Bo\", \"Bo\")], \"A loop inside a loop should work too.\""</script></section>
+<h2 id="quiz">Quiz</h2>
+<div class="quiz"><ol><li class="question"><p>What does this print?</p><pre class="show"><code>it = iter([1, 2, 3])
+next(it)
+print(list(it))</code></pre><ul class="answers"><li><button type="button" class="answer"><code class="short">[1, 2, 3]</code></button><p class="why" hidden>The iterator had already moved one step.</p></li><li><button type="button" class="answer" data-right><code class="short">[2, 3]</code></button><p class="why" hidden><code class="short">list</code> takes what’s left.</p></li><li><button type="button" class="answer"><code class="short">[1]</code></button><p class="why" hidden>That one was thrown away.</p></li></ul></li><li class="question"><p>What does <code class="short">__next__</code> do when there’s nothing left?</p><ul class="answers"><li><button type="button" class="answer">It returns <code class="short">None</code></button><p class="why" hidden>Then the loop would go on with <code class="short">None</code>.</p></li><li><button type="button" class="answer" data-right>It raises <code class="short">StopIteration</code></button><p class="why" hidden>The loop catches that, and ends.</p></li><li><button type="button" class="answer">It starts again</button><p class="why" hidden>An iterator only goes forward.</p></li></ul></li><li class="question"><p>What’s the difference between an iterable and an iterator?</p><ul class="answers"><li><button type="button" class="answer" data-right>You can ask an iterable for a new iterator, again and again. The iterator is what moves</button><p class="why" hidden>The book and the bookmark.</p></li><li><button type="button" class="answer">They’re two words for the same thing</button><p class="why" hidden>A list is an iterable, but <code class="short">next(a_list)</code> gives an error.</p></li><li><button type="button" class="answer">An iterator is always a list</button><p class="why" hidden>It often has no list behind it at all.</p></li></ul></li></ol><p class="score" role="status"></p></div>
+<h2 id="related">Related pages</h2><ul class="entry">
+<li><a href="../lessons/choosing-with-match.html">Choosing with match</a><span>Compare one value with a list of possible cases, with <code class="short">match</code> and <code class="short">case</code>.</span></li>
+<li><a href="../lessons/looping-over-collections.html">Looping over collections</a><span>Go through a list with its positions, through two lists at once, and get totals without writing a loop.</span></li>
+<li><a href="../lessons/making-objects-feel-built-in.html">Making objects feel built in</a><span>Let your own objects work with <code class="short">len</code>, <code class="short">in</code>, <code class="short">+</code>, <code class="short">&lt;</code>, square brackets and <code class="short">for</code>.</span></li>
+<li><a href="../lessons/generators.html">Generators</a><span>Functions that give their results one at a time, with <code class="short">yield</code>.</span></li>
+<li><a href="../lessons/generator-expressions-and-itertools.html">Generator expressions and itertools</a><span>Generators in one line, and a toolbox of ready-made loops.</span></li>
+</ul>
+<h2 id="sources">Sources</h2><p>The explanations, examples and exercises here were written for this site. These are the books and pages they draw on, and all are free to read online.</p><ul>
+<li><a href="https://docs.python.org/3/howto/functional.html#iterators">Python documentation</a> by Python Software Foundation: Functional programming guide, Iterators</li>
+<li><a href="https://composingprograms.com/3ed/pages/28-lazy-evaluation.html">Composing Programs</a> by John DeNero: 2.8 Lazy Evaluation</li>
+<li><a href="https://docs.python.org/3/tutorial/classes.html#iterators">Python documentation</a> by Python Software Foundation: tutorial, section 9.8, Iterators</li>
+</ul>
+<div class="ending"><p id="finished" role="status"></p><button type="button" id="finish">Mark this lesson as finished</button>
+<nav class="pager" aria-label="Lessons"><a href="../lessons/interfaces.html">Previous: Interfaces</a><a href="../lessons/generators.html">Next: Generators</a></nav></div>
+</main>
+</div>
+<p id="editor-help" hidden>Press Control and Enter to run. To leave the code box, press Escape and then Tab.</p>
+<dialog id="search" aria-label="Search">
+<form><label for="search-field">Search the site<input id="search-field" type="search" autocomplete="off"></label><button type="button" class="plain" id="search-close">Close</button></form>
+<p id="search-note" role="status"></p><ul id="search-results"></ul>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>References and copying | LearnFromRiyan</title>
+<meta name="description" content="Why changing one list can change another, and how to make a copy that is really separate.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%230b6238'/%3E%3Cpath d='M9 8h14M9 16h14M9 24h9' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fontsource/marcellus@5.3.1/files/marcellus-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>@view-transition { navigation: auto; }</style>
+<script>(function (page) {
+  function saved(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+  function prefers(what) { return matchMedia("(prefers-" + what + ")").matches; }
+  var themes = { emerald: "dark", gold: "dark", frost: "light" }, look = saved("pylearner-theme");
+  look = { dark: "emerald", light: "frost" }[look] || look;
+  if (!themes.hasOwnProperty(look)) look = prefers("color-scheme: dark") ? "emerald" : "frost";
+  page.look = look; page.theme = themes[look];
+  if (saved("pylearner-menu") === "closed") page.menu = "closed";
+  try {
+    var seen = +localStorage.getItem("pylearner-seen");
+    localStorage.setItem("pylearner-seen", Date.now());
+    if (Date.now() - seen > 1800000 && !prefers("reduced-motion: reduce")) page.splash = "on";
+  } catch (e) { /* without a memory it would play on every page */ }
+})(document.documentElement.dataset);</script>
+<link rel="stylesheet" href="../style.css">
+<script src="../app.js" defer></script><script src="../python.js" defer></script><script src="../code.js" defer></script><script src="../visual.js" defer></script><script src="../motion.js" defer></script>
+</head>
+<body data-root="../" data-kind="lesson" data-key="3.6" data-url="lessons/references-and-copying.html" data-exercises="4" data-questions="5" data-word="lesson">
+<a class="skip" href="#main">Skip to the page</a>
+<div class="splash" aria-hidden="true"><div class="half"><b><span>LearnFromRiyan</span><i style="--n:0;top:0.0%"></i><i style="--n:1;top:16.6%"></i><i style="--n:2;top:33.2%"></i></b></div><div class="half"><b><span>LearnFromRiyan</span><i style="--n:3;top:49.8%"></i><i style="--n:4;top:66.4%"></i><i style="--n:5;top:83.0%"></i></b></div></div>
+<div class="glow" aria-hidden="true"><i></i><i></i><i></i></div>
+<header class="top">
+<button type="button" id="menu" aria-expanded="false" aria-controls="side"><span class="bars" aria-hidden="true"></span><span class="word">Menu</span></button>
+<a class="brand" href="../index.html">LearnFromRiyan</a>
+<button type="button" class="open-search">Search</button>
+<div class="themes"><button type="button" id="theme" aria-expanded="false" aria-controls="theme-list">Theme</button>
+<div id="theme-list" role="group" aria-label="Theme" hidden><button type="button" data-look="emerald" aria-pressed="false"><i class="swatch" aria-hidden="true"></i>Emerald</button><button type="button" data-look="gold" aria-pressed="false"><i class="swatch" aria-hidden="true"></i>Black and gold</button><button type="button" data-look="frost" aria-pressed="false"><i class="swatch" aria-hidden="true"></i>Frosted glass</button></div></div>
+</header>
+<div class="shell">
+<nav id="side" aria-label="Course"><details class="group" data-group="module-1"><summary>1. Basics<span class="tally"></span></summary><ul><li><a href="../lessons/setting-up-and-running-python.html" data-lesson="1.1">1.1 Setting up and running Python</a></li><li><a href="../lessons/your-first-program.html" data-lesson="1.2">1.2 Your first program</a></li><li><a href="../lessons/reading-error-messages.html" data-lesson="1.3">1.3 Reading error messages</a></li><li><a href="../lessons/variables.html" data-lesson="1.4">1.4 Variables</a></li><li><a href="../lessons/numbers-and-arithmetic.html" data-lesson="1.5">1.5 Numbers and arithmetic</a></li><li><a href="../lessons/strings.html" data-lesson="1.6">1.6 Strings</a></li><li><a href="../lessons/indexing-and-slicing.html" data-lesson="1.7">1.7 Indexing and slicing</a></li><li><a href="../lessons/string-methods.html" data-lesson="1.8">1.8 String methods</a></li><li><a href="../lessons/f-strings.html" data-lesson="1.9">1.9 Formatting with f-strings</a></li><li><a href="../lessons/input-and-converting-types.html" data-lesson="1.10">1.10 Input and converting types</a></li><li><a href="../lessons/true-false-and-comparisons.html" data-lesson="1.11">1.11 True, False and comparisons</a></li></ul></details><details class="group" data-group="module-2"><summary>2. Control flow and functions<span class="tally"></span></summary><ul><li><a href="../lessons/making-decisions-with-if.html" data-lesson="2.1">2.1 Making decisions with if</a></li><li><a href="../lessons/repeating-with-while.html" data-lesson="2.2">2.2 Repeating with while</a></li><li><a href="../lessons/repeating-with-for.html" data-lesson="2.3">2.3 Repeating with for</a></li><li><a href="../lessons/controlling-loops.html" data-lesson="2.4">2.4 Controlling loops</a></li><li><a href="../lessons/choosing-with-match.html" data-lesson="2.5">2.5 Choosing with match</a></li><li><a href="../lessons/using-ready-made-code.html" data-lesson="2.6">2.6 Using ready-made code</a></li><li><a href="../lessons/writing-functions.html" data-lesson="2.7">2.7 Writing functions</a></li><li><a href="../lessons/return-values.html" data-lesson="2.8">2.8 Return values</a></li><li><a href="../lessons/default-and-keyword-arguments.html" data-lesson="2.9">2.9 Default and keyword arguments</a></li><li><a href="../lessons/scope-and-the-call-stack.html" data-lesson="2.10">2.10 Scope and the call stack</a></li><li><a href="../lessons/breaking-a-problem-into-functions.html" data-lesson="2.11">2.11 Breaking a problem into functions</a></li><li><a href="../lessons/recursion-a-first-look.html" data-lesson="2.12">2.12 Recursion, a first look</a></li></ul></details><details class="group" data-group="module-3" open><summary>3. Data structures and comprehensions<span class="tally"></span></summary><ul><li><a href="../lessons/lists.html" data-lesson="3.1">3.1 Lists</a></li><li><a href="../lessons/list-methods.html" data-lesson="3.2">3.2 List methods</a></li><li><a href="../lessons/looping-over-collections.html" data-lesson="3.3">3.3 Looping over collections</a></li><li><a href="../lessons/tuples-and-unpacking.html" data-lesson="3.4">3.4 Tuples and unpacking</a></li><li><a href="../lessons/dictionaries.html" data-lesson="3.5">3.5 Dictionaries</a></li><li><a href="../lessons/references-and-copying.html" data-lesson="3.6" aria-current=page>3.6 References and copying</a><ul><li><a href="#what-it-is-and-when-to-use-it">What it is and when to use it</a></li><li><a href="#see-it-happen">See it happen</a></li><li><a href="#the-syntax">The syntax</a></li><li><a href="#examples">Examples</a></li><li><a href="#which-copy-do-you-need">Which copy do you need?</a></li><li><a href="#common-mistakes">Common mistakes</a></li><li><a href="#exercises">Exercises</a></li><li><a href="#quiz">Quiz</a></li></ul></li><li><a href="../lessons/sets.html" data-lesson="3.7">3.7 Sets</a></li><li><a href="../lessons/nested-data.html" data-lesson="3.8">3.8 Nested data</a></li><li><a href="../lessons/comprehensions.html" data-lesson="3.9">3.9 Comprehensions</a></li><li><a href="../lessons/functions-as-values.html" data-lesson="3.10">3.10 Functions as values</a></li><li><a href="../lessons/flexible-arguments.html" data-lesson="3.11">3.11 Flexible arguments</a></li><li><a href="../lessons/matching-the-shape-of-data.html" data-lesson="3.12">3.12 Matching the shape of data</a></li></ul></details><details class="group" data-group="module-4"><summary>4. Files, errors, modules and packages<span class="tally"></span></summary><ul><li><a href="../lessons/handling-exceptions.html" data-lesson="4.1">4.1 Handling exceptions</a></li><li><a href="../lessons/raising-exceptions.html" data-lesson="4.2">4.2 Raising exceptions</a></li><li><a href="../lessons/reading-and-writing-text-files.html" data-lesson="4.3">4.3 Reading and writing text files</a></li><li><a href="../lessons/paths-and-folders.html" data-lesson="4.4">4.4 Paths and folders</a></li><li><a href="../lessons/text-unicode-and-bytes.html" data-lesson="4.5">4.5 Text, Unicode and bytes</a></li><li><a href="../lessons/csv-files.html" data-lesson="4.6">4.6 CSV files</a></li><li><a href="../lessons/json-data.html" data-lesson="4.7">4.7 JSON data</a></li><li><a href="../lessons/writing-your-own-modules.html" data-lesson="4.8">4.8 Writing your own modules</a></li><li><a href="../lessons/packages.html" data-lesson="4.9">4.9 Packages</a></li><li><a href="../lessons/virtual-environments.html" data-lesson="4.10">4.10 Virtual environments and installing packages</a></li><li><a href="../lessons/laying-out-a-project.html" data-lesson="4.11">4.11 Laying out a project</a></li><li><a href="../lessons/command-line-programs.html" data-lesson="4.12">4.12 Command-line programs</a></li></ul></details><details class="group" data-group="module-5"><summary>5. Object-oriented Python<span class="tally"></span></summary><ul><li><a href="../lessons/classes-and-objects.html" data-lesson="5.1">5.1 Classes and objects</a></li><li><a href="../lessons/methods-and-attributes.html" data-lesson="5.2">5.2 Methods and attributes</a></li><li><a href="../lessons/printing-and-comparing-objects.html" data-lesson="5.3">5.3 Printing and comparing objects</a></li><li><a href="../lessons/properties.html" data-lesson="5.4">5.4 Properties</a></li><li><a href="../lessons/class-methods-and-static-methods.html" data-lesson="5.5">5.5 Class methods and static methods</a></li><li><a href="../lessons/inheritance.html" data-lesson="5.6">5.6 Inheritance</a></li><li><a href="../lessons/composition.html" data-lesson="5.7">5.7 Composition</a></li><li><a href="../lessons/making-objects-feel-built-in.html" data-lesson="5.8">5.8 Making objects feel built in</a></li><li><a href="../lessons/type-hints-the-basics.html" data-lesson="5.9">5.9 Type hints, the basics</a></li><li><a href="../lessons/data-classes.html" data-lesson="5.10">5.10 Data classes</a></li><li><a href="../lessons/enumerations.html" data-lesson="5.11">5.11 Enumerations</a></li><li><a href="../lessons/your-own-exceptions.html" data-lesson="5.12">5.12 Your own exceptions</a></li><li><a href="../lessons/interfaces.html" data-lesson="5.13">5.13 Interfaces</a></li></ul></details><details class="group" data-group="module-6"><summary>6. Advanced Python<span class="tally"></span></summary><ul><li><a href="../lessons/iterators.html" data-lesson="6.1">6.1 Iterators</a></li><li><a href="../lessons/generators.html" data-lesson="6.2">6.2 Generators</a></li><li><a href="../lessons/generator-expressions-and-itertools.html" data-lesson="6.3">6.3 Generator expressions and itertools</a></li><li><a href="../lessons/closures.html" data-lesson="6.4">6.4 Closures</a></li><li><a href="../lessons/decorators.html" data-lesson="6.5">6.5 Decorators</a></li><li><a href="../lessons/decorators-with-arguments-and-functools.html" data-lesson="6.6">6.6 Decorators with arguments, and functools</a></li><li><a href="../lessons/context-managers.html" data-lesson="6.7">6.7 Context managers</a></li><li><a href="../lessons/type-hints-in-depth.html" data-lesson="6.8">6.8 Type hints in depth</a></li><li><a href="../lessons/attribute-lookup-and-descriptors.html" data-lesson="6.9">6.9 Attribute lookup and descriptors</a></li><li><a href="../lessons/metaclasses-and-class-creation.html" data-lesson="6.10">6.10 Metaclasses and how classes are made</a></li><li><a href="../lessons/how-python-runs-your-code.html" data-lesson="6.11">6.11 How Python runs your code</a></li><li><a href="../lessons/concurrency-choosing-a-tool.html" data-lesson="6.12">6.12 Doing several things at once: choosing a tool</a></li><li><a href="../lessons/threads-and-processes.html" data-lesson="6.13">6.13 Threads and processes</a></li><li><a href="../lessons/async-programming.html" data-lesson="6.14">6.14 Async programming</a></li></ul></details><details class="group" data-group="module-7"><summary>7. Standard library, testing and clean code<span class="tally"></span></summary><ul><li><a href="../lessons/regular-expressions.html" data-lesson="7.1">7.1 Regular expressions</a></li><li><a href="../lessons/dates-and-times.html" data-lesson="7.2">7.2 Dates and times</a></li><li><a href="../lessons/the-collections-module.html" data-lesson="7.3">7.3 The collections module</a></li><li><a href="../lessons/numbers-done-right.html" data-lesson="7.4">7.4 Numbers done right</a></li><li><a href="../lessons/databases-with-sqlite.html" data-lesson="7.5">7.5 Databases with SQLite</a></li><li><a href="../lessons/getting-data-from-the-web.html" data-lesson="7.6">7.6 Getting data from the web</a></li><li><a href="../lessons/logging.html" data-lesson="7.7">7.7 Logging</a></li><li><a href="../lessons/debugging.html" data-lesson="7.8">7.8 Debugging</a></li><li><a href="../lessons/testing-with-pytest.html" data-lesson="7.9">7.9 Testing with pytest</a></li><li><a href="../lessons/better-tests.html" data-lesson="7.10">7.10 Better tests</a></li><li><a href="../lessons/measuring-and-improving-speed.html" data-lesson="7.11">7.11 Measuring and improving speed</a></li><li><a href="../lessons/clean-code.html" data-lesson="7.12">7.12 Clean code</a></li><li><a href="../lessons/designing-larger-programs.html" data-lesson="7.13">7.13 Designing larger programs</a></li><li><a href="../lessons/version-control-with-git.html" data-lesson="7.14">7.14 Version control with Git</a></li></ul></details><details class="group" data-group="module-8"><summary>8. Algorithms and data structures<span class="tally"></span></summary><ul><li><a href="../lessons/big-o.html" data-lesson="8.1">8.1 Big O</a></li><li><a href="../lessons/searching.html" data-lesson="8.2">8.2 Searching</a></li><li><a href="../lessons/simple-sorts.html" data-lesson="8.3">8.3 Simple sorts</a></li><li><a href="../lessons/fast-sorts.html" data-lesson="8.4">8.4 Fast sorts</a></li><li><a href="../lessons/stacks-and-queues.html" data-lesson="8.5">8.5 Stacks and queues</a></li><li><a href="../lessons/linked-lists.html" data-lesson="8.6">8.6 Linked lists</a></li><li><a href="../lessons/hash-tables.html" data-lesson="8.7">8.7 Hash tables</a></li><li><a href="../lessons/recursion-in-depth.html" data-lesson="8.8">8.8 Recursion in depth and backtracking</a></li><li><a href="../lessons/trees.html" data-lesson="8.9">8.9 Trees</a></li><li><a href="../lessons/heaps-and-priority-queues.html" data-lesson="8.10">8.10 Heaps and priority queues</a></li><li><a href="../lessons/graphs.html" data-lesson="8.11">8.11 Graphs</a></li><li><a href="../lessons/shortest-paths.html" data-lesson="8.12">8.12 Shortest paths</a></li><li><a href="../lessons/dynamic-programming.html" data-lesson="8.13">8.13 Dynamic programming</a></li></ul></details><details class="group" data-group="module-9"><summary>9. Data, charts, machine learning and language<span class="tally"></span></summary><ul><li><a href="../lessons/numpy-arrays.html" data-lesson="9.1">9.1 NumPy arrays</a></li><li><a href="../lessons/selecting-from-arrays.html" data-lesson="9.2">9.2 Selecting from arrays</a></li><li><a href="../lessons/array-maths-and-broadcasting.html" data-lesson="9.3">9.3 Array maths and broadcasting</a></li><li><a href="../lessons/series-and-dataframes.html" data-lesson="9.4">9.4 Series and DataFrames</a></li><li><a href="../lessons/loading-and-selecting-data.html" data-lesson="9.5">9.5 Loading and selecting data</a></li><li><a href="../lessons/cleaning-data.html" data-lesson="9.6">9.6 Cleaning data</a></li><li><a href="../lessons/grouping-and-summarising.html" data-lesson="9.7">9.7 Grouping and summarising</a></li><li><a href="../lessons/joining-and-reshaping.html" data-lesson="9.8">9.8 Joining and reshaping</a></li><li><a href="../lessons/dates-in-pandas.html" data-lesson="9.9">9.9 Dates in pandas</a></li><li><a href="../lessons/charts-with-matplotlib.html" data-lesson="9.10">9.10 Charts with Matplotlib</a></li><li><a href="../lessons/charts-that-explain.html" data-lesson="9.11">9.11 Charts that explain</a></li><li><a href="../lessons/statistics-for-data-work.html" data-lesson="9.12">9.12 Statistics for data work</a></li><li><a href="../lessons/machine-learning-predicting-numbers.html" data-lesson="9.13">9.13 Machine learning: predicting numbers</a></li><li><a href="../lessons/machine-learning-predicting-categories.html" data-lesson="9.14">9.14 Machine learning: predicting categories</a></li><li><a href="../lessons/machine-learning-a-full-workflow.html" data-lesson="9.15">9.15 Machine learning: a full workflow</a></li><li><a href="../lessons/working-with-language.html" data-lesson="9.16">9.16 Working with language</a></li></ul></details><details class="group" data-group="module-10"><summary>10. Web development<span class="tally"></span></summary><ul><li><a href="../lessons/how-the-web-works.html" data-lesson="10.1">10.1 How the web works</a></li><li><a href="../lessons/flask-your-first-app.html" data-lesson="10.2">10.2 Flask: your first app</a></li><li><a href="../lessons/flask-templates-and-forms.html" data-lesson="10.3">10.3 Flask: templates and forms</a></li><li><a href="../lessons/flask-storing-data.html" data-lesson="10.4">10.4 Flask: storing data</a></li><li><a href="../lessons/flask-users-and-security.html" data-lesson="10.5">10.5 Flask: users and security</a></li><li><a href="../lessons/flask-structure-and-tests.html" data-lesson="10.6">10.6 Flask: structure and tests</a></li><li><a href="../lessons/fastapi-your-first-api.html" data-lesson="10.7">10.7 FastAPI: your first API</a></li><li><a href="../lessons/fastapi-validating-data.html" data-lesson="10.8">10.8 FastAPI: validating data</a></li><li><a href="../lessons/fastapi-dependencies-and-databases.html" data-lesson="10.9">10.9 FastAPI: dependencies and databases</a></li><li><a href="../lessons/fastapi-security-and-tests.html" data-lesson="10.10">10.10 FastAPI: security and tests</a></li><li><a href="../lessons/django-your-first-project.html" data-lesson="10.11">10.11 Django: your first project</a></li><li><a href="../lessons/django-models-and-admin.html" data-lesson="10.12">10.12 Django: models and admin</a></li><li><a href="../lessons/django-templates-and-forms.html" data-lesson="10.13">10.13 Django: templates and forms</a></li><li><a href="../lessons/django-users-and-tests.html" data-lesson="10.14">10.14 Django: users and tests</a></li><li><a href="../lessons/putting-a-site-online.html" data-lesson="10.15">10.15 Putting a site online</a></li></ul></details><details class="group" data-group="module-11"><summary>11. Specialist guides<span class="tally"></span></summary><ul><li><a href="../lessons/tkinter.html" data-lesson="11.1">11.1 Desktop apps with Tkinter</a></li><li><a href="../lessons/pygame.html" data-lesson="11.2">11.2 Games with Pygame</a></li><li><a href="../lessons/kivy.html" data-lesson="11.3">11.3 Touch and mobile apps with Kivy</a></li><li><a href="../lessons/office-files-and-email.html" data-lesson="11.4">11.4 Office files and email</a></li><li><a href="../lessons/images.html" data-lesson="11.5">11.5 Working with images</a></li><li><a href="../lessons/sockets.html" data-lesson="11.6">11.6 Network programming with sockets</a></li><li><a href="../lessons/scipy-and-sympy.html" data-lesson="11.7">11.7 Science maths with SciPy and SymPy</a></li><li><a href="../lessons/simulation.html" data-lesson="11.8">11.8 Simulation and complex systems</a></li><li><a href="../lessons/sound-and-signals.html" data-lesson="11.9">11.9 Sound and signals</a></li><li><a href="../lessons/maps.html" data-lesson="11.10">11.10 Maps and geographic data</a></li><li><a href="../lessons/biology.html" data-lesson="11.11">11.11 Biology with Biopython</a></li><li><a href="../lessons/gpu-computing.html" data-lesson="11.12">11.12 GPU computing with PyOpenCL</a></li><li><a href="../lessons/pyramid-and-tornado.html" data-lesson="11.13">11.13 Other web frameworks: Pyramid and Tornado</a></li></ul></details><details class="group" data-group="module-12"><summary>12. Projects<span class="tally"></span></summary><ul><li><a href="../lessons/number-guessing-game.html" data-lesson="12.1">12.1 Number guessing game</a></li><li><a href="../lessons/tip-and-bill-splitter.html" data-lesson="12.2">12.2 Tip and bill splitter</a></li><li><a href="../lessons/hangman.html" data-lesson="12.3">12.3 Hangman</a></li><li><a href="../lessons/quiz-game.html" data-lesson="12.4">12.4 Quiz game</a></li><li><a href="../lessons/secret-messages.html" data-lesson="12.5">12.5 Secret messages</a></li><li><a href="../lessons/expense-tracker.html" data-lesson="12.6">12.6 Expense tracker</a></li><li><a href="../lessons/to-do-command-line.html" data-lesson="12.7">12.7 To-do list for the command line</a></li><li><a href="../lessons/text-adventure.html" data-lesson="12.8">12.8 Text adventure</a></li><li><a href="../lessons/contact-book.html" data-lesson="12.9">12.9 Contact book with a database</a></li><li><a href="../lessons/log-analyser.html" data-lesson="12.10">12.10 Log file analyser</a></li><li><a href="../lessons/unbeatable-tic-tac-toe.html" data-lesson="12.11">12.11 Unbeatable tic-tac-toe</a></li><li><a href="../lessons/maze-maker.html" data-lesson="12.12">12.12 Maze maker and solver</a></li><li><a href="../lessons/sales-report.html" data-lesson="12.13">12.13 Sales data report</a></li><li><a href="../lessons/spam-filter.html" data-lesson="12.14">12.14 Spam filter</a></li><li><a href="../lessons/small-language.html" data-lesson="12.15">12.15 A small programming language</a></li><li><a href="../lessons/static-site-generator.html" data-lesson="12.16">12.16 Static site generator</a></li><li><a href="../lessons/blog-with-flask.html" data-lesson="12.17">12.17 A blog with Flask</a></li><li><a href="../lessons/task-api-with-fastapi.html" data-lesson="12.18">12.18 A task API with FastAPI</a></li><li><a href="../lessons/library-with-django.html" data-lesson="12.19">12.19 Library catalogue with Django</a></li></ul></details><details class="group" data-group="how-to"><summary>How do I…<span class="tally"></span></summary><ul><li><a href="../how-to/average-per-group.html">calculate an average per group?</a></li><li><a href="../how-to/calculate-days-between-two-dates.html">calculate the days between two dates?</a></li><li><a href="../how-to/check-if-a-file-exists.html">check if a file exists?</a></li><li><a href="../how-to/check-the-type-of-a-value.html">check the type of a value?</a></li><li><a href="../how-to/copy-a-list-or-dictionary.html">copy a list or dictionary?</a></li><li><a href="../how-to/copy-move-or-delete-a-file.html">copy, move or delete a file?</a></li><li><a href="../how-to/count-the-words-in-a-text.html">count the words in a text?</a></li><li><a href="../how-to/find-the-most-common-item.html">count things and find the most common one?</a></li><li><a href="../how-to/deal-with-missing-values.html">deal with missing values in a table?</a></li><li><a href="../how-to/do-several-things-at-once.html">do several slow things at the same time?</a></li><li><a href="../how-to/download-a-file.html">download a file from the web?</a></li><li><a href="../how-to/find-all-numbers-in-a-text.html">find all the numbers in a text?</a></li><li><a href="../how-to/find-the-largest-items.html">find the largest few items?</a></li><li><a href="../how-to/find-the-position-of-an-item.html">find the position of an item?</a></li><li><a href="../how-to/find-similar-words.html">find words that are nearly the same?</a></li><li><a href="../how-to/flatten-a-nested-list.html">flatten a list of lists?</a></li><li><a href="../how-to/install-a-package.html">install a package?</a></li><li><a href="../how-to/remember-results.html">keep a function from doing the same work twice?</a></li><li><a href="../how-to/read-a-setting-from-the-environment.html">keep a password or key out of my code?</a></li><li><a href="../how-to/ask-until-the-answer-is-valid.html">keep asking until the answer is valid?</a></li><li><a href="../how-to/filter-a-list.html">keep only some items of a list?</a></li><li><a href="../how-to/line-up-text-in-columns.html">line up text in columns?</a></li><li><a href="../how-to/list-all-files-in-a-folder.html">list all the files in a folder?</a></li><li><a href="../how-to/make-a-bar-chart.html">make a bar chart?</a></li><li><a href="../how-to/make-a-random-choice.html">make a random choice?</a></li><li><a href="../how-to/make-a-safe-password.html">make a safe password or a random code?</a></li><li><a href="../how-to/zip-and-unzip-files.html">make or open a zip file?</a></li><li><a href="../how-to/print-an-object-nicely.html">make print show something useful for my object?</a></li><li><a href="../how-to/measure-how-long-something-takes.html">measure how long something takes?</a></li><li><a href="../how-to/merge-two-dictionaries.html">merge two dictionaries?</a></li><li><a href="../how-to/print-without-a-new-line.html">print without starting a new line?</a></li><li><a href="../how-to/read-a-csv-file.html">read a CSV file?</a></li><li><a href="../how-to/read-a-file.html">read a text file?</a></li><li><a href="../how-to/read-an-excel-file.html">read an Excel file?</a></li><li><a href="../how-to/read-and-write-json.html">read and write JSON?</a></li><li><a href="../how-to/remove-an-item-from-a-list.html">remove an item from a list or a dictionary?</a></li><li><a href="../how-to/remove-duplicates-from-a-list.html">remove duplicates from a list?</a></li><li><a href="../how-to/rename-many-files.html">rename many files at once?</a></li><li><a href="../how-to/repeat-something-n-times.html">repeat something a number of times?</a></li><li><a href="../how-to/replace-text-in-a-file.html">replace text in a file?</a></li><li><a href="../how-to/reverse-a-list-or-text.html">reverse a list or a text?</a></li><li><a href="../how-to/round-a-number.html">round a number?</a></li><li><a href="../how-to/run-a-python-file.html">run a Python file?</a></li><li><a href="../how-to/save-objects-to-a-file.html">save my own objects to a file?</a></li><li><a href="../how-to/send-an-email.html">send an email?</a></li><li><a href="../how-to/send-data-to-an-api.html">send data to an API?</a></li><li><a href="../how-to/share-a-folder-on-your-network.html">share a folder on my network?</a></li><li><a href="../how-to/show-the-date-and-time.html">show today&#x27;s date and the time?</a></li><li><a href="../how-to/sort-a-dictionary-by-value.html">sort a dictionary by its values?</a></li><li><a href="../how-to/sort-a-list-of-dictionaries.html">sort a list of dictionaries?</a></li><li><a href="../how-to/sort-a-list-of-objects.html">sort a list of my own objects?</a></li><li><a href="../how-to/sort-a-list.html">sort a list?</a></li><li><a href="../how-to/split-a-list-into-chunks.html">split a list into chunks?</a></li><li><a href="../how-to/split-a-text-at-several-signs.html">split a text at several different signs?</a></li><li><a href="../how-to/run-another-program.html">start another program from Python?</a></li><li><a href="../how-to/stop-a-program.html">stop a program early?</a></li><li><a href="../how-to/swap-two-variables.html">swap two variables?</a></li><li><a href="../how-to/join-a-list-into-text.html">turn a list into text?</a></li><li><a href="../how-to/turn-text-into-a-number.html">turn text into a number?</a></li><li><a href="../how-to/write-to-a-file.html">write to a file?</a></li></ul></details><details class="group" data-group="syntax"><summary>Syntax reference<span class="tally"></span></summary><ul><li><a href="../syntax/values-and-operators.html">Values and operators</a></li><li><a href="../syntax/strings.html">Strings</a></li><li><a href="../syntax/control-flow.html">Control flow</a></li><li><a href="../syntax/functions.html">Functions</a></li><li><a href="../syntax/collections.html">Lists, tuples, dictionaries and sets</a></li><li><a href="../syntax/files-and-errors.html">Files and errors</a></li><li><a href="../syntax/classes.html">Classes</a></li><li><a href="../syntax/advanced-features.html">Advanced features</a></li></ul></details><a class="single" href="../progress.html">Your progress</a></nav>
+<main id="main" class="lesson">
+<h1>References and copying</h1>
+<p class="lead">Why changing one list can change another, and how to make a copy that is really separate.</p>
+<p class="facts">Lesson 3.6, in Data structures and comprehensions.
+ You should already know lists, dictionaries and functions.
+</p>
+<h2 id="what-it-is-and-when-to-use-it">What it is and when to use it</h2>
+<p>A Python variable doesn’t have a list inside it. The list is an <strong>object</strong> that lives in memory, and the variable is a name that leads to it. The connection from a name to an object is called a <strong>reference</strong>.</p>
+<p>Think of a document you keep online. If you send a friend the link, there’s still one document, and you both see every edit. If you send them a copy of the file, there are two documents, and each of you edits your own. In Python, <code class="short">b = a</code> shares the link. <code class="short">b = a.copy()</code> makes a second file.</p>
+<p>You’ll need to know which one you’re doing when you want to:</p>
+<ul><li>change a list or dictionary but keep the original as well</li><li>pass a list to a function without it being changed behind your back</li><li>work with lists inside lists, such as grids and tables</li><li>find out why your data changed when you never touched it</li></ul>
+<h2 id="see-it-happen">See it happen</h2>
+<p>Step through these four lines. Each line in the drawing is a reference.</p>
+<figure class="visual"><figcaption>One list, two names</figcaption><ol class="lines"><li><code>a = [1, 2]</code></li><li><code>b = a</code></li><li><code>b.append(3)</code></li><li><code>b = [9]</code></li></ol><div class="stage"></div><p class="caption" aria-live="polite"></p><div class="actions"><button type="button" class="back">Back</button><button type="button" class="next">Next step</button><span class="count"></span></div><script type="application/json">{"steps":[{"line":1,"frames":[{"name":"","vars":[["a",1]]}],"objects":{"1":{"type":"list","items":[["0",{"text":"1"}],["1",{"text":"2"}]]}}},{"line":2,"frames":[{"name":"","vars":[["a",1],["b",1]]}],"objects":{"1":{"type":"list","items":[["0",{"text":"1"}],["1",{"text":"2"}]]}}},{"line":3,"frames":[{"name":"","vars":[["a",1],["b",1]]}],"objects":{"1":{"type":"list","items":[["0",{"text":"1"}],["1",{"text":"2"}],["2",{"text":"3"}]]}}},{"line":4,"frames":[{"name":"","vars":[["a",1],["b",2]]}],"objects":{"1":{"type":"list","items":[["0",{"text":"1"}],["1",{"text":"2"}],["2",{"text":"3"}]]},"2":{"type":"list","items":[["0",{"text":"9"}]]}}}],"captions":["Python makes a list, and the name \u003ccode class=\"short\">a\u003c/code> leads to it.","\u003ccode class=\"short\">b = a\u003c/code> doesn’t make a second list. It gives the same list a second name.","\u003ccode class=\"short\">append\u003c/code> changes the list itself. There’s only one list, so \u003ccode class=\"short\">a\u003c/code> shows the change too.","This line doesn’t touch the old list. It makes a new one and moves the name \u003ccode class=\"short\">b\u003c/code> over to it. \u003ccode class=\"short\">a\u003c/code> stays where it was."]}</script></figure>
+<p>The last two lines both seem to “change <code class="short">b</code>”, but they do very different things:</p>
+<ul><li><code class="short">b.append(3)</code> <strong>changes the object</strong>. Every name that leads to it sees the change.</li><li><code class="short">b = [9]</code> <strong>moves the name</strong>. No other name is affected.</li></ul>
+<p>Most surprises with lists come from mixing these two up. This table shows which is which:</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Changes the object itself</th><th scope="col">Makes a new object</th></tr></thead><tbody><tr><td><code class="short">items[0] = &quot;tea&quot;</code></td><td><code class="short">items[1:]</code>, or any other slice</td></tr><tr><td><code class="short">items.append(&quot;tea&quot;)</code></td><td><code class="short">items + [&quot;tea&quot;]</code></td></tr><tr><td><code class="short">items.sort()</code></td><td><code class="short">sorted(items)</code></td></tr><tr><td><code class="short">items += [&quot;tea&quot;]</code></td><td><code>items = items + [&quot;tea&quot;]</code></td></tr><tr><td><code class="short">prices[&quot;tea&quot;] = 3</code></td><td><code class="short">prices.copy()</code></td></tr></tbody></table></div>
+<p>Look at the fourth row. For a list, <code class="short">+=</code> changes the list in place, while <code class="short">items = items + [...]</code> builds a new one and moves the name. They look alike, but another name for the same list only sees the first.</p>
+<h3 id="things-that-can-t-change">Things that can’t change</h3>
+<p>Lists, dictionaries and <a href="../lessons/sets.html">sets</a> can be changed after they’re made. The word for this is <strong>mutable</strong>. Numbers, strings and tuples can’t, so they are <strong>immutable</strong>. Anything that seems to change one really makes a new object and moves the name. That’s why sharing a number or a string is never a problem.</p>
+<p>One catch: a tuple can’t be changed, but a list inside a tuple still can.</p>
+<h2 id="the-syntax">The syntax</h2>
+<h3 id="make-a-separate-copy">Make a separate copy</h3>
+<div class="syntax"><pre class="show"><code>backup = items.copy()</code></pre><dl><div><dt><code>backup</code></dt><dd>The new name. It leads to the new object.</dd></div><div><dt><code>items</code></dt><dd>The list or dictionary you want to copy.</dd></div><div><dt><code>.copy()</code></dt><dd>Makes a new list or dictionary with the same things in it. Keep the brackets: without them you get the method itself, not a copy.</dd></div></dl></div>
+<h3 id="copy-everything-inside-as-well">Copy everything inside as well</h3>
+<div class="syntax"><pre class="show"><code>import copy
+
+backup = copy.deepcopy(items)</code></pre><dl><div><dt><code>import copy</code></dt><dd>Loads Python’s <code class="short">copy</code> module. You need it once, at the top of the file.</dd></div><div><dt><code>copy.deepcopy</code></dt><dd>Copies the object, then every list or dictionary inside it, all the way down.</dd></div><div><dt><code>items</code></dt><dd>The object to copy. It isn’t changed.</dd></div></dl></div>
+<h3 id="ask-whether-two-names-share-one-object">Ask whether two names share one object</h3>
+<div class="syntax"><pre class="show"><code>a is b
+a == b</code></pre><dl><div><dt><code>a is b</code></dt><dd><code class="short">True</code> if both names lead to the same object.</dd></div><div><dt><code>a == b</code></dt><dd><code class="short">True</code> if the contents are equal, even in two separate objects.</dd></div></dl></div>
+<h3 id="all-the-ways-to-copy">All the ways to copy</h3>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">You write</th><th scope="col">You get</th><th scope="col">Lists inside it are</th></tr></thead><tbody><tr><td><code class="short">b = a</code></td><td>no copy, only a second name</td><td>shared</td></tr><tr><td><code class="short">b = a.copy()</code></td><td>a new list or dictionary</td><td>shared</td></tr><tr><td><code class="short">b = a[:]</code> or <code class="short">b = list(a)</code></td><td>a new list</td><td>shared</td></tr><tr><td><code class="short">b = dict(a)</code></td><td>a new dictionary</td><td>shared</td></tr><tr><td><code class="short">b = copy.copy(a)</code></td><td>a new object of the same type</td><td>shared</td></tr><tr><td><code class="short">b = copy.deepcopy(a)</code></td><td>a new object</td><td>copied too</td></tr></tbody></table></div>
+<p>A copy that still shares what’s inside is called a <strong>shallow copy</strong>. One that copies everything is a <strong>deep copy</strong>.</p>
+<h2 id="examples">Examples</h2>
+<p>Change the code and run it again. You can’t break anything, and “Undo my changes” brings the original back.</p>
+<h3 id="two-names-for-one-list">Two names for one list</h3>
+<figure class="code" id="code-1" data-typed=""><figcaption>Adding to lunch also changes breakfast</figcaption><div class="editor"><div class="layers"><pre aria-hidden="true"><code>breakfast = [&quot;eggs&quot;, &quot;toast&quot;]
+lunch = breakfast
+lunch.append(&quot;soup&quot;)
+
+print(breakfast)
+print(lunch)
+print(lunch is breakfast)
+</code></pre><textarea rows="7" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code: Adding to lunch also changes breakfast" aria-describedby="editor-help">
+breakfast = [&quot;eggs&quot;, &quot;toast&quot;]
+lunch = breakfast
+lunch.append(&quot;soup&quot;)
+
+print(breakfast)
+print(lunch)
+print(lunch is breakfast)</textarea></div></div><div class="actions"><button type="button" class="run">Run</button><button type="button" class="plain reset" hidden>Undo my changes</button><span class="state" role="status"></span></div><div class="paper"><p>Output</p><pre tabindex="0" aria-label="Output">[&#x27;eggs&#x27;, &#x27;toast&#x27;, &#x27;soup&#x27;]
+[&#x27;eggs&#x27;, &#x27;toast&#x27;, &#x27;soup&#x27;]
+True</pre></div></figure>
+<p><code class="short">lunch = breakfast</code> gave the list a second name. <code class="short">is</code> confirms that there’s only one list.</p>
+<h3 id="a-real-copy">A real copy</h3>
+<figure class="code" id="code-2" data-typed=""><figcaption>Now lunch is a list of its own</figcaption><div class="editor"><div class="layers"><pre aria-hidden="true"><code>breakfast = [&quot;eggs&quot;, &quot;toast&quot;]
+lunch = breakfast.copy()
+
+print(lunch == breakfast)
+print(lunch is breakfast)
+
+lunch.append(&quot;soup&quot;)
+print(breakfast)
+print(lunch)
+</code></pre><textarea rows="9" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code: Now lunch is a list of its own" aria-describedby="editor-help">
+breakfast = [&quot;eggs&quot;, &quot;toast&quot;]
+lunch = breakfast.copy()
+
+print(lunch == breakfast)
+print(lunch is breakfast)
+
+lunch.append(&quot;soup&quot;)
+print(breakfast)
+print(lunch)</textarea></div></div><div class="actions"><button type="button" class="run">Run</button><button type="button" class="plain reset" hidden>Undo my changes</button><span class="state" role="status"></span></div><div class="paper"><p>Output</p><pre tabindex="0" aria-label="Output">True
+False
+[&#x27;eggs&#x27;, &#x27;toast&#x27;]
+[&#x27;eggs&#x27;, &#x27;toast&#x27;, &#x27;soup&#x27;]</pre></div></figure>
+<p>Right after the copy, the lists are equal but they’re not the same object. That’s why the next change reaches only one of them.</p>
+<h3 id="numbers-don-t-have-this-problem">Numbers don’t have this problem</h3>
+<figure class="code" id="code-3" data-typed=""><figcaption>Moving a name leaves the other name alone</figcaption><div class="editor"><div class="layers"><pre aria-hidden="true"><code>score = 10
+best = score
+score += 5
+
+print(&quot;score:&quot;, score)
+print(&quot;best:&quot;, best)
+</code></pre><textarea rows="6" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code: Moving a name leaves the other name alone" aria-describedby="editor-help">
+score = 10
+best = score
+score += 5
+
+print(&quot;score:&quot;, score)
+print(&quot;best:&quot;, best)</textarea></div></div><div class="actions"><button type="button" class="run">Run</button><button type="button" class="plain reset" hidden>Undo my changes</button><span class="state" role="status"></span></div><div class="paper"><p>Output</p><pre tabindex="0" aria-label="Output">score: 15
+best: 10</pre></div></figure>
+<p>A number can’t change, so <code class="short">score += 5</code> makes a new number, 15, and moves <code class="short">score</code> to it. <code class="short">best</code> still leads to 10.</p>
+<h3 id="functions-get-the-same-object">Functions get the same object</h3>
+<p>Calling a function gives its parameter a reference to the object you pass in. Nothing is copied.</p>
+<figure class="visual"><figcaption>A function changes the list it was given</figcaption><ol class="lines"><li><code>def add_delivery(prices):</code></li><li><code>    prices.append(5)</code></li><li><code> </code></li><li><code>basket = [20, 30]</code></li><li><code>add_delivery(basket)</code></li></ol><div class="stage"></div><p class="caption" aria-live="polite"></p><div class="actions"><button type="button" class="back">Back</button><button type="button" class="next">Next step</button><span class="count"></span></div><script type="application/json">{"steps":[{"line":1,"frames":[{"name":"","vars":[["add_delivery",1]]}],"objects":{"1":{"type":"function","text":"add_delivery()"}}},{"line":4,"frames":[{"name":"","vars":[["add_delivery",1],["basket",2]]}],"objects":{"1":{"type":"function","text":"add_delivery()"},"2":{"type":"list","items":[["0",{"text":"20"}],["1",{"text":"30"}]]}}},{"line":5,"frames":[{"name":"","vars":[["add_delivery",1],["basket",2]]},{"name":"add_delivery","vars":[["prices",2]]}],"objects":{"1":{"type":"function","text":"add_delivery()"},"2":{"type":"list","items":[["0",{"text":"20"}],["1",{"text":"30"}]]}}},{"line":2,"frames":[{"name":"","vars":[["add_delivery",1],["basket",2]]},{"name":"add_delivery","vars":[["prices",2]]}],"objects":{"1":{"type":"function","text":"add_delivery()"},"2":{"type":"list","items":[["0",{"text":"20"}],["1",{"text":"30"}],["2",{"text":"5"}]]}}},{"line":5,"frames":[{"name":"","vars":[["add_delivery",1],["basket",2]]}],"objects":{"1":{"type":"function","text":"add_delivery()"},"2":{"type":"list","items":[["0",{"text":"20"}],["1",{"text":"30"}],["2",{"text":"5"}]]}}}],"captions":["Python stores the function under its name. Nothing inside it has run yet.","\u003ccode class=\"short\">basket\u003c/code> leads to a new list.","The call starts. Inside the function, \u003ccode class=\"short\">prices\u003c/code> leads to the same list as \u003ccode class=\"short\">basket\u003c/code>.","\u003ccode class=\"short\">append\u003c/code> changes that one list, so \u003ccode class=\"short\">basket\u003c/code> sees the 5 as well.","The function ends and the name \u003ccode class=\"short\">prices\u003c/code> is gone. The change to the list stays."]}</script></figure>
+<p>Sometimes that’s what you want. When it isn’t, build a new list and return it:</p>
+<figure class="code" id="code-4" data-typed=""><figcaption>One function changes the list, the other makes a new one</figcaption><div class="editor"><div class="layers"><pre aria-hidden="true"><code>def add_delivery(prices):
+    prices.append(5)
+
+def with_delivery(prices):
+    return prices + [5]
+
+basket = [20, 30]
+total = with_delivery(basket)
+print(basket, total)
+
+add_delivery(basket)
+print(basket)
+</code></pre><textarea rows="12" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code: One function changes the list, the other makes a new one" aria-describedby="editor-help">
+def add_delivery(prices):
+    prices.append(5)
+
+def with_delivery(prices):
+    return prices + [5]
+
+basket = [20, 30]
+total = with_delivery(basket)
+print(basket, total)
+
+add_delivery(basket)
+print(basket)</textarea></div></div><div class="actions"><button type="button" class="run">Run</button><button type="button" class="plain reset" hidden>Undo my changes</button><span class="state" role="status"></span></div><div class="paper"><p>Output</p><pre tabindex="0" aria-label="Output">[20, 30] [20, 30, 5]
+[20, 30, 5]</pre></div></figure>
+<h3 id="lists-inside-lists">Lists inside lists</h3>
+<p>A shallow copy makes a new outer list, but its slots lead to the same inner lists as before.</p>
+<figure class="visual"><figcaption>What a shallow copy shares</figcaption><ol class="lines"><li><code>old = [[&quot;run&quot;], [&quot;rest&quot;]]</code></li><li><code>new = old.copy()</code></li><li><code>new.append([&quot;swim&quot;])</code></li><li><code>new[0].append(&quot;lift&quot;)</code></li></ol><div class="stage"></div><p class="caption" aria-live="polite"></p><div class="actions"><button type="button" class="back">Back</button><button type="button" class="next">Next step</button><span class="count"></span></div><script type="application/json">{"steps":[{"line":1,"frames":[{"name":"","vars":[["old",1]]}],"objects":{"1":{"type":"list","items":[["0",{"to":2}],["1",{"to":3}]]},"2":{"type":"list","items":[["0",{"text":"'run'"}]]},"3":{"type":"list","items":[["0",{"text":"'rest'"}]]}}},{"line":2,"frames":[{"name":"","vars":[["old",1],["new",4]]}],"objects":{"1":{"type":"list","items":[["0",{"to":2}],["1",{"to":3}]]},"2":{"type":"list","items":[["0",{"text":"'run'"}]]},"3":{"type":"list","items":[["0",{"text":"'rest'"}]]},"4":{"type":"list","items":[["0",{"to":2}],["1",{"to":3}]]}}},{"line":3,"frames":[{"name":"","vars":[["old",1],["new",4]]}],"objects":{"1":{"type":"list","items":[["0",{"to":2}],["1",{"to":3}]]},"2":{"type":"list","items":[["0",{"text":"'run'"}]]},"3":{"type":"list","items":[["0",{"text":"'rest'"}]]},"4":{"type":"list","items":[["0",{"to":2}],["1",{"to":3}],["2",{"to":5}]]},"5":{"type":"list","items":[["0",{"text":"'swim'"}]]}}},{"line":4,"frames":[{"name":"","vars":[["old",1],["new",4]]}],"objects":{"1":{"type":"list","items":[["0",{"to":2}],["1",{"to":3}]]},"2":{"type":"list","items":[["0",{"text":"'run'"}],["1",{"text":"'lift'"}]]},"3":{"type":"list","items":[["0",{"text":"'rest'"}]]},"4":{"type":"list","items":[["0",{"to":2}],["1",{"to":3}],["2",{"to":5}]]},"5":{"type":"list","items":[["0",{"text":"'swim'"}]]}}}],"captions":["\u003ccode class=\"short\">old\u003c/code> leads to a list with two slots. Each slot leads to a small list of its own, so there are three lists.","\u003ccode class=\"short\">.copy()\u003c/code> makes a new outer list. Its slots lead to the same two inner lists.","Adding a third day changes only the new outer list. \u003ccode class=\"short\">old\u003c/code> still has two days.","\u003ccode class=\"short\">new[0]\u003c/code> is one of the shared lists, so \u003ccode class=\"short\">old\u003c/code> shows “lift” as well."]}</script></figure>
+<p><code class="short">copy.deepcopy</code> copies the inner lists too, so nothing is shared:</p>
+<figure class="code" id="code-5" data-typed=""><figcaption>A shallow copy and a deep copy, side by side</figcaption><div class="editor"><div class="layers"><pre aria-hidden="true"><code>import copy
+
+week = [[&quot;run&quot;], [&quot;rest&quot;]]
+shallow = week.copy()
+deep = copy.deepcopy(week)
+
+week[0].append(&quot;lift&quot;)
+
+print(&quot;week:   &quot;, week)
+print(&quot;shallow:&quot;, shallow)
+print(&quot;deep:   &quot;, deep)
+</code></pre><textarea rows="11" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code: A shallow copy and a deep copy, side by side" aria-describedby="editor-help">
+import copy
+
+week = [[&quot;run&quot;], [&quot;rest&quot;]]
+shallow = week.copy()
+deep = copy.deepcopy(week)
+
+week[0].append(&quot;lift&quot;)
+
+print(&quot;week:   &quot;, week)
+print(&quot;shallow:&quot;, shallow)
+print(&quot;deep:   &quot;, deep)</textarea></div></div><div class="actions"><button type="button" class="run">Run</button><button type="button" class="plain reset" hidden>Undo my changes</button><span class="state" role="status"></span></div><div class="paper"><p>Output</p><pre tabindex="0" aria-label="Output">week:    [[&#x27;run&#x27;, &#x27;lift&#x27;], [&#x27;rest&#x27;]]
+shallow: [[&#x27;run&#x27;, &#x27;lift&#x27;], [&#x27;rest&#x27;]]
+deep:    [[&#x27;run&#x27;], [&#x27;rest&#x27;]]</pre></div></figure>
+<h3 id="a-realistic-one-settings-for-each-account">A realistic one: settings for each account</h3>
+<p>Many programs start every new user with the same settings. Each account needs its own set, or one person’s changes would reach everyone.</p>
+<figure class="code" id="code-6" data-typed=""><figcaption>Every account gets its own settings</figcaption><div class="editor"><div class="layers"><pre aria-hidden="true"><code>import copy
+
+defaults = {
+    &quot;theme&quot;: &quot;light&quot;,
+    &quot;alerts&quot;: [&quot;email&quot;],
+}
+
+def new_account(name):
+    return {&quot;name&quot;: name, &quot;settings&quot;: copy.deepcopy(defaults)}
+
+ana = new_account(&quot;Ana&quot;)
+ben = new_account(&quot;Ben&quot;)
+
+ana[&quot;settings&quot;][&quot;theme&quot;] = &quot;dark&quot;
+ana[&quot;settings&quot;][&quot;alerts&quot;].append(&quot;phone&quot;)
+
+print(&quot;Ana:     &quot;, ana[&quot;settings&quot;])
+print(&quot;Ben:     &quot;, ben[&quot;settings&quot;])
+print(&quot;Defaults:&quot;, defaults)
+</code></pre><textarea rows="19" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code: Every account gets its own settings" aria-describedby="editor-help">
+import copy
+
+defaults = {
+    &quot;theme&quot;: &quot;light&quot;,
+    &quot;alerts&quot;: [&quot;email&quot;],
+}
+
+def new_account(name):
+    return {&quot;name&quot;: name, &quot;settings&quot;: copy.deepcopy(defaults)}
+
+ana = new_account(&quot;Ana&quot;)
+ben = new_account(&quot;Ben&quot;)
+
+ana[&quot;settings&quot;][&quot;theme&quot;] = &quot;dark&quot;
+ana[&quot;settings&quot;][&quot;alerts&quot;].append(&quot;phone&quot;)
+
+print(&quot;Ana:     &quot;, ana[&quot;settings&quot;])
+print(&quot;Ben:     &quot;, ben[&quot;settings&quot;])
+print(&quot;Defaults:&quot;, defaults)</textarea></div></div><div class="actions"><button type="button" class="run">Run</button><button type="button" class="plain reset" hidden>Undo my changes</button><span class="state" role="status"></span></div><div class="paper"><p>Output</p><pre tabindex="0" aria-label="Output">Ana:      {&#x27;theme&#x27;: &#x27;dark&#x27;, &#x27;alerts&#x27;: [&#x27;email&#x27;, &#x27;phone&#x27;]}
+Ben:      {&#x27;theme&#x27;: &#x27;light&#x27;, &#x27;alerts&#x27;: [&#x27;email&#x27;]}
+Defaults: {&#x27;theme&#x27;: &#x27;light&#x27;, &#x27;alerts&#x27;: [&#x27;email&#x27;]}</pre></div></figure>
+<p class="try"><strong>Try this:</strong> change <code>copy.deepcopy(defaults)</code> to <code class="short">defaults.copy()</code> and run it again. Ben keeps the light theme, but now gets phone alerts too. Can you say why only one of Ana’s two changes leaks?</p>
+<h2 id="which-copy-do-you-need">Which copy do you need?</h2>
+<ul><li><strong>No copy</strong> when you only read the data, or when you want everyone to see the change. Sharing is quick and uses no extra memory.</li><li><strong>A shallow copy</strong> when the items are numbers, strings or anything else that can’t change.</li><li><strong>A deep copy</strong> when there are lists or dictionaries inside, and you’ll change those too.</li></ul>
+<p>Some books suggest deep copying every time, to be safe. The official documentation points out the downside: a deep copy can copy too much, including things you meant to share. Choose by what’s inside.</p>
+<h2 id="common-mistakes">Common mistakes</h2>
+<h3 id="expecting-to-make-a-copy">Expecting = to make a copy</h3>
+<figure class="code" id="code-7" data-typed=""><figcaption>The original loses an item too<span class="mark wrong">Has a bug</span></figcaption><div class="editor"><div class="layers"><pre aria-hidden="true"><code>original = [&quot;tent&quot;, &quot;map&quot;, &quot;torch&quot;]
+packed = original
+packed.remove(&quot;map&quot;)
+
+print(&quot;original:&quot;, original)
+</code></pre><textarea rows="5" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code: The original loses an item too" aria-describedby="editor-help">
+original = [&quot;tent&quot;, &quot;map&quot;, &quot;torch&quot;]
+packed = original
+packed.remove(&quot;map&quot;)
+
+print(&quot;original:&quot;, original)</textarea></div></div><div class="actions"><button type="button" class="run">Run</button><button type="button" class="plain reset" hidden>Undo my changes</button><span class="state" role="status"></span></div><div class="paper"><p>Output</p><pre tabindex="0" aria-label="Output">original: [&#x27;tent&#x27;, &#x27;torch&#x27;]</pre></div></figure>
+<p><code class="short">packed</code> is only a second name for the same list. Copy it first:</p>
+<figure class="code" id="code-8" data-typed=""><figcaption>Copy, then change<span class="mark fixed">Fixed</span></figcaption><div class="editor"><div class="layers"><pre aria-hidden="true"><code>original = [&quot;tent&quot;, &quot;map&quot;, &quot;torch&quot;]
+packed = original.copy()
+packed.remove(&quot;map&quot;)
+
+print(&quot;original:&quot;, original)
+</code></pre><textarea rows="5" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code: Copy, then change" aria-describedby="editor-help">
+original = [&quot;tent&quot;, &quot;map&quot;, &quot;torch&quot;]
+packed = original.copy()
+packed.remove(&quot;map&quot;)
+
+print(&quot;original:&quot;, original)</textarea></div></div><div class="actions"><button type="button" class="run">Run</button><button type="button" class="plain reset" hidden>Undo my changes</button><span class="state" role="status"></span></div><div class="paper"><p>Output</p><pre tabindex="0" aria-label="Output">original: [&#x27;tent&#x27;, &#x27;map&#x27;, &#x27;torch&#x27;]</pre></div></figure>
+<h3 id="building-a-grid-by-multiplying-a-list">Building a grid by multiplying a list</h3>
+<figure class="code" id="code-9" data-typed=""><figcaption>One X shows up in every row<span class="mark wrong">Has a bug</span></figcaption><div class="editor"><div class="layers"><pre aria-hidden="true"><code>grid = [[&quot;.&quot;] * 3] * 3
+grid[0][0] = &quot;X&quot;
+
+for row in grid:
+    print(row)
+</code></pre><textarea rows="5" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code: One X shows up in every row" aria-describedby="editor-help">
+grid = [[&quot;.&quot;] * 3] * 3
+grid[0][0] = &quot;X&quot;
+
+for row in grid:
+    print(row)</textarea></div></div><div class="actions"><button type="button" class="run">Run</button><button type="button" class="plain reset" hidden>Undo my changes</button><span class="state" role="status"></span></div><div class="paper"><p>Output</p><pre tabindex="0" aria-label="Output">[&#x27;X&#x27;, &#x27;.&#x27;, &#x27;.&#x27;]
+[&#x27;X&#x27;, &#x27;.&#x27;, &#x27;.&#x27;]
+[&#x27;X&#x27;, &#x27;.&#x27;, &#x27;.&#x27;]</pre></div></figure>
+<p><code class="short">* 3</code> on the outside repeats the reference, so all three rows are the same list. Make a new row each time round a loop:</p>
+<figure class="code" id="code-10" data-typed=""><figcaption>Three separate rows<span class="mark fixed">Fixed</span></figcaption><div class="editor"><div class="layers"><pre aria-hidden="true"><code>grid = []
+for _ in range(3):
+    grid.append([&quot;.&quot;] * 3)
+grid[0][0] = &quot;X&quot;
+
+for row in grid:
+    print(row)
+</code></pre><textarea rows="7" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code: Three separate rows" aria-describedby="editor-help">
+grid = []
+for _ in range(3):
+    grid.append([&quot;.&quot;] * 3)
+grid[0][0] = &quot;X&quot;
+
+for row in grid:
+    print(row)</textarea></div></div><div class="actions"><button type="button" class="run">Run</button><button type="button" class="plain reset" hidden>Undo my changes</button><span class="state" role="status"></span></div><div class="paper"><p>Output</p><pre tabindex="0" aria-label="Output">[&#x27;X&#x27;, &#x27;.&#x27;, &#x27;.&#x27;]
+[&#x27;.&#x27;, &#x27;.&#x27;, &#x27;.&#x27;]
+[&#x27;.&#x27;, &#x27;.&#x27;, &#x27;.&#x27;]</pre></div></figure>
+<p>The inner <code class="short">[&quot;.&quot;] * 3</code> is fine, because strings can’t change.</p>
+<h3 id="changing-a-list-that-belongs-to-someone-else">Changing a list that belongs to someone else</h3>
+<figure class="code" id="code-11" data-typed=""><figcaption>Finding the middle price reorders the shop<span class="mark wrong">Has a bug</span></figcaption><div class="editor"><div class="layers"><pre aria-hidden="true"><code>def middle(prices):
+    prices.sort()
+    return prices[len(prices) // 2]
+
+shelf = [9, 2, 5]
+print(middle(shelf))
+print(shelf)
+</code></pre><textarea rows="7" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code: Finding the middle price reorders the shop" aria-describedby="editor-help">
+def middle(prices):
+    prices.sort()
+    return prices[len(prices) // 2]
+
+shelf = [9, 2, 5]
+print(middle(shelf))
+print(shelf)</textarea></div></div><div class="actions"><button type="button" class="run">Run</button><button type="button" class="plain reset" hidden>Undo my changes</button><span class="state" role="status"></span></div><div class="paper"><p>Output</p><pre tabindex="0" aria-label="Output">5
+[2, 5, 9]</pre></div></figure>
+<p><code class="short">sort()</code> changes the list the function was given. <code class="short">sorted()</code> returns a new one and leaves the original alone:</p>
+<figure class="code" id="code-12" data-typed=""><figcaption>The shelf keeps its order<span class="mark fixed">Fixed</span></figcaption><div class="editor"><div class="layers"><pre aria-hidden="true"><code>def middle(prices):
+    ordered = sorted(prices)
+    return ordered[len(ordered) // 2]
+
+shelf = [9, 2, 5]
+print(middle(shelf))
+print(shelf)
+</code></pre><textarea rows="7" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code: The shelf keeps its order" aria-describedby="editor-help">
+def middle(prices):
+    ordered = sorted(prices)
+    return ordered[len(ordered) // 2]
+
+shelf = [9, 2, 5]
+print(middle(shelf))
+print(shelf)</textarea></div></div><div class="actions"><button type="button" class="run">Run</button><button type="button" class="plain reset" hidden>Undo my changes</button><span class="state" role="status"></span></div><div class="paper"><p>Output</p><pre tabindex="0" aria-label="Output">5
+[9, 2, 5]</pre></div></figure>
+<h3 id="keeping-the-result-of-a-method-that-returns-none">Keeping the result of a method that returns None</h3>
+<figure class="code" id="code-13" data-typed=""><figcaption>The list disappears<span class="mark wrong">Has a bug</span></figcaption><div class="editor"><div class="layers"><pre aria-hidden="true"><code>scores = [40, 10, 30]
+scores = scores.sort()
+print(scores[0])
+</code></pre><textarea rows="3" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code: The list disappears" aria-describedby="editor-help">
+scores = [40, 10, 30]
+scores = scores.sort()
+print(scores[0])</textarea></div></div><div class="actions"><button type="button" class="run">Run</button><button type="button" class="plain reset" hidden>Undo my changes</button><span class="state" role="status"></span></div><div class="paper"><p>Output</p><pre tabindex="0" aria-label="Output"><span class="error">Traceback (most recent call last):
+  File &quot;main.py&quot;, line 3, in &lt;module&gt;
+    print(scores[0])
+          ~~~~~~^^^
+TypeError: &#x27;NoneType&#x27; object is not subscriptable</span></pre></div></figure>
+<p>Methods that change a list, such as <code class="short">sort</code>, <code class="short">append</code> and <code class="short">reverse</code>, return <code class="short">None</code>. The second line sorts the list and then moves the name <code class="short">scores</code> to <code class="short">None</code>. Call the method on a line of its own:</p>
+<figure class="code" id="code-14" data-typed=""><figcaption>Sort first, then use the list<span class="mark fixed">Fixed</span></figcaption><div class="editor"><div class="layers"><pre aria-hidden="true"><code>scores = [40, 10, 30]
+scores.sort()
+print(scores[0])
+</code></pre><textarea rows="3" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code: Sort first, then use the list" aria-describedby="editor-help">
+scores = [40, 10, 30]
+scores.sort()
+print(scores[0])</textarea></div></div><div class="actions"><button type="button" class="run">Run</button><button type="button" class="plain reset" hidden>Undo my changes</button><span class="state" role="status"></span></div><div class="paper"><p>Output</p><pre tabindex="0" aria-label="Output">10</pre></div></figure>
+<h3 id="using-is-to-compare-contents">Using is to compare contents</h3>
+<figure class="code" id="code-15" data-typed=""><figcaption>Equal lists, but is says no<span class="mark wrong">Has a bug</span></figcaption><div class="editor"><div class="layers"><pre aria-hidden="true"><code>answer = [1, 2, 3]
+print(answer is [1, 2, 3])
+</code></pre><textarea rows="2" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code: Equal lists, but is says no" aria-describedby="editor-help">
+answer = [1, 2, 3]
+print(answer is [1, 2, 3])</textarea></div></div><div class="actions"><button type="button" class="run">Run</button><button type="button" class="plain reset" hidden>Undo my changes</button><span class="state" role="status"></span></div><div class="paper"><p>Output</p><pre tabindex="0" aria-label="Output">False</pre></div></figure>
+<p><code class="short">is</code> asks whether they’re the same object, and these are two separate lists. Use <code class="short">==</code> to compare contents. Keep <code class="short">is</code> for <code class="short">None</code>, as in <code class="short">if result is None</code>.</p>
+<figure class="code" id="code-16" data-typed=""><figcaption>Compare contents with ==<span class="mark fixed">Fixed</span></figcaption><div class="editor"><div class="layers"><pre aria-hidden="true"><code>answer = [1, 2, 3]
+print(answer == [1, 2, 3])
+</code></pre><textarea rows="2" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code: Compare contents with ==" aria-describedby="editor-help">
+answer = [1, 2, 3]
+print(answer == [1, 2, 3])</textarea></div></div><div class="actions"><button type="button" class="run">Run</button><button type="button" class="plain reset" hidden>Undo my changes</button><span class="state" role="status"></span></div><div class="paper"><p>Output</p><pre tabindex="0" aria-label="Output">True</pre></div></figure>
+<h2 id="exercises">Exercises</h2>
+<p>Write your answer in the box and press “Check my answer”. Your code is saved in this browser.</p>
+<section class="exercise" id="exercise-backup" data-key="backup"><h3>Exercise 1: Keep a backup<span class="solved" hidden>Solved</span></h3><p>One guest can’t come. The program removes the name, but the backup loses it too. Fix it so that <code class="short">backup</code> still has all three names at the end.</p><figure class="code" data-typed=""><div class="editor"><div class="layers"><pre aria-hidden="true"><code>guests = [&quot;Ana&quot;, &quot;Ben&quot;, &quot;Cy&quot;]
+backup = guests
+
+guests.remove(&quot;Ben&quot;)
+
+print(&quot;Guests:&quot;, guests)
+print(&quot;Backup:&quot;, backup)
+</code></pre><textarea rows="7" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Your code: Keep a backup" aria-describedby="editor-help">
+guests = [&quot;Ana&quot;, &quot;Ben&quot;, &quot;Cy&quot;]
+backup = guests
+
+guests.remove(&quot;Ben&quot;)
+
+print(&quot;Guests:&quot;, guests)
+print(&quot;Backup:&quot;, backup)</textarea></div></div><div class="actions"><button type="button" class="check">Check my answer</button><button type="button" class="second run">Run</button><button type="button" class="plain reset" hidden>Start again</button><span class="state" role="status"></span></div><div class="paper" hidden><p>Output</p><pre tabindex="0" aria-label="Output"></pre></div><ul class="results" aria-live="polite" hidden></ul></figure><div class="help"><button type="button" class="plain hint">Show a hint</button><ol class="hints"><li hidden>Run it first. How many lists does this program make?</li><li hidden>The second line only adds a name. Which method makes a new list?</li></ol><details><summary>Show the solution</summary><pre class="show"><code>guests = [&quot;Ana&quot;, &quot;Ben&quot;, &quot;Cy&quot;]
+backup = guests.copy()
+
+guests.remove(&quot;Ben&quot;)
+
+print(&quot;Guests:&quot;, guests)
+print(&quot;Backup:&quot;, backup)</code></pre><p>The copy is made before the change, so <code class="short">backup</code> keeps the list as it was. <code class="short">guests[:]</code> and <code class="short">list(guests)</code> work just as well.</p></details></div><script type="application/json" class="tests">"# `guests` has lost Ben\nassert guests == [\"Ana\", \"Cy\"], \"Keep the line that removes Ben.\"\n# `backup` still has all three names\nassert backup == [\"Ana\", \"Ben\", \"Cy\"], f\"`backup` is {backup}.\"\n# They are two separate lists\nassert backup is not guests, \"Both names still lead to the same list.\""</script></section>
+<section class="exercise" id="exercise-with-item" data-key="with-item"><h3>Exercise 2: Leave the input alone<span class="solved" hidden>Solved</span></h3><p>Write <code>with_item(items, extra)</code>. It returns a new list with <code class="short">extra</code> added at the end, and the list you pass in must stay as it was.</p><figure class="code" data-typed=""><div class="editor"><div class="layers"><pre aria-hidden="true"><code>def with_item(items, extra):
+    # Replace this line with your code.
+    return items
+
+packed = [&quot;tent&quot;, &quot;map&quot;]
+bigger = with_item(packed, &quot;torch&quot;)
+
+print(&quot;packed:&quot;, packed)
+print(&quot;bigger:&quot;, bigger)
+</code></pre><textarea rows="9" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Your code: Leave the input alone" aria-describedby="editor-help">
+def with_item(items, extra):
+    # Replace this line with your code.
+    return items
+
+packed = [&quot;tent&quot;, &quot;map&quot;]
+bigger = with_item(packed, &quot;torch&quot;)
+
+print(&quot;packed:&quot;, packed)
+print(&quot;bigger:&quot;, bigger)</textarea></div></div><div class="actions"><button type="button" class="check">Check my answer</button><button type="button" class="second run">Run</button><button type="button" class="plain reset" hidden>Start again</button><span class="state" role="status"></span></div><div class="paper" hidden><p>Output</p><pre tabindex="0" aria-label="Output"></pre></div><ul class="results" aria-live="polite" hidden></ul></figure><div class="help"><button type="button" class="plain hint">Show a hint</button><ol class="hints"><li hidden>Which operations in the table near the top make a new object?</li><li hidden>You can copy the list and append to the copy, or use <code class="short">+</code> with a one-item list.</li></ol><details><summary>Show the solution</summary><pre class="show"><code>def with_item(items, extra):
+    return items + [extra]
+
+packed = [&quot;tent&quot;, &quot;map&quot;]
+bigger = with_item(packed, &quot;torch&quot;)
+
+print(&quot;packed:&quot;, packed)
+print(&quot;bigger:&quot;, bigger)</code></pre><p><code class="short">items + [extra]</code> builds a new list. This does the same in more steps: <code class="short">result = items.copy()</code>, then <code class="short">result.append(extra)</code>, then <code class="short">return result</code>.</p></details></div><script type="application/json" class="tests">"# The new list ends with the extra item\nassert with_item([\"a\", \"b\"], \"c\") == [\"a\", \"b\", \"c\"], f'with_item([\"a\", \"b\"], \"c\") gave {with_item([\"a\", \"b\"], \"c\")}.'\n# It works on an empty list\nassert with_item([], 1) == [1], f\"with_item([], 1) gave {with_item([], 1)}.\"\n# The list you pass in doesn't change\n_given = [\"a\", \"b\"]\nwith_item(_given, \"c\")\nassert _given == [\"a\", \"b\"], f\"It became {_given}.\""</script></section>
+<section class="exercise" id="exercise-grid" data-key="grid"><h3>Exercise 3: A grid with separate rows<span class="solved" hidden>Solved</span></h3><p><code>make_grid(rows, columns)</code> should return a list of rows, each filled with <code class="short">&quot;.&quot;</code>. Right now, putting an X in one row puts it in all of them. Fix the function.</p><figure class="code" data-typed=""><div class="editor"><div class="layers"><pre aria-hidden="true"><code>def make_grid(rows, columns):
+    return [[&quot;.&quot;] * columns] * rows
+
+grid = make_grid(3, 4)
+grid[0][1] = &quot;X&quot;
+
+for row in grid:
+    print(row)
+</code></pre><textarea rows="8" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Your code: A grid with separate rows" aria-describedby="editor-help">
+def make_grid(rows, columns):
+    return [[&quot;.&quot;] * columns] * rows
+
+grid = make_grid(3, 4)
+grid[0][1] = &quot;X&quot;
+
+for row in grid:
+    print(row)</textarea></div></div><div class="actions"><button type="button" class="check">Check my answer</button><button type="button" class="second run">Run</button><button type="button" class="plain reset" hidden>Start again</button><span class="state" role="status"></span></div><div class="paper" hidden><p>Output</p><pre tabindex="0" aria-label="Output"></pre></div><ul class="results" aria-live="polite" hidden></ul></figure><div class="help"><button type="button" class="plain hint">Show a hint</button><ol class="hints"><li hidden>How many different rows does the program make? The second <code class="short">*</code> only repeats a reference.</li><li hidden>Start with an empty list. Go round a loop <code class="short">rows</code> times and append a new row each time.</li></ol><details><summary>Show the solution</summary><pre class="show"><code>def make_grid(rows, columns):
+    grid = []
+    for _ in range(rows):
+        grid.append([&quot;.&quot;] * columns)
+    return grid
+
+grid = make_grid(3, 4)
+grid[0][1] = &quot;X&quot;
+
+for row in grid:
+    print(row)</code></pre><p><code class="short">[&quot;.&quot;] * columns</code> runs again on every trip round the loop, so each row is a new list.</p></details></div><script type="application/json" class="tests">"# The grid has the right size\nassert make_grid(2, 3) == [[\".\", \".\", \".\"], [\".\", \".\", \".\"]], f\"make_grid(2, 3) gave {make_grid(2, 3)}.\"\n# Other sizes work too\nassert make_grid(4, 1) == [[\".\"], [\".\"], [\".\"], [\".\"]], f\"make_grid(4, 1) gave {make_grid(4, 1)}.\"\n# Changing one cell leaves the other rows alone\n_grid = make_grid(3, 2)\n_grid[1][0] = \"X\"\nassert _grid == [[\".\", \".\"], [\"X\", \".\"], [\".\", \".\"]], f\"After one change the grid was {_grid}.\""</script></section>
+<section class="exercise" id="exercise-undo" data-key="undo"><h3>Exercise 4: An undo button<span class="solved" hidden>Solved</span></h3><p>A drawing program keeps old versions in a list called <code class="short">history</code>. Write two functions:</p>
+<ul><li><code class="short">save(history, drawing)</code> adds a snapshot of the drawing to the end of <code class="short">history</code></li><li><code class="short">undo(history)</code> takes the newest snapshot out of <code class="short">history</code> and returns it</li></ul>
+<p>A drawing is a dictionary with a list inside. Later changes to the drawing must never reach a snapshot.</p><figure class="code" data-typed=""><div class="editor"><div class="layers"><pre aria-hidden="true"><code>def save(history, drawing):
+    # Your code here
+    return None
+
+def undo(history):
+    # Your code here
+    return None
+
+history = []
+drawing = {&quot;title&quot;: &quot;Cat&quot;, &quot;lines&quot;: [&quot;head&quot;]}
+
+save(history, drawing)
+drawing[&quot;title&quot;] = &quot;Dog&quot;
+drawing[&quot;lines&quot;].append(&quot;tail&quot;)
+
+print(&quot;Now: &quot;, drawing)
+print(&quot;Undo:&quot;, undo(history))
+</code></pre><textarea rows="17" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Your code: An undo button" aria-describedby="editor-help">
+def save(history, drawing):
+    # Your code here
+    return None
+
+def undo(history):
+    # Your code here
+    return None
+
+history = []
+drawing = {&quot;title&quot;: &quot;Cat&quot;, &quot;lines&quot;: [&quot;head&quot;]}
+
+save(history, drawing)
+drawing[&quot;title&quot;] = &quot;Dog&quot;
+drawing[&quot;lines&quot;].append(&quot;tail&quot;)
+
+print(&quot;Now: &quot;, drawing)
+print(&quot;Undo:&quot;, undo(history))</textarea></div></div><div class="actions"><button type="button" class="check">Check my answer</button><button type="button" class="second run">Run</button><button type="button" class="plain reset" hidden>Start again</button><span class="state" role="status"></span></div><div class="paper" hidden><p>Output</p><pre tabindex="0" aria-label="Output"></pre></div><ul class="results" aria-live="polite" hidden></ul></figure><div class="help"><button type="button" class="plain hint">Show a hint</button><ol class="hints"><li hidden>A list has one method that adds to the end and another that takes the last item off and returns it.</li><li hidden><code class="short">drawing.copy()</code> isn’t enough here. What’s inside the dictionary?</li><li hidden>Add <code class="short">import copy</code> at the top, then store <code class="short">copy.deepcopy(drawing)</code>.</li></ol><details><summary>Show the solution</summary><pre class="show"><code>import copy
+
+def save(history, drawing):
+    history.append(copy.deepcopy(drawing))
+
+def undo(history):
+    return history.pop()
+
+history = []
+drawing = {&quot;title&quot;: &quot;Cat&quot;, &quot;lines&quot;: [&quot;head&quot;]}
+
+save(history, drawing)
+drawing[&quot;title&quot;] = &quot;Dog&quot;
+drawing[&quot;lines&quot;].append(&quot;tail&quot;)
+
+print(&quot;Now: &quot;, drawing)
+print(&quot;Undo:&quot;, undo(history))</code></pre><p><code class="short">save</code> changes <code class="short">history</code> on purpose, so that list is shared. The drawing is copied all the way down, because its <code class="short">&quot;lines&quot;</code> list will change later.</p></details></div><script type="application/json" class="tests">"# `save` adds one snapshot\n_history, _drawing = [], {\"title\": \"Cat\", \"lines\": [\"head\"]}\nsave(_history, _drawing)\nassert _history == [{\"title\": \"Cat\", \"lines\": [\"head\"]}], f\"After one save, history was {_history}.\"\n# A new title doesn't reach the snapshot\n_drawing[\"title\"] = \"Dog\"\nassert _history[0][\"title\"] == \"Cat\", \"The snapshot's title changed too.\"\n# A new line doesn't reach the snapshot\n_drawing[\"lines\"].append(\"tail\")\nassert _history[0][\"lines\"] == [\"head\"], \"The snapshot's list of lines changed too. The list inside is still shared.\"\n# `undo` returns the newest snapshot and removes it\n_history = [{\"title\": \"one\", \"lines\": []}, {\"title\": \"two\", \"lines\": []}]\n_undone = undo(_history)\nassert _undone == {\"title\": \"two\", \"lines\": []}, f\"undo returned {_undone}.\"\nassert len(_history) == 1, \"The snapshot is still in history.\""</script></section>
+<h2 id="quiz">Quiz</h2>
+<div class="quiz"><ol><li class="question"><p>What does this print?</p><pre class="show"><code>a = [1, 2]
+b = a
+b.append(3)
+print(a)</code></pre><ul class="answers"><li><button type="button" class="answer" data-right><code class="short">[1, 2, 3]</code></button><p class="why" hidden>There’s one list with two names, so a change made through <code class="short">b</code> shows up in <code class="short">a</code>.</p></li><li><button type="button" class="answer"><code class="short">[1, 2]</code></button><p class="why" hidden>That would need a copy. <code class="short">b = a</code> only adds a second name.</p></li><li><button type="button" class="answer"><code class="short">[3]</code></button><p class="why" hidden><code class="short">append</code> adds to the list. It doesn’t replace what’s there.</p></li></ul></li><li class="question"><p>And this one?</p><pre class="show"><code>a = [1, 2]
+b = a
+b = b + [3]
+print(a)</code></pre><ul class="answers"><li><button type="button" class="answer"><code class="short">[1, 2, 3]</code></button><p class="why" hidden><code class="short">b + [3]</code> builds a new list and moves <code class="short">b</code> to it. The first list isn’t changed.</p></li><li><button type="button" class="answer" data-right><code class="short">[1, 2]</code></button><p class="why" hidden><code class="short">+</code> makes a new list, and only the name <code class="short">b</code> moves to it.</p></li><li><button type="button" class="answer"><code class="short">[3]</code></button><p class="why" hidden><code class="short">a</code> never moved, so it still leads to the first list.</p></li></ul></li><li class="question"><p><code class="short">b</code> is a copy made with a slice. What does this print?</p><pre class="show"><code>a = [&quot;x&quot;, &quot;y&quot;]
+b = a[:]
+print(a == b, a is b)</code></pre><ul class="answers"><li><button type="button" class="answer"><code class="short">True True</code></button><p class="why" hidden>The slice made a second list, so <code class="short">is</code> can’t be true.</p></li><li><button type="button" class="answer"><code class="short">False False</code></button><p class="why" hidden>The contents are the same, so <code class="short">==</code> is true.</p></li><li><button type="button" class="answer" data-right><code class="short">True False</code></button><p class="why" hidden>The contents are equal, but they’re two separate lists.</p></li></ul></li><li class="question"><p>What does this print?</p><pre class="show"><code>a = [[1], [2]]
+b = a.copy()
+b[0].append(9)
+print(a)</code></pre><ul class="answers"><li><button type="button" class="answer" data-right><code class="short">[[1, 9], [2]]</code></button><p class="why" hidden><code class="short">.copy()</code> is shallow. Both outer lists lead to the same inner list, so the 9 shows up in both.</p></li><li><button type="button" class="answer"><code class="short">[[1], [2]]</code></button><p class="why" hidden>Only a deep copy would give this. The inner lists are still shared.</p></li><li><button type="button" class="answer"><code class="short">[[1], [2], 9]</code></button><p class="why" hidden>The 9 goes into the first inner list, not the outer one.</p></li></ul></li><li class="question"><p>A dictionary holds a list of scores for each player. You want a version you can change freely without touching the original. What do you use?</p><ul class="answers"><li><button type="button" class="answer"><code class="short">scores.copy()</code></button><p class="why" hidden>This makes a new dictionary, but the lists of scores inside it are still shared.</p></li><li><button type="button" class="answer"><code class="short">dict(scores)</code></button><p class="why" hidden>This is a shallow copy too, so the lists inside are shared.</p></li><li><button type="button" class="answer" data-right><code class="short">copy.deepcopy(scores)</code></button><p class="why" hidden>It copies the dictionary and every list inside it.</p></li></ul></li></ol><p class="score" role="status"></p></div>
+<h2 id="related">Related pages</h2><ul class="entry">
+<li><a href="../how-to/copy-a-list-or-dictionary.html">How do I copy a list or dictionary?</a><span>Use <code class="short">.copy()</code> for simple contents, and <code class="short">copy.deepcopy()</code> when there are lists or dictionaries inside.</span></li>
+<li><a href="../lessons/variables.html">Variables</a><span>Give a value a name, so you can use it again and change it in one place.</span></li>
+<li><a href="../lessons/lists.html">Lists</a><span>Keep many values in one place, in order, and read or change any of them.</span></li>
+<li><a href="../lessons/dictionaries.html">Dictionaries</a><span>Look things up by name instead of by position, and count and group with them.</span></li>
+<li><a href="../lessons/nested-data.html">Nested data</a><span>Lists of dictionaries, tables and other data inside data, and how to get to what you need.</span></li>
+<li><a href="../lessons/flexible-arguments.html">Flexible arguments</a><span>Functions that take any number of arguments, and the trap with a list as a default value.</span></li>
+</ul>
+<h2 id="sources">Sources</h2><p>The explanations, examples and exercises here were written for this site. These are the books and pages they draw on, and all are free to read online.</p><ul>
+<li><a href="https://allendowney.github.io/ThinkPython/chap09.html">Think Python, 3rd edition</a> by Allen B. Downey: chapter 9, Lists</li>
+<li><a href="https://www.pythonlikeyoumeanit.com/Module2_EssentialsOfPython/Variables_and_Assignment.html">Python Like You Mean It</a> by Ryan Soklaski: Variables &amp; Assignment</li>
+<li><a href="https://inventwithpython.com/beyond/chapter8.html">Beyond the Basic Stuff with Python</a> by Al Sweigart: chapter 8, Common Python Gotchas</li>
+<li><a href="https://automatetheboringstuff.com/3e/chapter6.html">Automate the Boring Stuff with Python, 3rd edition</a> by Al Sweigart: chapter 6, the section on references</li>
+<li><a href="https://docs.python.org/3/library/copy.html">Python documentation</a> by Python Software Foundation: the copy module</li>
+<li><a href="https://docs.python.org/3/reference/datamodel.html#objects-values-and-types">Python documentation</a> by Python Software Foundation: Objects, values and types</li>
+<li><a href="https://docs.python.org/3/faq/programming.html#why-did-changing-list-y-also-change-list-x">Python documentation</a> by Python Software Foundation: Programming FAQ</li>
+</ul>
+<div class="ending"><p id="finished" role="status"></p><button type="button" id="finish">Mark this lesson as finished</button>
+<nav class="pager" aria-label="Lessons"><a href="../lessons/dictionaries.html">Previous: Dictionaries</a><a href="../lessons/sets.html">Next: Sets</a></nav></div>
+</main>
+</div>
+<p id="editor-help" hidden>Press Control and Enter to run. To leave the code box, press Escape and then Tab.</p>
+<dialog id="search" aria-label="Search">
+<form><label for="search-field">Search the site<input id="search-field" type="search" autocomplete="off"></label><button type="button" class="plain" id="search-close">Close</button></form>
+<p id="search-note" role="status"></p><ul id="search-results"></ul>
+</dialog>
+</body>
+</html>

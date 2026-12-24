@@ -1,0 +1,1707 @@
+[
+ {
+  "section": "General",
+  "sub": false,
+  "title": "100 Page Python Intro",
+  "url": "https://learnbyexample.github.io/100_page_python_intro/",
+  "note": "Sundeep Agarwal",
+  "extra": [],
+  "id": "GE001"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "20 Python Libraries You Aren't Using (But Should)",
+  "url": "https://www.oreilly.com/learning/20-python-libraries-you-arent-using-but-should",
+  "note": "Caleb Hattingh",
+  "extra": [],
+  "id": "GE002"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "A Beginner's Python Tutorial",
+  "url": "https://en.wikibooks.org/wiki/A_Beginner%27s_Python_Tutorial",
+  "note": "Wikibooks",
+  "extra": [],
+  "id": "GE003"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "A Byte of Python",
+  "url": "https://python.swaroopch.com",
+  "note": "(3.x) (HTML, PDF, EPUB, Mobi) (CC BY-SA)",
+  "extra": [],
+  "id": "GE004"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "A Guide to Python's Magic Methods",
+  "url": "https://github.com/RafeKettler/magicmethods",
+  "note": "Rafe Kettler",
+  "extra": [],
+  "id": "GE005"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "A Practical Introduction to Python Programming",
+  "url": "https://www.brianheinold.net/python/",
+  "note": "Brian Heinold (HTML, PDF, Exercises sources)",
+  "extra": [],
+  "id": "GE006"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "A Whirlwind Tour of Python",
+  "url": "https://jakevdp.github.io/WhirlwindTourOfPython/",
+  "note": "Jake VanderPlas",
+  "extra": [],
+  "id": "GE007"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "AIPython: Python Code for understanding AI",
+  "url": "https://artint.info/AIPython/aipython/aipython.pdf",
+  "note": "(PDF)",
+  "extra": [],
+  "id": "GE008"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "An Introduction to Statistical Learning with Applications in Python",
+  "url": "https://www.statlearning.com",
+  "note": "Gareth James, Daniela Witten, Trevor Hastie, Robert Tibshirani, Jonathan Taylor (PDF)",
+  "extra": [],
+  "id": "GE009"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Architecture Patterns with Python",
+  "url": "https://www.cosmicpython.com/book/preface.html",
+  "note": "Harry J.W. Percival, Bob Gregory (HTML)",
+  "extra": [],
+  "id": "GE010"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Automate the Boring Stuff with Python, 3rd Edition: Practical Programming for Total Beginners",
+  "url": "https://automatetheboringstuff.com/3e/",
+  "note": "Al Sweigart (HTML) (CC BY-NC-SA)",
+  "extra": [],
+  "id": "GE011"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Beej's Guide to Python Programming - For Beginners",
+  "url": "http://beej.us/guide/bgpython/",
+  "note": "Brian \"Beej Jorgensen\" Hall (HTML, PDF)",
+  "extra": [],
+  "id": "GE012"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Beyond the Basic Stuff with Python",
+  "url": "https://inventwithpython.com/beyond/",
+  "note": "Al Sweigart (3.x)",
+  "extra": [],
+  "id": "GE013"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Biopython Tutorial and Cookbook",
+  "url": "https://biopython.org/wiki/Documentation",
+  "note": "(HTML, PDF)",
+  "extra": [],
+  "id": "GE014"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Build applications in Python the antitextbook",
+  "url": "http://github.com/thewhitetulip/build-app-with-python-antitextbook",
+  "note": "(3.x) (HTML, PDF, EPUB, Mobi)",
+  "extra": [],
+  "id": "GE015"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Building Data Products: The Ultimate Guide",
+  "url": "https://resources.montecarlodata.com/c/ebook-building-data-products?x=gEwOdf",
+  "note": "(HTML, EPUB)",
+  "extra": [],
+  "id": "GE016"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Building Skills in Object-Oriented Design, V4",
+  "url": "https://slott56.github.io/building-skills-oo-design-book/build/html/",
+  "note": "Steven F. Lott (3.7)",
+  "extra": [],
+  "id": "GE017"
+ },
+ {
+  "section": "General",
+  "sub": true,
+  "title": "Building Skills in Object-Oriented Design, Release 2.2.1",
+  "url": "https://web.archive.org/web/20150824204101/http://buildingskills.itmaybeahack.com/book/oodesign-python-2.2/latex/BuildingSkillsinOODesign.pdf",
+  "note": "Steven F. Lott (PDF) (2.2.1) *( :card_file_box: archived)*",
+  "extra": [],
+  "id": "GE018"
+ },
+ {
+  "section": "General",
+  "sub": true,
+  "title": "Building Skills in Object-Oriented Design, Release 3.1",
+  "url": "https://web.archive.org/web/20160322093622/http://buildingskills.itmaybeahack.com/book/oodesign-3.1/latex/BuildingSkillsinObject-OrientedDesign.pdf",
+  "note": "Steven F. Lott (PDF) (3.1) *( :card_file_box: archived)*",
+  "extra": [],
+  "id": "GE019"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Building Skills in Python",
+  "url": "https://web.archive.org/web/20190918094202/http://www.itmaybeahack.com/book/python-2.6/latex/BuildingSkillsinPython.pdf",
+  "note": "Steven F. Lott (PDF) (2.6) *( :card_file_box: archived)*",
+  "extra": [],
+  "id": "GE020"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Clean Architectures in Python - A practical approach to better software design (2022)",
+  "url": "https://www.thedigitalcatbooks.com/pycabook-introduction/",
+  "note": "Leonardo Giordani (3.x) (PDF)",
+  "extra": [],
+  "id": "GE021"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Code Like a Pythonista: Idiomatic Python",
+  "url": "https://web.archive.org/web/20180411011411/http://python.net/~goodger/projects/pycon/2007/idiomatic/handout.html",
+  "note": "David Goodger *( :card_file_box: archived)*",
+  "extra": [],
+  "id": "GE022"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Composing Programs",
+  "url": "http://composingprograms.com",
+  "note": "(3.x)",
+  "extra": [],
+  "id": "GE023"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Computational and Inferential Thinking",
+  "url": "https://inferentialthinking.com/chapters/intro.html",
+  "note": "Ani Adhikari, John DeNero, David Wagner (HTML)",
+  "extra": [],
+  "id": "GE024"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Cracking Codes with Python",
+  "url": "https://inventwithpython.com/cracking/",
+  "note": "Al Sweigart (3.6)",
+  "extra": [],
+  "id": "GE025"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "CS50's Introduction to Programming with Python",
+  "url": "https://cs50.harvard.edu/python/",
+  "note": "David J. Malan",
+  "extra": [],
+  "id": "GE026"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Data Structures and Algorithms in Python",
+  "url": "https://web.archive.org/web/20161016153130/http://www.brpreiss.com/books/opus7/html/book.html",
+  "note": "B. R. Preiss (PDF) *( :card_file_box: archived)*",
+  "extra": [],
+  "id": "GE027"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Data Structures and Information Retrieval in Python",
+  "url": "https://greenteapress.com/wp/data-structures-and-information-retrieval-in-python/",
+  "note": "Allen B. Downey",
+  "extra": [],
+  "id": "GE028"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Dive into Python 3",
+  "url": "https://web.archive.org/web/20251226102127/https://diveintopython3.problemsolving.io/",
+  "note": "Mark Pilgrim (3.0) (CC BY-SA) *( :card_file_box: archived)*",
+  "extra": [],
+  "id": "GE029"
+ },
+ {
+  "section": "General",
+  "sub": true,
+  "title": "Dive into Python",
+  "url": "https://linux.die.net/diveintopython/html/toc/index.html",
+  "note": "Mark Pilgrim (2.3)",
+  "extra": [],
+  "id": "GE030"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Essential Python",
+  "url": "https://www.programming-books.io/essential/python/",
+  "note": "Krzysztof Kowalczyk, StackOverflow Contributors",
+  "extra": [],
+  "id": "GE031"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Full Stack Python",
+  "url": "https://www.fullstackpython.com",
+  "note": "Matt Makai",
+  "extra": [],
+  "id": "GE032"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Functional Programming in Python",
+  "url": "https://www.oreilly.com/ideas/functional-programming-in-python",
+  "note": "David Mertz",
+  "extra": [],
+  "id": "GE033"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Fundamentals of  Python Programming",
+  "url": "https://web.archive.org/web/20191005170430/http://python.cs.southern.edu/pythonbook/pythonbook.pdf",
+  "note": "Richard L. Halterman (PDF) *( :construction: in process)*",
+  "extra": [],
+  "id": "GE034"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Geocomputation with Python",
+  "url": "https://py.geocompx.org",
+  "note": "Michael Dorman, Anita Graser, Jakub Nowosad, Robin Lovelace (HTML) (CC BY-NC-SA)",
+  "extra": [],
+  "id": "GE035"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Geographic Data Science with Python",
+  "url": "https://geographicdata.science/book/",
+  "note": "Sergio Rey, Dani Arribas-Bel, Levi John Wolf (HTML)",
+  "extra": [],
+  "id": "GE036"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Google's Python Class",
+  "url": "https://developers.google.com/edu/python/",
+  "note": "(2.4 - 2.x)",
+  "extra": [],
+  "id": "GE037"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Google's Python Style Guide",
+  "url": "https://google.github.io/styleguide/pyguide.html",
+  "note": "",
+  "extra": [],
+  "id": "GE038"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Hadoop with Python",
+  "url": "https://www.oreilly.com/learning/hadoop-with-python",
+  "note": "Zachary Radtka, Donald Miner",
+  "extra": [],
+  "id": "GE039"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Hands-On Natural Language Processing with Python",
+  "url": "https://www.packtpub.com/free-ebook/hands-on-natural-language-processing-with-python/9781789139495",
+  "note": "Rajesh Arumugam, Rajalingappaa Shanmugamani (Packt account *required*)",
+  "extra": [],
+  "id": "GE040"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Hands-on Python 3 Tutorial",
+  "url": "https://anh.cs.luc.edu/handsonPythonTutorial",
+  "note": "Andrew N. Harrington (HTML)",
+  "extra": [],
+  "id": "GE041"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Hitchhiker's Guide to Python!",
+  "url": "http://docs.python-guide.org/en/latest/",
+  "note": "(2.6)",
+  "extra": [],
+  "id": "GE042"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "How to Code in Python 3",
+  "url": "https://assets.digitalocean.com/books/python/how-to-code-in-python.pdf",
+  "note": "Lisa Tagliaferri (PDF)",
+  "extra": [],
+  "id": "GE043"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "How to Think Like a Computer Scientist: Learning with Python, Interactive Edition",
+  "url": "https://runestone.academy/runestone/books/published/thinkcspy/index.html",
+  "note": "Brad Miller, David Ranum, Jeffrey Elkner, Peter Wentworth, Allen B. Downey, Chris Meyers, Dario Mitchell (3.2)",
+  "extra": [],
+  "id": "GE044"
+ },
+ {
+  "section": "General",
+  "sub": true,
+  "title": "How to Think Like a Computer Scientist: Learning with Python 1st Edition",
+  "url": "https://greenteapress.com/wp/learning-with-python/",
+  "note": "Allen B. Downey, Jeff Elkner, Chris Meyers (2.4) (HTML, PDF) (GFDL)",
+  "extra": [],
+  "id": "GE045"
+ },
+ {
+  "section": "General",
+  "sub": true,
+  "title": "How to Think Like a Computer Scientist: Learning with Python 2nd Edition",
+  "url": "https://openbookproject.net/thinkcs/python/english2e/",
+  "note": "Jeffrey Elkner, Allen B. Downey, Chris Meyers (Using Python 2.x)",
+  "extra": [],
+  "id": "GE046"
+ },
+ {
+  "section": "General",
+  "sub": true,
+  "title": "How to Think Like a Computer Scientist: Learning with Python 3 (AoPS Edition)",
+  "url": "https://artofproblemsolving.com/assets/pythonbook/",
+  "note": "AoPS Incorporated, Peter Wentworth, Jeffrey Elkner, Allen B. Downey, Chris Meyers (HTML)",
+  "extra": [],
+  "id": "GE047"
+ },
+ {
+  "section": "General",
+  "sub": true,
+  "title": "How to Think Like a Computer Scientist: Learning with Python 3 (RLE)",
+  "url": "https://openbookproject.net/thinkcs/python/english3e/",
+  "note": "Peter Wentworth, Jeffrey Elkner, Allen B. Downey, Chris Meyers [(PDF)](https://www.ict.ru.ac.za/Resources/cspw/thinkcspy3/thinkcspy3.pdf)",
+  "extra": [
+   "https://www.ict.ru.ac.za/Resources/cspw/thinkcspy3/thinkcspy3.pdf"
+  ],
+  "id": "GE048"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Inside The Python Virtual Machine",
+  "url": "https://leanpub.com/insidethepythonvirtualmachine/read",
+  "note": "Obi Ike-Nwosu (HTML)",
+  "extra": [],
+  "id": "GE049"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Intermediate Python",
+  "url": "https://book.pythontips.com/en/latest/",
+  "note": "Muhammad Yasoob Ullah Khalid (1st edition)",
+  "extra": [],
+  "id": "GE050"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Introduction to Programming with Python",
+  "url": "http://opentechschool.github.io/python-beginners/en/",
+  "note": "(3.3)",
+  "extra": [],
+  "id": "GE051"
+ },
+ {
+  "section": "General",
+  "sub": true,
+  "title": "Introduction to Programming Using Python",
+  "url": "https://web.archive.org/web/20180507220400/http://python-ebook.blogspot.co.uk/",
+  "note": "Cody Jackson (1st edition) (2.3) *( :card_file_box: archived)*",
+  "extra": [],
+  "id": "GE052"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Introduction to Python",
+  "url": "http://kracekumar.com/post/71171551647/introduction-to-python",
+  "note": "Kracekumar (2.7.3)",
+  "extra": [],
+  "id": "GE053"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Introduction to Python",
+  "url": "https://openstax.org/details/books/introduction-python-programming",
+  "note": "OpenStax (PDF) (CC BY)",
+  "extra": [],
+  "id": "GE054"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Introduction to Python for Econometrics, Statistics and Numerical Analysis",
+  "url": "https://www.kevinsheppard.com/files/teaching/python/notes/python_introduction_2020.pdf",
+  "note": "Kevin Sheppard (PDF) (3.8)",
+  "extra": [],
+  "id": "GE055"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Introduction to Scientific Programming with Python",
+  "url": "https://library.oapen.org/bitstream/id/56d27e73-e92a-4398-8198-239be7aacc93/2020_Book_IntroductionToScientificProgra.pdf",
+  "note": "Joakim Sundnes (PDF) (CC BY)",
+  "extra": [],
+  "id": "GE056"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Invent Your Own Computer Games With Python",
+  "url": "https://inventwithpython.com/invent4thed/",
+  "note": "Al Sweigart (3.4)",
+  "extra": [],
+  "id": "GE057"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Learn Programming Logic with Games - Python & Pygame",
+  "url": "https://github.com/kwdeveloper/learn-programming-logic-with-pygame",
+  "note": "Wilson Kawano (EPUB, PDF) (CC BY-NC-SA)",
+  "extra": [],
+  "id": "GE058"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Learn Python 3",
+  "url": "https://github.com/animator/learn-python",
+  "note": "Ankit Mahato (PDF, HTML, Markdown)",
+  "extra": [],
+  "id": "GE059"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Learn Python, Break Python",
+  "url": "http://learnpythonbreakpython.com",
+  "note": "",
+  "extra": [],
+  "id": "GE060"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Learn Python in Y minutes",
+  "url": "https://learnxinyminutes.com/docs/python/",
+  "note": "LearnXinYMinutes (HTML)",
+  "extra": [],
+  "id": "GE061"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Learn Python Programming, Second Edition",
+  "url": "https://www.packtpub.com/free-ebooks/learn-python-programming-second-edition",
+  "note": "Fabrizio Romano (Packt account *required*)",
+  "extra": [],
+  "id": "GE062"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Learn Python the Right Way",
+  "url": "https://learnpythontherightway.com",
+  "note": "",
+  "extra": [],
+  "id": "GE063"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Learn Python Visually",
+  "url": "https://archive.org/details/learn-python-visually_compress/mode/2up",
+  "note": "Ivelin Demirov *( :card_file_box: archived)*",
+  "extra": [],
+  "id": "GE064"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Learn Python With Jupyter",
+  "url": "https://www.learnpythonwithjupyter.com",
+  "note": "Serena Bonaretti (PDF)",
+  "extra": [],
+  "id": "GE065"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Learn to Program Using Python",
+  "url": "https://web.archive.org/web/20201224032210/https://www.ida.liu.se/~732A47/literature/PythonBook.pdf",
+  "note": "Cody Jackson (PDF) *( :card_file_box: archived)*",
+  "extra": [],
+  "id": "GE066"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Learning to Program",
+  "url": "http://www.alan-g.me.uk",
+  "note": "",
+  "extra": [],
+  "id": "GE067"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Lectures on scientific computing with python",
+  "url": "https://github.com/jrjohansson/scientific-python-lectures",
+  "note": "J.R. Johansson (2.7)",
+  "extra": [],
+  "id": "GE068"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Making Games with Python & Pygame",
+  "url": "https://inventwithpython.com/pygame/chapters/",
+  "note": "Al Sweigart (3.2) (CC BY-NC-SA)",
+  "extra": [],
+  "id": "GE069"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Math for programmers (using python)",
+  "url": "https://akuli.github.io/math-tutorial/",
+  "note": "",
+  "extra": [],
+  "id": "GE070"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Modeling and Simulation in Python",
+  "url": "https://greenteapress.com/wp/modsimpy/",
+  "note": "Allen B. Downey (PDF) (CC BY-NC)",
+  "extra": [],
+  "id": "GE071"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Modeling Creativity: Case Studies in Python",
+  "url": "https://arxiv.org/pdf/1410.0281.pdf",
+  "note": "Tom D. De Smedt (PDF)",
+  "extra": [],
+  "id": "GE072"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Natural Language Processing (NLP) with Python — Tutorial",
+  "url": "https://medium.com/towards-artificial-intelligence/natural-language-processing-nlp-with-python-tutorial-for-beginners-1f54e610a1a0",
+  "note": "(PDF)",
+  "extra": [],
+  "id": "GE073"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Natural Language Processing with Python",
+  "url": "http://www.nltk.org/book/",
+  "note": "(3.x)",
+  "extra": [],
+  "id": "GE074"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Non-Programmer's Tutorial for Python 3",
+  "url": "https://en.wikibooks.org/wiki/Non-Programmer%27s_Tutorial_for_Python_3",
+  "note": "Wikibooks (3.3)",
+  "extra": [],
+  "id": "GE075"
+ },
+ {
+  "section": "General",
+  "sub": true,
+  "title": "Non-Programmer's Tutorial for Python 2.6",
+  "url": "https://en.wikibooks.org/wiki/Non-Programmer%27s_Tutorial_for_Python_2.6",
+  "note": "Wikibooks (2.6)",
+  "extra": [],
+  "id": "GE076"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Picking a Python Version: A Manifesto",
+  "url": "https://www.oreilly.com/ideas/picking-a-python-version",
+  "note": "David Mertz",
+  "extra": [],
+  "id": "GE077"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Porting to Python 3: An In-Depth Guide",
+  "url": "http://python3porting.com",
+  "note": "(2.6 - 2.x & 3.1 - 3.x)",
+  "extra": [],
+  "id": "GE078"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Practical Programming in Python",
+  "url": "https://launchpadlibrarian.net/165489933/PracticalProgrammingPython2014.pdf",
+  "note": "Jeffrey Elkner (PDF)",
+  "extra": [],
+  "id": "GE079"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Practical Python Programming",
+  "url": "https://dabeaz-course.github.io/practical-python/",
+  "note": "David Beazley (HTML)",
+  "extra": [],
+  "id": "GE080"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Practice Python Projects",
+  "url": "https://learnbyexample.github.io/practice_python_projects/",
+  "note": "Sundeep Agarwal",
+  "extra": [],
+  "id": "GE081"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Pro Python Advanced coding techniques and tools",
+  "url": "https://archive.org/download/python-books/Apress.Pro.Python.Advanced.Coding.Techniques.And.Tools.Jun.2010.ISBN.1430227575.pdf",
+  "note": "Marty Alchin (PDF)",
+  "extra": [],
+  "id": "GE082"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Problem Solving with Algorithms and Data Structures using Python",
+  "url": "https://runestone.academy/runestone/books/published/pythonds3/index.html",
+  "note": "Bradley N. Miller, David L. Ranum (3.x)",
+  "extra": [],
+  "id": "GE083"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Program Arcade Games With Python And Pygame",
+  "url": "http://programarcadegames.com",
+  "note": "(3.3)",
+  "extra": [],
+  "id": "GE084"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Programming Basics with Python",
+  "url": "https://python-book.softuni.org",
+  "note": "Svetlin Nakov & Team",
+  "extra": [],
+  "id": "GE085"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Programming Computer Vision with Python",
+  "url": "http://programmingcomputervision.com/downloads/ProgrammingComputerVision_CCdraft.pdf",
+  "note": "(PDF)",
+  "extra": [],
+  "id": "GE086"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Programming for Non-Programmers, Release 2.6.2",
+  "url": "https://web.archive.org/web/20180921063136/http://buildingskills.itmaybeahack.com/book/programming-2.6/latex/ProgrammingforNon-Programmers.pdf",
+  "note": "Steven F. Lott (PDF) (2.6) *( :card_file_box: archived)*",
+  "extra": [],
+  "id": "GE087"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Programming with Python",
+  "url": "https://thomasweise.github.io/programmingWithPython/programmingWithPython.pdf",
+  "note": "Thomas Weise (PDF) (CC BY‑NC‑SA)",
+  "extra": [],
+  "id": "GE088"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "PySDR: A Guide to SDR and DSP using Python",
+  "url": "https://pysdr.org",
+  "note": "Marc Lichtman (3.x)",
+  "extra": [],
+  "id": "GE089"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Python 101",
+  "url": "https://python101.pythonlibrary.org",
+  "note": "Michael Driscoll (HTML, TEXT)",
+  "extra": [],
+  "id": "GE090"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Python 2 Official Documentation",
+  "url": "https://docs.python.org/2/download.html",
+  "note": "(PDF, HTML, TEXT) (2.x)",
+  "extra": [],
+  "id": "GE091"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Python 2.7 quick reference",
+  "url": "https://web.archive.org/web/20171013204449/http://infohost.nmt.edu/tcc/help/pubs/python27/python27.pdf",
+  "note": "John W. Shipman (PDF) (2.7) *( :card_file_box: archived)*",
+  "extra": [],
+  "id": "GE092"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Python 3 Official Documentation",
+  "url": "https://docs.python.org/3/download.html",
+  "note": "(PDF, EPUB, HTML, TEXT) (3.x)",
+  "extra": [],
+  "id": "GE093"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Python 3 Patterns, Recipes, and Idioms",
+  "url": "https://python-3-patterns-idioms-test.readthedocs.io/en/latest/",
+  "note": "Bruce Eckel & Friends",
+  "extra": [],
+  "id": "GE094"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Python 3 Tutorial",
+  "url": "https://github.com/Akuli/python-tutorial",
+  "note": "",
+  "extra": [],
+  "id": "GE095"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Python Courses",
+  "url": "https://holdenweb.com/pybooks/",
+  "note": "Steve Holden (HTML) (CC BY-SA)",
+  "extra": [],
+  "id": "GE096"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Python Data Science Handbook",
+  "url": "https://jakevdp.github.io/PythonDataScienceHandbook",
+  "note": "Jake VanderPlas (HTML, Jupyter Notebooks)",
+  "extra": [],
+  "id": "GE097"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Python for Astronomers",
+  "url": "https://prappleizer.github.io/textbook.pdf",
+  "note": "Imad Pasha, Christopher Agostino (PDF)",
+  "extra": [],
+  "id": "GE098"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Python for Data Analysis",
+  "url": "https://wesmckinney.com/book/",
+  "note": "Wes McKinney",
+  "extra": [],
+  "id": "GE099"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Python for Everybody",
+  "url": "http://py4e.com/book",
+  "note": "Charles Russell Severance (PDF, EPUB, HTML) (3.x)",
+  "extra": [],
+  "id": "GE100"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Python for Informatics: Exploring Information",
+  "url": "http://www.pythonlearn.com/book.php",
+  "note": "Charles Russell Severance (2.7.5)",
+  "extra": [],
+  "id": "GE101"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Python for network engineers",
+  "url": "https://pyneng.readthedocs.io/en/latest/",
+  "note": "Natasha Samoylenko",
+  "extra": [],
+  "id": "GE102"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Python for you and me",
+  "url": "http://pymbook.readthedocs.org/en/latest/",
+  "note": "(2.7.3)",
+  "extra": [],
+  "id": "GE103"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Python for you and me",
+  "url": "http://pymbook.readthedocs.org/en/py3/",
+  "note": "(3.x)",
+  "extra": [],
+  "id": "GE104"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Python Idioms",
+  "url": "https://bennuttall.com/files/python-idioms-2014-01-16.pdf",
+  "note": "(PDF)",
+  "extra": [],
+  "id": "GE105"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Python in Education",
+  "url": "https://www.oreilly.com/ideas/python-in-education",
+  "note": "Nicholas Tollervey",
+  "extra": [],
+  "id": "GE106"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Python in Hydrology",
+  "url": "http://www.greenteapress.com/pythonhydro/pythonhydro.html",
+  "note": "Sat Kumar Tomer",
+  "extra": [],
+  "id": "GE107"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Python Koans",
+  "url": "https://github.com/gregmalcolm/python_koans",
+  "note": "(2.7 or 3.x)",
+  "extra": [],
+  "id": "GE108"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Python Like You Mean It",
+  "url": "https://www.pythonlikeyoumeanit.com",
+  "note": "Ryan Soklaski (HTML)",
+  "extra": [],
+  "id": "GE109"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Python Machine Learning By Example",
+  "url": "https://www.packtpub.com/free-ebooks/python-machine-learning-example",
+  "note": "Yuxi (Hayden) Liu (Packt account *required*)",
+  "extra": [],
+  "id": "GE110"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Python Module of the Week",
+  "url": "https://pymotw.com/3/",
+  "note": "(3.x)",
+  "extra": [],
+  "id": "GE111"
+ },
+ {
+  "section": "General",
+  "sub": true,
+  "title": "Python Module of the Week",
+  "url": "https://pymotw.com/2/",
+  "note": "(2.x)",
+  "extra": [],
+  "id": "GE112"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Python Notes for Professionals",
+  "url": "http://goalkicker.com/PythonBook/",
+  "note": "Compiled from StackOverflow documentation (PDF)",
+  "extra": [],
+  "id": "GE113"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Python Practice Book",
+  "url": "http://anandology.com/python-practice-book/index.html",
+  "note": "(2.7.1)",
+  "extra": [],
+  "id": "GE114"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Python Programming",
+  "url": "https://en.wikibooks.org/wiki/Python_Programming",
+  "note": "Wikibooks (2.7)",
+  "extra": [],
+  "id": "GE115"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Python Programming",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/9/91/Python_Programming.pdf",
+  "note": "Wikibooks (PDF) (2.6)",
+  "extra": [],
+  "id": "GE116"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Python Programming And Numerical Methods: A Guide For Engineers And Scientists",
+  "url": "https://pythonnumericalmethods.berkeley.edu/notebooks/Index.html",
+  "note": "Qingkai Kong, Timmy Siauw, Alexandre Bayen (3.7)",
+  "extra": [],
+  "id": "GE117"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Python Programming Exercises, Gently Explained",
+  "url": "https://inventwithpython.com/PythonProgrammingExercisesGentlyExplained.pdf",
+  "note": "Al Sweigart (PDF)",
+  "extra": [],
+  "id": "GE118"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Python Tutorial",
+  "url": "https://www.tutorialspoint.com/python/",
+  "note": "Tutorials Point (HTML, PDF)",
+  "extra": [],
+  "id": "GE119"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Research Software Engineering with Python",
+  "url": "https://merely-useful.tech/py-rse/",
+  "note": "Damien Irving, Kate Hertweck, Luke Johnston, Joel Ostblom, Charlotte Wickham, Greg Wilson (HTML)",
+  "extra": [],
+  "id": "GE120"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Scientific Visualization: Python + Matplotlib",
+  "url": "https://github.com/rougier/scientific-visualization-book",
+  "note": "Nicolas P. Rougier (PDF)",
+  "extra": [],
+  "id": "GE121"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Scipy Lecture Notes",
+  "url": "http://scipy-lectures.github.io",
+  "note": "",
+  "extra": [],
+  "id": "GE122"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "SICP in Python",
+  "url": "http://www-inst.eecs.berkeley.edu/~cs61a/sp12/book/",
+  "note": "(3.2)",
+  "extra": [],
+  "id": "GE123"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Slither into Python: An introduction to Python for beginners",
+  "url": "https://web.archive.org/web/20210411065902/https://www.slitherintopython.com/",
+  "note": "(3.7) *( :card_file_box: archived)*",
+  "extra": [],
+  "id": "GE124"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Software Design by Example: A Tool-Based Introduction with Python",
+  "url": "https://third-bit.com/sdxpy/",
+  "note": "Greg Wilson (HTML)",
+  "extra": [],
+  "id": "GE125"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Supporting Python 3: An In-Depth Guide",
+  "url": "http://python3porting.com",
+  "note": "(2.6 - 2.x & 3.1 - 3.x)",
+  "extra": [],
+  "id": "GE126"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Test-Driven Web Development with Python: Obey the Testing Goat! using Django, Selenium and JavaScript",
+  "url": "http://www.obeythetestinggoat.com/pages/book.html",
+  "note": "Harry J.W. Percival (HTML) *(3.3 - 3.x)*",
+  "extra": [],
+  "id": "GE127"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Text Processing in Python",
+  "url": "http://gnosis.cx/TPiP/",
+  "note": "David Mertz (2.3 - 2.x)",
+  "extra": [],
+  "id": "GE128"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "The Big Book of Small Python Projects",
+  "url": "https://inventwithpython.com/bigbookpython/",
+  "note": "Al Sweigart",
+  "extra": [],
+  "id": "GE129"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "The Coder's Apprentice: Learning Programming with Python 3",
+  "url": "http://www.spronck.net/pythonbook/",
+  "note": "Pieter Spronck (PDF) (3.x)",
+  "extra": [],
+  "id": "GE130"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "The Definitive Guide to Jython, Python for the Java Platform",
+  "url": "https://jython.readthedocs.io/en/latest/",
+  "note": "Josh Juneau, Jim Baker, Victor Ng, Leo Soto, Frank Wierzbicki (2.5)",
+  "extra": [],
+  "id": "GE131"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "The Hitchhiker's Guide to Python: Best Practices for Development",
+  "url": "https://docs.python-guide.org",
+  "note": "Kenneth Reitz, Tanya Schlusser, et al",
+  "extra": [],
+  "id": "GE132"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "The Little Book of Python Anti-Patterns",
+  "url": "http://docs.quantifiedcode.com/python-anti-patterns/",
+  "note": "([Source](https://github.com/quantifiedcode/python-anti-patterns))",
+  "extra": [
+   "https://github.com/quantifiedcode/python-anti-patterns"
+  ],
+  "id": "GE133"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "The Programming Historian",
+  "url": "http://niche-canada.org/research/niche-digital-infrastructure-project/the-programming-historian/",
+  "note": "William J. Turkel, Adam Crymble and Alan MacEachern",
+  "extra": [],
+  "id": "GE134"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "The Python Coding Book",
+  "url": "https://thepythoncodingbook.com",
+  "note": "Stephen Gruppetta (HTML)",
+  "extra": [],
+  "id": "GE135"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "The Python GTK+ 3 Tutorial",
+  "url": "http://python-gtk-3-tutorial.readthedocs.org/en/latest/",
+  "note": "",
+  "extra": [],
+  "id": "GE136"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "The Python Handbook",
+  "url": "https://flaviocopes.com/page/python-handbook/",
+  "note": "Flavio Copes (PDF, EPUB, Kindle) *(email address requested)*",
+  "extra": [],
+  "id": "GE137"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "The Recursive Book of Recursion",
+  "url": "https://inventwithpython.com/recursion/",
+  "note": "Al Sweigart (HTML) (3.x)",
+  "extra": [],
+  "id": "GE138"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "The Standard Python Library",
+  "url": "https://web.archive.org/web/20200626001242/http://effbot.org/librarybook/",
+  "note": "Fredrik Lundh *( :card_file_box: archived)*",
+  "extra": [],
+  "id": "GE139"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Think Complexity",
+  "url": "https://greenteapress.com/wp/think-complexity-2e/",
+  "note": "Allen B. Downey (2nd Edition) (PDF, HTML)",
+  "extra": [],
+  "id": "GE140"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Think DSP - Digital Signal Processing in Python",
+  "url": "https://greenteapress.com/wp/think-dsp/",
+  "note": "Allen B. Downey (PDF, HTML)",
+  "extra": [],
+  "id": "GE141"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Think Python 3rd Edition",
+  "url": "https://greenteapress.com/wp/think-python-3rd-edition/",
+  "note": "Allen B. Downey (3.x) (HTML, PDF) (CC BY-NC)",
+  "extra": [],
+  "id": "GE142"
+ },
+ {
+  "section": "General",
+  "sub": true,
+  "title": "Think Python 2nd Edition",
+  "url": "https://greenteapress.com/wp/think-python-2e/",
+  "note": "Allen B. Downey (3.x) (HTML, PDF) (CC BY-NC)",
+  "extra": [],
+  "id": "GE143"
+ },
+ {
+  "section": "General",
+  "sub": true,
+  "title": "Think Python First Edition",
+  "url": "https://greenteapress.com/wp/think-python/",
+  "note": "Allen B. Downey (2.x) (HTML, PDF) (CC BY-NC)",
+  "extra": [],
+  "id": "GE144"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Tiny Python 3.6 Notebook",
+  "url": "https://github.com/mattharrison/Tiny-Python-3.6-Notebook",
+  "note": "Matt Harrison (3.6)",
+  "extra": [],
+  "id": "GE145"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Tiny Python Projects",
+  "url": "http://tinypythonprojects.com/Tiny_Python_Projects.pdf",
+  "note": "Ken Youens-Clark(PDF)",
+  "extra": [],
+  "id": "GE146"
+ },
+ {
+  "section": "General",
+  "sub": false,
+  "title": "Web2py: Complete Reference Manual, 6th Edition (pre-release)",
+  "url": "http://web2py.com/book",
+  "note": "(2.5 - 2.x)",
+  "extra": [],
+  "id": "GE147"
+ },
+ {
+  "section": "Django",
+  "sub": false,
+  "title": "All-Auth",
+  "url": "https://docs.allauth.org/en/latest/",
+  "note": "(HTML)",
+  "extra": [],
+  "id": "DJ001"
+ },
+ {
+  "section": "Django",
+  "sub": false,
+  "title": "AutoComplete-Light",
+  "url": "https://django-autocomplete-light.readthedocs.io/en/master/",
+  "note": "(HTML)",
+  "extra": [],
+  "id": "DJ002"
+ },
+ {
+  "section": "Django",
+  "sub": false,
+  "title": "Django Filters",
+  "url": "https://django-filter.readthedocs.io/en/stable/",
+  "note": "(HTML)",
+  "extra": [],
+  "id": "DJ003"
+ },
+ {
+  "section": "Django",
+  "sub": false,
+  "title": "Django Girls Tutorial",
+  "url": "https://tutorial.djangogirls.org/en/",
+  "note": "(1.11)",
+  "extra": [],
+  "id": "DJ004"
+ },
+ {
+  "section": "Django",
+  "sub": false,
+  "title": "Django Official Documentation",
+  "url": "https://media.readthedocs.org/pdf/django/1.5.x/django.pdf",
+  "note": "(PDF) (1.5)",
+  "extra": [],
+  "id": "DJ005"
+ },
+ {
+  "section": "Django",
+  "sub": false,
+  "title": "Django Official Documentation",
+  "url": "https://media.readthedocs.org/pdf/django/1.7.x/django.pdf",
+  "note": "(PDF) (1.7)",
+  "extra": [],
+  "id": "DJ006"
+ },
+ {
+  "section": "Django",
+  "sub": false,
+  "title": "Django Official Documentation",
+  "url": "https://media.readthedocs.org/pdf/django/1.9.x/django.pdf",
+  "note": "(PDF) (1.9)",
+  "extra": [],
+  "id": "DJ007"
+ },
+ {
+  "section": "Django",
+  "sub": false,
+  "title": "Django Official Documentation",
+  "url": "https://media.readthedocs.org/pdf/django/1.10.x/django.pdf",
+  "note": "(PDF) (1.10)",
+  "extra": [],
+  "id": "DJ008"
+ },
+ {
+  "section": "Django",
+  "sub": false,
+  "title": "Django Official Documentation",
+  "url": "https://buildmedia.readthedocs.org/media/pdf/django/2.2.x/django.pdf",
+  "note": "(PDF) (2.2)",
+  "extra": [],
+  "id": "DJ009"
+ },
+ {
+  "section": "Django",
+  "sub": false,
+  "title": "Django Official Documentation",
+  "url": "https://buildmedia.readthedocs.org/media/pdf/django/3.1.x/django.pdf",
+  "note": "(PDF) (3.1)",
+  "extra": [],
+  "id": "DJ010"
+ },
+ {
+  "section": "Django",
+  "sub": false,
+  "title": "Django Official Documentation",
+  "url": "https://buildmedia.readthedocs.org/media/pdf/django/3.2.x/django.pdf",
+  "note": "(PDF) (3.2)",
+  "extra": [],
+  "id": "DJ011"
+ },
+ {
+  "section": "Django",
+  "sub": false,
+  "title": "Django Official Documentation",
+  "url": "https://buildmedia.readthedocs.org/media/pdf/django/4.1.x/django.pdf",
+  "note": "(PDF) (4.1)",
+  "extra": [],
+  "id": "DJ012"
+ },
+ {
+  "section": "Django",
+  "sub": false,
+  "title": "Django Official Documentation",
+  "url": "https://buildmedia.readthedocs.org/media/pdf/django/4.0.x/django.pdf",
+  "note": "(PDF) (4.0)",
+  "extra": [],
+  "id": "DJ013"
+ },
+ {
+  "section": "Django",
+  "sub": false,
+  "title": "Django Rest Framework",
+  "url": "https://riptutorial.com/Download/django-rest-framework.pdf",
+  "note": "Compiled from StackOverflow Documentation (PDF)",
+  "extra": [],
+  "id": "DJ014"
+ },
+ {
+  "section": "Django",
+  "sub": false,
+  "title": "Django RESTful Web Services",
+  "url": "https://www.packtpub.com/free-ebooks/django-restful-web-services",
+  "note": "Gaston C. Hillar (Packt account *required*)",
+  "extra": [],
+  "id": "DJ015"
+ },
+ {
+  "section": "Django",
+  "sub": false,
+  "title": "Django Storages",
+  "url": "https://django-storages.readthedocs.io/en/latest/",
+  "note": "(HTML)",
+  "extra": [],
+  "id": "DJ016"
+ },
+ {
+  "section": "Django",
+  "sub": false,
+  "title": "Django Tinymce",
+  "url": "https://django-tinymce.readthedocs.io/en/latest/",
+  "note": "(HTML)",
+  "extra": [],
+  "id": "DJ017"
+ },
+ {
+  "section": "Django",
+  "sub": false,
+  "title": "Django Web Framework (Python)",
+  "url": "https://developer.mozilla.org/en-US/docs/Learn/Server-side/Django",
+  "note": "MDN contributors",
+  "extra": [],
+  "id": "DJ018"
+ },
+ {
+  "section": "Django",
+  "sub": false,
+  "title": "Djen of Django",
+  "url": "http://agiliq.com/books/djenofdjango/",
+  "note": "",
+  "extra": [],
+  "id": "DJ019"
+ },
+ {
+  "section": "Django",
+  "sub": false,
+  "title": "Effective Django",
+  "url": "https://web.archive.org/web/20181130092020/http://www.effectivedjango.com/",
+  "note": "(1.5) *( :card_file_box: archived)*",
+  "extra": [],
+  "id": "DJ020"
+ },
+ {
+  "section": "Django",
+  "sub": false,
+  "title": "How to Tango With Django",
+  "url": "http://www.tangowithdjango.com/book17/",
+  "note": "(1.7)",
+  "extra": [],
+  "id": "DJ021"
+ },
+ {
+  "section": "Django",
+  "sub": false,
+  "title": "Social Auth App",
+  "url": "https://python-social-auth.readthedocs.io/en/latest/",
+  "note": "(HTML)",
+  "extra": [],
+  "id": "DJ022"
+ },
+ {
+  "section": "Django",
+  "sub": false,
+  "title": "Test-Driven Development With Python And Django",
+  "url": "http://www.obeythetestinggoat.com/pages/book.html",
+  "note": "(1.11)",
+  "extra": [],
+  "id": "DJ023"
+ },
+ {
+  "section": "FastAPI",
+  "sub": false,
+  "title": "FastAPI — The Blue Book",
+  "url": "https://lyz-code.github.io/blue-book/fastapi/",
+  "note": "Luis López (HTML)",
+  "extra": [],
+  "id": "FA001"
+ },
+ {
+  "section": "FastAPI",
+  "sub": false,
+  "title": "FastAPI Documentation",
+  "url": "https://fastapi.tiangolo.com",
+  "note": "Sebastián Ramírez (HTML)",
+  "extra": [],
+  "id": "FA002"
+ },
+ {
+  "section": "FastAPI",
+  "sub": false,
+  "title": "Full Stack FastAPI and PostgreSQL",
+  "url": "https://github.com/tiangolo/full-stack-fastapi-postgresql",
+  "note": "Sebastián Ramírez",
+  "extra": [],
+  "id": "FA003"
+ },
+ {
+  "section": "FastAPI",
+  "sub": false,
+  "title": "TestDriven.io FastAPI Tutorials",
+  "url": "https://testdriven.io/blog/topics/fastapi",
+  "note": "Michael Herman et al.",
+  "extra": [],
+  "id": "FA004"
+ },
+ {
+  "section": "Flask",
+  "sub": false,
+  "title": "Explore Flask",
+  "url": "https://explore-flask.readthedocs.io",
+  "note": "Robert Picard",
+  "extra": [],
+  "id": "FL001"
+ },
+ {
+  "section": "Flask",
+  "sub": false,
+  "title": "Flask Documentation",
+  "url": "https://flask.palletsprojects.com",
+  "note": "Pallets",
+  "extra": [],
+  "id": "FL002"
+ },
+ {
+  "section": "Flask",
+  "sub": false,
+  "title": "Python Flask Tutorial",
+  "url": "https://www.tutorialspoint.com/flask/",
+  "note": "Tutorials Point (HTML, PDF)",
+  "extra": [],
+  "id": "FL003"
+ },
+ {
+  "section": "Flask",
+  "sub": false,
+  "title": "The Flask Mega-Tutorial",
+  "url": "http://blog.miguelgrinberg.com/post/the-flask-mega-tutorial-part-i-hello-world",
+  "note": "Miguel Grinberg (0.9)",
+  "extra": [],
+  "id": "FL004"
+ },
+ {
+  "section": "Kivy",
+  "sub": false,
+  "title": "Kivy Programming Guide",
+  "url": "https://kivy.org/docs/guide-index.html",
+  "note": "",
+  "extra": [],
+  "id": "KI001"
+ },
+ {
+  "section": "NumPY",
+  "sub": false,
+  "title": "From Python to NumPy",
+  "url": "https://www.labri.fr/perso/nrougier/from-python-to-numpy/",
+  "note": "Nicolas P. Rougier (HTML) (3.6)",
+  "extra": [],
+  "id": "NU001"
+ },
+ {
+  "section": "NumPY",
+  "sub": false,
+  "title": "Guide to NumPY 2010",
+  "url": "https://web.mit.edu/dvp/Public/numpybook.pdf",
+  "note": "Travis E. Oliphant (PDF).",
+  "extra": [],
+  "id": "NU002"
+ },
+ {
+  "section": "NumPY",
+  "sub": false,
+  "title": "NumPy user guide",
+  "url": "https://numpy.org/doc/stable/user",
+  "note": "NumPY developers (HTML).",
+  "extra": [],
+  "id": "NU003"
+ },
+ {
+  "section": "Pandas",
+  "sub": false,
+  "title": "Best Pandas Tutorial | Learn with 50 Examples",
+  "url": "https://www.listendata.com/2017/12/python-pandas-tutorial.html",
+  "note": "Ekta Aggarwal (HTML)",
+  "extra": [],
+  "id": "PA001"
+ },
+ {
+  "section": "Pandas",
+  "sub": false,
+  "title": "Learn Pandas",
+  "url": "https://bitbucket.org/hrojas/learn-pandas",
+  "note": "Hernan Rojas (0.18.1)",
+  "extra": [],
+  "id": "PA002"
+ },
+ {
+  "section": "Pandas",
+  "sub": false,
+  "title": "pandas: powerful Python data analysis toolkit",
+  "url": "https://pandas.pydata.org/docs",
+  "note": "Wes McKinney, the Pandas Development Team (HTML, PDF)",
+  "extra": [],
+  "id": "PA003"
+ },
+ {
+  "section": "PyOpenCl",
+  "sub": false,
+  "title": "Programming GPUs with Python: PyOpenCL and PyCUDA",
+  "url": "http://homepages.math.uic.edu/~jan/mcs572f16/mcs572notes/lec29.html",
+  "note": "Jan Verschelde, University of Illinois Chicago (HTML)",
+  "extra": [],
+  "id": "CL001"
+ },
+ {
+  "section": "PyOpenCl",
+  "sub": false,
+  "title": "PyOpenCl Documentation",
+  "url": "https://documen.tician.de/pyopencl/",
+  "note": "Andreas Kloeckner (HTML)",
+  "extra": [],
+  "id": "CL002"
+ },
+ {
+  "section": "Pyramid",
+  "sub": false,
+  "title": "Quick Tutorial for Pyramid",
+  "url": "http://docs.pylonsproject.org/projects/pyramid/en/latest/quick_tutorial/index.html#quick-tutorial",
+  "note": "",
+  "extra": [],
+  "id": "PR001"
+ },
+ {
+  "section": "Tornado",
+  "sub": false,
+  "title": "Learn Web Programming",
+  "url": "https://bitbucket.org/hrojas/learn-web-programming",
+  "note": "",
+  "extra": [],
+  "id": "TO001"
+ }
+]

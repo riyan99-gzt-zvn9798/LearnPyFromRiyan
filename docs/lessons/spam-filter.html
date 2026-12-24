@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spam filter | LearnFromRiyan</title>
+<meta name="description" content="Teach your program to recognise junk mail from examples, and measure honestly how good it is.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%230b6238'/%3E%3Cpath d='M9 8h14M9 16h14M9 24h9' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fontsource/marcellus@5.3.1/files/marcellus-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>@view-transition { navigation: auto; }</style>
+<script>(function (page) {
+  function saved(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+  function prefers(what) { return matchMedia("(prefers-" + what + ")").matches; }
+  var themes = { emerald: "dark", gold: "dark", frost: "light" }, look = saved("pylearner-theme");
+  look = { dark: "emerald", light: "frost" }[look] || look;
+  if (!themes.hasOwnProperty(look)) look = prefers("color-scheme: dark") ? "emerald" : "frost";
+  page.look = look; page.theme = themes[look];
+  if (saved("pylearner-menu") === "closed") page.menu = "closed";
+  try {
+    var seen = +localStorage.getItem("pylearner-seen");
+    localStorage.setItem("pylearner-seen", Date.now());
+    if (Date.now() - seen > 1800000 && !prefers("reduced-motion: reduce")) page.splash = "on";
+  } catch (e) { /* without a memory it would play on every page */ }
+})(document.documentElement.dataset);</script>
+<link rel="stylesheet" href="../style.css">
+<script src="../app.js" defer></script><script src="../python.js" defer></script><script src="../code.js" defer></script><script src="../motion.js" defer></script>
+</head>
+<body data-root="../" data-kind="lesson" data-key="12.14" data-url="lessons/spam-filter.html" data-exercises="3" data-questions="0" data-word="project">
+<a class="skip" href="#main">Skip to the page</a>
+<div class="splash" aria-hidden="true"><div class="half"><b><span>LearnFromRiyan</span><i style="--n:0;top:0.0%"></i><i style="--n:1;top:16.6%"></i><i style="--n:2;top:33.2%"></i></b></div><div class="half"><b><span>LearnFromRiyan</span><i style="--n:3;top:49.8%"></i><i style="--n:4;top:66.4%"></i><i style="--n:5;top:83.0%"></i></b></div></div>
+<div class="glow" aria-hidden="true"><i></i><i></i><i></i></div>
+<header class="top">
+<button type="button" id="menu" aria-expanded="false" aria-controls="side"><span class="bars" aria-hidden="true"></span><span class="word">Menu</span></button>
+<a class="brand" href="../index.html">LearnFromRiyan</a>
+<button type="button" class="open-search">Search</button>
+<div class="themes"><button type="button" id="theme" aria-expanded="false" aria-controls="theme-list">Theme</button>
+<div id="theme-list" role="group" aria-label="Theme" hidden><button type="button" data-look="emerald" aria-pressed="false"><i class="swatch" aria-hidden="true"></i>Emerald</button><button type="button" data-look="gold" aria-pressed="false"><i class="swatch" aria-hidden="true"></i>Black and gold</button><button type="button" data-look="frost" aria-pressed="false"><i class="swatch" aria-hidden="true"></i>Frosted glass</button></div></div>
+</header>
+<div class="shell">
+<nav id="side" aria-label="Course"><details class="group" data-group="module-1"><summary>1. Basics<span class="tally"></span></summary><ul><li><a href="../lessons/setting-up-and-running-python.html" data-lesson="1.1">1.1 Setting up and running Python</a></li><li><a href="../lessons/your-first-program.html" data-lesson="1.2">1.2 Your first program</a></li><li><a href="../lessons/reading-error-messages.html" data-lesson="1.3">1.3 Reading error messages</a></li><li><a href="../lessons/variables.html" data-lesson="1.4">1.4 Variables</a></li><li><a href="../lessons/numbers-and-arithmetic.html" data-lesson="1.5">1.5 Numbers and arithmetic</a></li><li><a href="../lessons/strings.html" data-lesson="1.6">1.6 Strings</a></li><li><a href="../lessons/indexing-and-slicing.html" data-lesson="1.7">1.7 Indexing and slicing</a></li><li><a href="../lessons/string-methods.html" data-lesson="1.8">1.8 String methods</a></li><li><a href="../lessons/f-strings.html" data-lesson="1.9">1.9 Formatting with f-strings</a></li><li><a href="../lessons/input-and-converting-types.html" data-lesson="1.10">1.10 Input and converting types</a></li><li><a href="../lessons/true-false-and-comparisons.html" data-lesson="1.11">1.11 True, False and comparisons</a></li></ul></details><details class="group" data-group="module-2"><summary>2. Control flow and functions<span class="tally"></span></summary><ul><li><a href="../lessons/making-decisions-with-if.html" data-lesson="2.1">2.1 Making decisions with if</a></li><li><a href="../lessons/repeating-with-while.html" data-lesson="2.2">2.2 Repeating with while</a></li><li><a href="../lessons/repeating-with-for.html" data-lesson="2.3">2.3 Repeating with for</a></li><li><a href="../lessons/controlling-loops.html" data-lesson="2.4">2.4 Controlling loops</a></li><li><a href="../lessons/choosing-with-match.html" data-lesson="2.5">2.5 Choosing with match</a></li><li><a href="../lessons/using-ready-made-code.html" data-lesson="2.6">2.6 Using ready-made code</a></li><li><a href="../lessons/writing-functions.html" data-lesson="2.7">2.7 Writing functions</a></li><li><a href="../lessons/return-values.html" data-lesson="2.8">2.8 Return values</a></li><li><a href="../lessons/default-and-keyword-arguments.html" data-lesson="2.9">2.9 Default and keyword arguments</a></li><li><a href="../lessons/scope-and-the-call-stack.html" data-lesson="2.10">2.10 Scope and the call stack</a></li><li><a href="../lessons/breaking-a-problem-into-functions.html" data-lesson="2.11">2.11 Breaking a problem into functions</a></li><li><a href="../lessons/recursion-a-first-look.html" data-lesson="2.12">2.12 Recursion, a first look</a></li></ul></details><details class="group" data-group="module-3"><summary>3. Data structures and comprehensions<span class="tally"></span></summary><ul><li><a href="../lessons/lists.html" data-lesson="3.1">3.1 Lists</a></li><li><a href="../lessons/list-methods.html" data-lesson="3.2">3.2 List methods</a></li><li><a href="../lessons/looping-over-collections.html" data-lesson="3.3">3.3 Looping over collections</a></li><li><a href="../lessons/tuples-and-unpacking.html" data-lesson="3.4">3.4 Tuples and unpacking</a></li><li><a href="../lessons/dictionaries.html" data-lesson="3.5">3.5 Dictionaries</a></li><li><a href="../lessons/references-and-copying.html" data-lesson="3.6">3.6 References and copying</a></li><li><a href="../lessons/sets.html" data-lesson="3.7">3.7 Sets</a></li><li><a href="../lessons/nested-data.html" data-lesson="3.8">3.8 Nested data</a></li><li><a href="../lessons/comprehensions.html" data-lesson="3.9">3.9 Comprehensions</a></li><li><a href="../lessons/functions-as-values.html" data-lesson="3.10">3.10 Functions as values</a></li><li><a href="../lessons/flexible-arguments.html" data-lesson="3.11">3.11 Flexible arguments</a></li><li><a href="../lessons/matching-the-shape-of-data.html" data-lesson="3.12">3.12 Matching the shape of data</a></li></ul></details><details class="group" data-group="module-4"><summary>4. Files, errors, modules and packages<span class="tally"></span></summary><ul><li><a href="../lessons/handling-exceptions.html" data-lesson="4.1">4.1 Handling exceptions</a></li><li><a href="../lessons/raising-exceptions.html" data-lesson="4.2">4.2 Raising exceptions</a></li><li><a href="../lessons/reading-and-writing-text-files.html" data-lesson="4.3">4.3 Reading and writing text files</a></li><li><a href="../lessons/paths-and-folders.html" data-lesson="4.4">4.4 Paths and folders</a></li><li><a href="../lessons/text-unicode-and-bytes.html" data-lesson="4.5">4.5 Text, Unicode and bytes</a></li><li><a href="../lessons/csv-files.html" data-lesson="4.6">4.6 CSV files</a></li><li><a href="../lessons/json-data.html" data-lesson="4.7">4.7 JSON data</a></li><li><a href="../lessons/writing-your-own-modules.html" data-lesson="4.8">4.8 Writing your own modules</a></li><li><a href="../lessons/packages.html" data-lesson="4.9">4.9 Packages</a></li><li><a href="../lessons/virtual-environments.html" data-lesson="4.10">4.10 Virtual environments and installing packages</a></li><li><a href="../lessons/laying-out-a-project.html" data-lesson="4.11">4.11 Laying out a project</a></li><li><a href="../lessons/command-line-programs.html" data-lesson="4.12">4.12 Command-line programs</a></li></ul></details><details class="group" data-group="module-5"><summary>5. Object-oriented Python<span class="tally"></span></summary><ul><li><a href="../lessons/classes-and-objects.html" data-lesson="5.1">5.1 Classes and objects</a></li><li><a href="../lessons/methods-and-attributes.html" data-lesson="5.2">5.2 Methods and attributes</a></li><li><a href="../lessons/printing-and-comparing-objects.html" data-lesson="5.3">5.3 Printing and comparing objects</a></li><li><a href="../lessons/properties.html" data-lesson="5.4">5.4 Properties</a></li><li><a href="../lessons/class-methods-and-static-methods.html" data-lesson="5.5">5.5 Class methods and static methods</a></li><li><a href="../lessons/inheritance.html" data-lesson="5.6">5.6 Inheritance</a></li><li><a href="../lessons/composition.html" data-lesson="5.7">5.7 Composition</a></li><li><a href="../lessons/making-objects-feel-built-in.html" data-lesson="5.8">5.8 Making objects feel built in</a></li><li><a href="../lessons/type-hints-the-basics.html" data-lesson="5.9">5.9 Type hints, the basics</a></li><li><a href="../lessons/data-classes.html" data-lesson="5.10">5.10 Data classes</a></li><li><a href="../lessons/enumerations.html" data-lesson="5.11">5.11 Enumerations</a></li><li><a href="../lessons/your-own-exceptions.html" data-lesson="5.12">5.12 Your own exceptions</a></li><li><a href="../lessons/interfaces.html" data-lesson="5.13">5.13 Interfaces</a></li></ul></details><details class="group" data-group="module-6"><summary>6. Advanced Python<span class="tally"></span></summary><ul><li><a href="../lessons/iterators.html" data-lesson="6.1">6.1 Iterators</a></li><li><a href="../lessons/generators.html" data-lesson="6.2">6.2 Generators</a></li><li><a href="../lessons/generator-expressions-and-itertools.html" data-lesson="6.3">6.3 Generator expressions and itertools</a></li><li><a href="../lessons/closures.html" data-lesson="6.4">6.4 Closures</a></li><li><a href="../lessons/decorators.html" data-lesson="6.5">6.5 Decorators</a></li><li><a href="../lessons/decorators-with-arguments-and-functools.html" data-lesson="6.6">6.6 Decorators with arguments, and functools</a></li><li><a href="../lessons/context-managers.html" data-lesson="6.7">6.7 Context managers</a></li><li><a href="../lessons/type-hints-in-depth.html" data-lesson="6.8">6.8 Type hints in depth</a></li><li><a href="../lessons/attribute-lookup-and-descriptors.html" data-lesson="6.9">6.9 Attribute lookup and descriptors</a></li><li><a href="../lessons/metaclasses-and-class-creation.html" data-lesson="6.10">6.10 Metaclasses and how classes are made</a></li><li><a href="../lessons/how-python-runs-your-code.html" data-lesson="6.11">6.11 How Python runs your code</a></li><li><a href="../lessons/concurrency-choosing-a-tool.html" data-lesson="6.12">6.12 Doing several things at once: choosing a tool</a></li><li><a href="../lessons/threads-and-processes.html" data-lesson="6.13">6.13 Threads and processes</a></li><li><a href="../lessons/async-programming.html" data-lesson="6.14">6.14 Async programming</a></li></ul></details><details class="group" data-group="module-7"><summary>7. Standard library, testing and clean code<span class="tally"></span></summary><ul><li><a href="../lessons/regular-expressions.html" data-lesson="7.1">7.1 Regular expressions</a></li><li><a href="../lessons/dates-and-times.html" data-lesson="7.2">7.2 Dates and times</a></li><li><a href="../lessons/the-collections-module.html" data-lesson="7.3">7.3 The collections module</a></li><li><a href="../lessons/numbers-done-right.html" data-lesson="7.4">7.4 Numbers done right</a></li><li><a href="../lessons/databases-with-sqlite.html" data-lesson="7.5">7.5 Databases with SQLite</a></li><li><a href="../lessons/getting-data-from-the-web.html" data-lesson="7.6">7.6 Getting data from the web</a></li><li><a href="../lessons/logging.html" data-lesson="7.7">7.7 Logging</a></li><li><a href="../lessons/debugging.html" data-lesson="7.8">7.8 Debugging</a></li><li><a href="../lessons/testing-with-pytest.html" data-lesson="7.9">7.9 Testing with pytest</a></li><li><a href="../lessons/better-tests.html" data-lesson="7.10">7.10 Better tests</a></li><li><a href="../lessons/measuring-and-improving-speed.html" data-lesson="7.11">7.11 Measuring and improving speed</a></li><li><a href="../lessons/clean-code.html" data-lesson="7.12">7.12 Clean code</a></li><li><a href="../lessons/designing-larger-programs.html" data-lesson="7.13">7.13 Designing larger programs</a></li><li><a href="../lessons/version-control-with-git.html" data-lesson="7.14">7.14 Version control with Git</a></li></ul></details><details class="group" data-group="module-8"><summary>8. Algorithms and data structures<span class="tally"></span></summary><ul><li><a href="../lessons/big-o.html" data-lesson="8.1">8.1 Big O</a></li><li><a href="../lessons/searching.html" data-lesson="8.2">8.2 Searching</a></li><li><a href="../lessons/simple-sorts.html" data-lesson="8.3">8.3 Simple sorts</a></li><li><a href="../lessons/fast-sorts.html" data-lesson="8.4">8.4 Fast sorts</a></li><li><a href="../lessons/stacks-and-queues.html" data-lesson="8.5">8.5 Stacks and queues</a></li><li><a href="../lessons/linked-lists.html" data-lesson="8.6">8.6 Linked lists</a></li><li><a href="../lessons/hash-tables.html" data-lesson="8.7">8.7 Hash tables</a></li><li><a href="../lessons/recursion-in-depth.html" data-lesson="8.8">8.8 Recursion in depth and backtracking</a></li><li><a href="../lessons/trees.html" data-lesson="8.9">8.9 Trees</a></li><li><a href="../lessons/heaps-and-priority-queues.html" data-lesson="8.10">8.10 Heaps and priority queues</a></li><li><a href="../lessons/graphs.html" data-lesson="8.11">8.11 Graphs</a></li><li><a href="../lessons/shortest-paths.html" data-lesson="8.12">8.12 Shortest paths</a></li><li><a href="../lessons/dynamic-programming.html" data-lesson="8.13">8.13 Dynamic programming</a></li></ul></details><details class="group" data-group="module-9"><summary>9. Data, charts, machine learning and language<span class="tally"></span></summary><ul><li><a href="../lessons/numpy-arrays.html" data-lesson="9.1">9.1 NumPy arrays</a></li><li><a href="../lessons/selecting-from-arrays.html" data-lesson="9.2">9.2 Selecting from arrays</a></li><li><a href="../lessons/array-maths-and-broadcasting.html" data-lesson="9.3">9.3 Array maths and broadcasting</a></li><li><a href="../lessons/series-and-dataframes.html" data-lesson="9.4">9.4 Series and DataFrames</a></li><li><a href="../lessons/loading-and-selecting-data.html" data-lesson="9.5">9.5 Loading and selecting data</a></li><li><a href="../lessons/cleaning-data.html" data-lesson="9.6">9.6 Cleaning data</a></li><li><a href="../lessons/grouping-and-summarising.html" data-lesson="9.7">9.7 Grouping and summarising</a></li><li><a href="../lessons/joining-and-reshaping.html" data-lesson="9.8">9.8 Joining and reshaping</a></li><li><a href="../lessons/dates-in-pandas.html" data-lesson="9.9">9.9 Dates in pandas</a></li><li><a href="../lessons/charts-with-matplotlib.html" data-lesson="9.10">9.10 Charts with Matplotlib</a></li><li><a href="../lessons/charts-that-explain.html" data-lesson="9.11">9.11 Charts that explain</a></li><li><a href="../lessons/statistics-for-data-work.html" data-lesson="9.12">9.12 Statistics for data work</a></li><li><a href="../lessons/machine-learning-predicting-numbers.html" data-lesson="9.13">9.13 Machine learning: predicting numbers</a></li><li><a href="../lessons/machine-learning-predicting-categories.html" data-lesson="9.14">9.14 Machine learning: predicting categories</a></li><li><a href="../lessons/machine-learning-a-full-workflow.html" data-lesson="9.15">9.15 Machine learning: a full workflow</a></li><li><a href="../lessons/working-with-language.html" data-lesson="9.16">9.16 Working with language</a></li></ul></details><details class="group" data-group="module-10"><summary>10. Web development<span class="tally"></span></summary><ul><li><a href="../lessons/how-the-web-works.html" data-lesson="10.1">10.1 How the web works</a></li><li><a href="../lessons/flask-your-first-app.html" data-lesson="10.2">10.2 Flask: your first app</a></li><li><a href="../lessons/flask-templates-and-forms.html" data-lesson="10.3">10.3 Flask: templates and forms</a></li><li><a href="../lessons/flask-storing-data.html" data-lesson="10.4">10.4 Flask: storing data</a></li><li><a href="../lessons/flask-users-and-security.html" data-lesson="10.5">10.5 Flask: users and security</a></li><li><a href="../lessons/flask-structure-and-tests.html" data-lesson="10.6">10.6 Flask: structure and tests</a></li><li><a href="../lessons/fastapi-your-first-api.html" data-lesson="10.7">10.7 FastAPI: your first API</a></li><li><a href="../lessons/fastapi-validating-data.html" data-lesson="10.8">10.8 FastAPI: validating data</a></li><li><a href="../lessons/fastapi-dependencies-and-databases.html" data-lesson="10.9">10.9 FastAPI: dependencies and databases</a></li><li><a href="../lessons/fastapi-security-and-tests.html" data-lesson="10.10">10.10 FastAPI: security and tests</a></li><li><a href="../lessons/django-your-first-project.html" data-lesson="10.11">10.11 Django: your first project</a></li><li><a href="../lessons/django-models-and-admin.html" data-lesson="10.12">10.12 Django: models and admin</a></li><li><a href="../lessons/django-templates-and-forms.html" data-lesson="10.13">10.13 Django: templates and forms</a></li><li><a href="../lessons/django-users-and-tests.html" data-lesson="10.14">10.14 Django: users and tests</a></li><li><a href="../lessons/putting-a-site-online.html" data-lesson="10.15">10.15 Putting a site online</a></li></ul></details><details class="group" data-group="module-11"><summary>11. Specialist guides<span class="tally"></span></summary><ul><li><a href="../lessons/tkinter.html" data-lesson="11.1">11.1 Desktop apps with Tkinter</a></li><li><a href="../lessons/pygame.html" data-lesson="11.2">11.2 Games with Pygame</a></li><li><a href="../lessons/kivy.html" data-lesson="11.3">11.3 Touch and mobile apps with Kivy</a></li><li><a href="../lessons/office-files-and-email.html" data-lesson="11.4">11.4 Office files and email</a></li><li><a href="../lessons/images.html" data-lesson="11.5">11.5 Working with images</a></li><li><a href="../lessons/sockets.html" data-lesson="11.6">11.6 Network programming with sockets</a></li><li><a href="../lessons/scipy-and-sympy.html" data-lesson="11.7">11.7 Science maths with SciPy and SymPy</a></li><li><a href="../lessons/simulation.html" data-lesson="11.8">11.8 Simulation and complex systems</a></li><li><a href="../lessons/sound-and-signals.html" data-lesson="11.9">11.9 Sound and signals</a></li><li><a href="../lessons/maps.html" data-lesson="11.10">11.10 Maps and geographic data</a></li><li><a href="../lessons/biology.html" data-lesson="11.11">11.11 Biology with Biopython</a></li><li><a href="../lessons/gpu-computing.html" data-lesson="11.12">11.12 GPU computing with PyOpenCL</a></li><li><a href="../lessons/pyramid-and-tornado.html" data-lesson="11.13">11.13 Other web frameworks: Pyramid and Tornado</a></li></ul></details><details class="group" data-group="module-12" open><summary>12. Projects<span class="tally"></span></summary><ul><li><a href="../lessons/number-guessing-game.html" data-lesson="12.1">12.1 Number guessing game</a></li><li><a href="../lessons/tip-and-bill-splitter.html" data-lesson="12.2">12.2 Tip and bill splitter</a></li><li><a href="../lessons/hangman.html" data-lesson="12.3">12.3 Hangman</a></li><li><a href="../lessons/quiz-game.html" data-lesson="12.4">12.4 Quiz game</a></li><li><a href="../lessons/secret-messages.html" data-lesson="12.5">12.5 Secret messages</a></li><li><a href="../lessons/expense-tracker.html" data-lesson="12.6">12.6 Expense tracker</a></li><li><a href="../lessons/to-do-command-line.html" data-lesson="12.7">12.7 To-do list for the command line</a></li><li><a href="../lessons/text-adventure.html" data-lesson="12.8">12.8 Text adventure</a></li><li><a href="../lessons/contact-book.html" data-lesson="12.9">12.9 Contact book with a database</a></li><li><a href="../lessons/log-analyser.html" data-lesson="12.10">12.10 Log file analyser</a></li><li><a href="../lessons/unbeatable-tic-tac-toe.html" data-lesson="12.11">12.11 Unbeatable tic-tac-toe</a></li><li><a href="../lessons/maze-maker.html" data-lesson="12.12">12.12 Maze maker and solver</a></li><li><a href="../lessons/sales-report.html" data-lesson="12.13">12.13 Sales data report</a></li><li><a href="../lessons/spam-filter.html" data-lesson="12.14" aria-current=page>12.14 Spam filter</a><ul><li><a href="#what-you-ll-make">What you&#x27;ll make</a></li><li><a href="#step-by-step">Step by step</a></li><li><a href="#the-whole-program">The whole program</a></li><li><a href="#go-further">Go further</a></li></ul></li><li><a href="../lessons/small-language.html" data-lesson="12.15">12.15 A small programming language</a></li><li><a href="../lessons/static-site-generator.html" data-lesson="12.16">12.16 Static site generator</a></li><li><a href="../lessons/blog-with-flask.html" data-lesson="12.17">12.17 A blog with Flask</a></li><li><a href="../lessons/task-api-with-fastapi.html" data-lesson="12.18">12.18 A task API with FastAPI</a></li><li><a href="../lessons/library-with-django.html" data-lesson="12.19">12.19 Library catalogue with Django</a></li></ul></details><details class="group" data-group="how-to"><summary>How do I…<span class="tally"></span></summary><ul><li><a href="../how-to/average-per-group.html">calculate an average per group?</a></li><li><a href="../how-to/calculate-days-between-two-dates.html">calculate the days between two dates?</a></li><li><a href="../how-to/check-if-a-file-exists.html">check if a file exists?</a></li><li><a href="../how-to/check-the-type-of-a-value.html">check the type of a value?</a></li><li><a href="../how-to/copy-a-list-or-dictionary.html">copy a list or dictionary?</a></li><li><a href="../how-to/copy-move-or-delete-a-file.html">copy, move or delete a file?</a></li><li><a href="../how-to/count-the-words-in-a-text.html">count the words in a text?</a></li><li><a href="../how-to/find-the-most-common-item.html">count things and find the most common one?</a></li><li><a href="../how-to/deal-with-missing-values.html">deal with missing values in a table?</a></li><li><a href="../how-to/do-several-things-at-once.html">do several slow things at the same time?</a></li><li><a href="../how-to/download-a-file.html">download a file from the web?</a></li><li><a href="../how-to/find-all-numbers-in-a-text.html">find all the numbers in a text?</a></li><li><a href="../how-to/find-the-largest-items.html">find the largest few items?</a></li><li><a href="../how-to/find-the-position-of-an-item.html">find the position of an item?</a></li><li><a href="../how-to/find-similar-words.html">find words that are nearly the same?</a></li><li><a href="../how-to/flatten-a-nested-list.html">flatten a list of lists?</a></li><li><a href="../how-to/install-a-package.html">install a package?</a></li><li><a href="../how-to/remember-results.html">keep a function from doing the same work twice?</a></li><li><a href="../how-to/read-a-setting-from-the-environment.html">keep a password or key out of my code?</a></li><li><a href="../how-to/ask-until-the-answer-is-valid.html">keep asking until the answer is valid?</a></li><li><a href="../how-to/filter-a-list.html">keep only some items of a list?</a></li><li><a href="../how-to/line-up-text-in-columns.html">line up text in columns?</a></li><li><a href="../how-to/list-all-files-in-a-folder.html">list all the files in a folder?</a></li><li><a href="../how-to/make-a-bar-chart.html">make a bar chart?</a></li><li><a href="../how-to/make-a-random-choice.html">make a random choice?</a></li><li><a href="../how-to/make-a-safe-password.html">make a safe password or a random code?</a></li><li><a href="../how-to/zip-and-unzip-files.html">make or open a zip file?</a></li><li><a href="../how-to/print-an-object-nicely.html">make print show something useful for my object?</a></li><li><a href="../how-to/measure-how-long-something-takes.html">measure how long something takes?</a></li><li><a href="../how-to/merge-two-dictionaries.html">merge two dictionaries?</a></li><li><a href="../how-to/print-without-a-new-line.html">print without starting a new line?</a></li><li><a href="../how-to/read-a-csv-file.html">read a CSV file?</a></li><li><a href="../how-to/read-a-file.html">read a text file?</a></li><li><a href="../how-to/read-an-excel-file.html">read an Excel file?</a></li><li><a href="../how-to/read-and-write-json.html">read and write JSON?</a></li><li><a href="../how-to/remove-an-item-from-a-list.html">remove an item from a list or a dictionary?</a></li><li><a href="../how-to/remove-duplicates-from-a-list.html">remove duplicates from a list?</a></li><li><a href="../how-to/rename-many-files.html">rename many files at once?</a></li><li><a href="../how-to/repeat-something-n-times.html">repeat something a number of times?</a></li><li><a href="../how-to/replace-text-in-a-file.html">replace text in a file?</a></li><li><a href="../how-to/reverse-a-list-or-text.html">reverse a list or a text?</a></li><li><a href="../how-to/round-a-number.html">round a number?</a></li><li><a href="../how-to/run-a-python-file.html">run a Python file?</a></li><li><a href="../how-to/save-objects-to-a-file.html">save my own objects to a file?</a></li><li><a href="../how-to/send-an-email.html">send an email?</a></li><li><a href="../how-to/send-data-to-an-api.html">send data to an API?</a></li><li><a href="../how-to/share-a-folder-on-your-network.html">share a folder on my network?</a></li><li><a href="../how-to/show-the-date-and-time.html">show today&#x27;s date and the time?</a></li><li><a href="../how-to/sort-a-dictionary-by-value.html">sort a dictionary by its values?</a></li><li><a href="../how-to/sort-a-list-of-dictionaries.html">sort a list of dictionaries?</a></li><li><a href="../how-to/sort-a-list-of-objects.html">sort a list of my own objects?</a></li><li><a href="../how-to/sort-a-list.html">sort a list?</a></li><li><a href="../how-to/split-a-list-into-chunks.html">split a list into chunks?</a></li><li><a href="../how-to/split-a-text-at-several-signs.html">split a text at several different signs?</a></li><li><a href="../how-to/run-another-program.html">start another program from Python?</a></li><li><a href="../how-to/stop-a-program.html">stop a program early?</a></li><li><a href="../how-to/swap-two-variables.html">swap two variables?</a></li><li><a href="../how-to/join-a-list-into-text.html">turn a list into text?</a></li><li><a href="../how-to/turn-text-into-a-number.html">turn text into a number?</a></li><li><a href="../how-to/write-to-a-file.html">write to a file?</a></li></ul></details><details class="group" data-group="syntax"><summary>Syntax reference<span class="tally"></span></summary><ul><li><a href="../syntax/values-and-operators.html">Values and operators</a></li><li><a href="../syntax/strings.html">Strings</a></li><li><a href="../syntax/control-flow.html">Control flow</a></li><li><a href="../syntax/functions.html">Functions</a></li><li><a href="../syntax/collections.html">Lists, tuples, dictionaries and sets</a></li><li><a href="../syntax/files-and-errors.html">Files and errors</a></li><li><a href="../syntax/classes.html">Classes</a></li><li><a href="../syntax/advanced-features.html">Advanced features</a></li></ul></details><a class="single" href="../progress.html">Your progress</a></nav>
+<main id="main" class="lesson">
+<h1>Spam filter</h1>
+<p class="lead">Teach your program to recognise junk mail from examples, and measure honestly how good it is.</p>
+<p class="facts">Project 12.14, in Projects.
+ You should already know dictionaries and Counter (lessons 3.5 and 7.3), and machine learning (lessons 9.13 to 9.15).
+</p>
+<h2 id="what-you-ll-make">What you’ll make</h2>
+<figure class="still"><figcaption>This is how it goes</figcaption><pre class="show"><code>spam 100%  WIN a FREE phone!!! Click http://prizes.example
+ham    5%  Are you free for lunch on Tuesday?</code></pre></figure>
+<p>You could write rules: “if the word <em>free</em> is in it, it’s spam”. But then you’ll miss a mail from a friend who’s free on Friday. And the spammers write <em>fr3e</em> next week. So you let the program learn from examples: these are good messages, those are spam, find the difference yourself.</p>
+<p>The method is called <strong>naive Bayes</strong>. It’s more than 60 years old, small enough to write yourself, and it kept our mailboxes usable for a long time. In <a href="../lessons/machine-learning-predicting-categories.html">lesson 9.14</a> you used ready-made models. Here you build one from nothing.</p>
+<p>(Normal messages are called <em>ham</em>. Nobody quite knows why.)</p>
+<h2 id="step-by-step">Step by step</h2>
+<h3 id="step-1-from-text-to-clues">Step 1: from text to clues</h3>
+<p>The program looks at which words are in a message. But some clues aren’t words: a link, an amount of money, words IN CAPITALS. Make a word out of those, too.</p>
+<section class="exercise" id="exercise-spam-words" data-key="spam-words"><h3>Exercise 1: What stands out?<span class="solved" hidden>Solved</span></h3><p>Write <code class="short">clues(text)</code>, which returns a <strong>set</strong> of words in small letters. Words are pieces of letters and <code class="short">&#x27;</code>, of at least 2 signs. On top of that, these special clues if they’re there:</p>
+<ul><li><code class="short">&lt;link&gt;</code> for something that begins with <code class="short">http://</code> or <code class="short">https://</code>. The link itself doesn’t count as words.</li><li><code class="short">&lt;money&gt;</code> for a <code class="short">$</code>, <code class="short">€</code> or <code class="short">£</code></li><li><code class="short">&lt;capitals&gt;</code> if there’s a word of at least 3 letters that’s all in capitals</li><li><code class="short">&lt;!!&gt;</code> for two or more exclamation marks in a row</li></ul><figure class="code" data-typed=""><div class="editor"><div class="layers"><pre aria-hidden="true"><code>import re
+
+def clues(text):
+    return set(text.lower().split())
+
+print(sorted(clues(&quot;WIN a FREE phone!!! Click http://prizes.example now, only $5&quot;)))
+</code></pre><textarea rows="6" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Your code: What stands out?" aria-describedby="editor-help">
+import re
+
+def clues(text):
+    return set(text.lower().split())
+
+print(sorted(clues(&quot;WIN a FREE phone!!! Click http://prizes.example now, only $5&quot;)))</textarea></div></div><div class="actions"><button type="button" class="check">Check my answer</button><button type="button" class="second run">Run</button><button type="button" class="plain reset" hidden>Start again</button><span class="state" role="status"></span></div><div class="paper" hidden><p>Output</p><pre tabindex="0" aria-label="Output"></pre></div><ul class="results" aria-live="polite" hidden></ul></figure><div class="help"><button type="button" class="plain hint">Show a hint</button><ol class="hints"><li hidden>First look for the link: <code>re.search(r&quot;https?://\S+&quot;, text)</code>, and then take it out with <code class="short">re.sub</code>.</li><li hidden><code>re.findall(r&quot;[a-z&#x27;]{2,}&quot;, text.lower())</code> gives the words.</li><li hidden><code>re.search(r&quot;\b[A-Z]{3,}\b&quot;, text)</code> finds a word in capitals. Do that before you make small letters of it.</li></ol><details><summary>Show the solution</summary><pre class="show"><code>import re
+
+LINK = re.compile(r&quot;https?://\S+&quot;, re.IGNORECASE)
+
+def clues(text):
+    found = set()
+    if LINK.search(text):
+        found.add(&quot;&lt;link&gt;&quot;)
+        text = LINK.sub(&quot; &quot;, text)
+    if re.search(r&quot;[$€£]&quot;, text):
+        found.add(&quot;&lt;money&gt;&quot;)
+    if re.search(r&quot;\b[A-Z]{3,}\b&quot;, text):
+        found.add(&quot;&lt;capitals&gt;&quot;)
+    if &quot;!!&quot; in text:
+        found.add(&quot;&lt;!!&gt;&quot;)
+    return found | set(re.findall(r&quot;[a-z&#x27;]{2,}&quot;, text.lower()))
+
+print(sorted(clues(&quot;WIN a FREE phone!!! Click http://prizes.example now, only $5&quot;)))</code></pre></details></div><script type="application/json" class="tests">"# Ordinary words\nassert clues(\"Are we still on for lunch, Bo?\") == {\"are\", \"we\", \"still\", \"on\", \"for\", \"lunch\", \"bo\"}, f\"I got {clues('Are we still on for lunch, Bo?')}.\"\nassert \"don't\" in clues(\"I don't know\") and \"i\" not in clues(\"I don't know\"), \"don't is one word, and words of one letter don't count.\"\n# A link\nassert clues(\"see https://shop.example/WIN?x=1\") == {\"see\", \"\u003clink>\"}, f\"The link itself doesn't count. I got {clues('see https://shop.example/WIN?x=1')}.\"\n# Money, capitals, exclamation marks\nassert clues(\"$5\") == {\"\u003cmoney>\"} and \"\u003cmoney>\" in clues(\"only 5 €\")\nassert \"\u003ccapitals>\" in clues(\"a FREE phone\") and \"\u003ccapitals>\" not in clues(\"OK, I am in Rome\"), \"Capitals only count for words of 3 letters or more.\"\nassert \"\u003c!!>\" in clues(\"hurry!!\") and \"\u003c!!>\" not in clues(\"Hi! Bye!\")\n# A set, and an empty text\nassert isinstance(clues(\"a tea tea\"), set) and clues(\"\") == set()"</script></section>
+<h3 id="step-2-learn">Step 2: learn</h3>
+<p>How strong is a clue? Suppose that <code class="short">free</code> is in 30 of 100 spam messages, and in 2 of 100 good ones. Then it occurs 15 times as often in spam. We write that as a logarithm: <code class="short">log(0.30 / 0.02)</code> is 2.7. Above zero means spam, below zero means ham, and zero says nothing. The nice thing about logarithms: you can simply add up the strengths of all the clues.</p>
+<p>One problem: a word that was never in a good message would give a division by zero. That’s why everything gets a small head start: we count one extra message <em>with</em> the word, and one <em>without</em> it.</p>
+<section class="exercise" id="exercise-spam-train" data-key="spam-train"><h3>Exercise 2: The strength of each clue<span class="solved" hidden>Solved</span></h3><p>Write <code class="short">train(messages)</code>. <code class="short">messages</code> is a list of <code class="short">(clues, is_spam)</code>, with a set and <code class="short">True</code> or <code class="short">False</code>. Return a dictionary with the strength of each clue: <code>log(share in spam / share in ham)</code>. The share is <code>(messages with this clue + 1) / (messages of this kind + 2)</code>.</p><figure class="code" data-typed=""><div class="editor"><div class="layers"><pre aria-hidden="true"><code>from collections import Counter
+from math import log
+
+def train(messages):
+    return {}
+
+print(train([({&quot;free&quot;, &quot;phone&quot;}, True), ({&quot;free&quot;}, True), ({&quot;lunch&quot;, &quot;phone&quot;}, False)]))
+</code></pre><textarea rows="7" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Your code: The strength of each clue" aria-describedby="editor-help">
+from collections import Counter
+from math import log
+
+def train(messages):
+    return {}
+
+print(train([({&quot;free&quot;, &quot;phone&quot;}, True), ({&quot;free&quot;}, True), ({&quot;lunch&quot;, &quot;phone&quot;}, False)]))</textarea></div></div><div class="actions"><button type="button" class="check">Check my answer</button><button type="button" class="second run">Run</button><button type="button" class="plain reset" hidden>Start again</button><span class="state" role="status"></span></div><div class="paper" hidden><p>Output</p><pre tabindex="0" aria-label="Output"></pre></div><ul class="results" aria-live="polite" hidden></ul></figure><div class="help"><button type="button" class="plain hint">Show a hint</button><ol class="hints"><li hidden>Two <code class="short">Counter</code>s, one for spam and one for ham. <code class="short">counter.update(clues)</code> adds 1 for each clue in the set.</li><li hidden>Go through all the clues that occur anywhere: <code>spam.keys() | ham.keys()</code>. A <code class="short">Counter</code> gives 0 for what isn’t in it.</li></ol><details><summary>Show the solution</summary><pre class="show"><code>from collections import Counter
+from math import log
+
+def train(messages):
+    counts, totals = {True: Counter(), False: Counter()}, Counter()
+    for found, is_spam in messages:
+        counts[is_spam].update(found)
+        totals[is_spam] += 1
+
+    def share(clue, is_spam):
+        return (counts[is_spam][clue] + 1) / (totals[is_spam] + 2)
+
+    return {clue: log(share(clue, True) / share(clue, False)) for clue in counts[True].keys() | counts[False].keys()}
+
+print(train([({&quot;free&quot;, &quot;phone&quot;}, True), ({&quot;free&quot;}, True), ({&quot;lunch&quot;, &quot;phone&quot;}, False)]))</code></pre></details></div><script type="application/json" class="tests">"_m = [({\"free\", \"phone\"}, True), ({\"free\"}, True), ({\"lunch\", \"phone\"}, False), ({\"lunch\"}, False)]\n_s = train(_m)\n# All the clues are there\nassert set(_s) == {\"free\", \"phone\", \"lunch\"}, f\"The clues are {set(_s)}.\"\n# Spam is above zero, and ham below\nassert _s[\"free\"] > 0 > _s[\"lunch\"] and abs(_s[\"phone\"]) \u003c 1e-9, f\"free is a sign of spam, lunch of ham, and phone says nothing. I got {_s}.\"\n# The exact strength\nassert abs(_s[\"free\"] - log((3 / 4) / (1 / 4))) \u003c 1e-9, f\"free is in 2 of 2 spam messages, and in 0 of 2 good ones: log((3/4) / (1/4)) = 1.099. I got {_s['free']:.3f}.\"\n# Not equally many of both\n_s = train([({\"a\"}, True)] + [({\"a\"}, False)] * 3 + [({\"b\"}, False)])\nassert abs(_s[\"a\"] - log((2 / 3) / (4 / 6))) \u003c 1e-9 and abs(_s[\"b\"] - log((1 / 3) / (2 / 6))) \u003c 1e-9, \"Divide by the number of messages of that kind, and not by all messages.\""</script></section>
+<h3 id="step-3-how-good-is-it-honestly">Step 3: how good is it, honestly?</h3>
+<p>A filter that calls everything ham is right in 80% of the cases, if 80% is ham. So “80% right” says nothing. You want to know two things:</p>
+<ul><li>Of everything that it called spam, how much really was spam? (<strong>precision</strong>) If this is low, good mail disappears.</li><li>Of all the spam, how much did it catch? (<strong>recall</strong>) If this is low, your mailbox is still full of junk.</li></ul>
+<section class="exercise" id="exercise-spam-measure" data-key="spam-measure"><h3>Exercise 3: Two kinds of mistakes<span class="solved" hidden>Solved</span></h3><p>Write <code class="short">measure(results)</code>. <code class="short">results</code> is a list of <code class="short">(said, really)</code>, both <code class="short">True</code> for spam. Return a dictionary with <code class="short">&quot;precision&quot;</code> and <code class="short">&quot;recall&quot;</code> (numbers from 0 to 1), and <code class="short">&quot;lost&quot;</code>: how many good messages were thrown away. If nothing was called spam, the precision is 1. If there was no spam at all, the recall is 1.</p><figure class="code" data-typed=""><div class="editor"><div class="layers"><pre aria-hidden="true"><code>def measure(results):
+    right = sum(said == really for said, really in results)
+    return {&quot;precision&quot;: right / len(results), &quot;recall&quot;: right / len(results), &quot;lost&quot;: 0}
+
+print(measure([(True, True), (True, False), (False, True), (False, False), (True, True)]))
+</code></pre><textarea rows="5" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Your code: Two kinds of mistakes" aria-describedby="editor-help">
+def measure(results):
+    right = sum(said == really for said, really in results)
+    return {&quot;precision&quot;: right / len(results), &quot;recall&quot;: right / len(results), &quot;lost&quot;: 0}
+
+print(measure([(True, True), (True, False), (False, True), (False, False), (True, True)]))</textarea></div></div><div class="actions"><button type="button" class="check">Check my answer</button><button type="button" class="second run">Run</button><button type="button" class="plain reset" hidden>Start again</button><span class="state" role="status"></span></div><div class="paper" hidden><p>Output</p><pre tabindex="0" aria-label="Output"></pre></div><ul class="results" aria-live="polite" hidden></ul></figure><div class="help"><button type="button" class="plain hint">Show a hint</button><ol class="hints"><li hidden>Count three things: caught (<code class="short">said and really</code>), lost (<code class="short">said and not really</code>) and missed (<code class="short">not said and really</code>).</li></ol><details><summary>Show the solution</summary><pre class="show"><code>def measure(results):
+    caught = sum(said and really for said, really in results)
+    lost = sum(said and not really for said, really in results)
+    missed = sum(not said and really for said, really in results)
+    return {
+        &quot;precision&quot;: caught / (caught + lost) if caught + lost else 1,
+        &quot;recall&quot;: caught / (caught + missed) if caught + missed else 1,
+        &quot;lost&quot;: lost,
+    }
+
+print(measure([(True, True), (True, False), (False, True), (False, False), (True, True)]))</code></pre></details></div><script type="application/json" class="tests">"_T, _F = True, False\n# A bit of everything\n_m = measure([(_T, _T)] * 6 + [(_T, _F)] * 2 + [(_F, _T)] * 4 + [(_F, _F)] * 88)\nassert abs(_m[\"precision\"] - 0.75) \u003c 1e-9, f\"8 were called spam, and 6 of them were: the precision is 0.75, not {_m['precision']}.\"\nassert abs(_m[\"recall\"] - 0.6) \u003c 1e-9, f\"There were 10 spam messages, and 6 were caught: the recall is 0.6, not {_m['recall']}.\"\nassert _m[\"lost\"] == 2, \"2 good messages were thrown away.\"\n# Perfect\nassert measure([(_T, _T), (_F, _F)]) == {\"precision\": 1, \"recall\": 1, \"lost\": 0}\n# Everything is ham, it says\nassert measure([(_F, _T), (_F, _F)]) == {\"precision\": 1, \"recall\": 0, \"lost\": 0}, \"If nothing was called spam, the precision is 1, and the recall 0.\"\n# No spam at all\nassert measure([(_F, _F)]) == {\"precision\": 1, \"recall\": 1, \"lost\": 0}"</script></section>
+<h2 id="the-whole-program">The whole program</h2>
+<p>The messages below are made up. The program learns from the first group, and is tested with the second, which it has never seen. Never test with the messages that it learned from (<a href="../lessons/machine-learning-a-full-workflow.html">lesson 9.15</a>).</p>
+<figure class="still"><figcaption>The examples<span class="mark name">messages.py</span></figcaption><pre class="show"><code>&quot;&quot;&quot;Made-up messages. 1 is spam, 0 is ham.&quot;&quot;&quot;
+
+LEARN = &quot;&quot;&quot;\
+1 WIN a FREE holiday now!!! Click http://sun.example
+1 You have won $5000. Claim your prize today
+1 Cheap pills, no prescription. Order now http://pills.example
+1 URGENT: your account is blocked. Click http://bank-login.example
+1 Make money from home, $300 per day, guaranteed
+1 Free entry in our weekly prize draw! Text WIN to 12345
+1 Hot offer: 80% off all watches, today only!!
+1 Congratulations! You are selected for a free phone
+1 Lose weight fast with this one trick http://slim.example
+1 Claim your free gift card now, limited offer!!
+1 Earn cash fast. No risk, guaranteed income
+1 Your parcel is waiting. Pay $2 here http://parcel.example
+1 Last chance!! Your prize expires today
+1 Get a cheap loan now, no questions, instant cash
+0 Are we still on for lunch tomorrow?
+0 Can you send me the report before three?
+0 Thanks for the lovely dinner, see you on Sunday
+0 The meeting is moved to Tuesday at ten
+0 Did you call the plumber about the kitchen?
+0 I&#x27;m free on Friday, shall we go to the cinema?
+0 Mum says happy birthday! Call her tonight
+0 The train is late, I&#x27;ll be home around eight
+0 Here are the photos of the garden http://photos.example/garden
+0 Could you buy bread and milk on your way home?
+0 Your order of tea has been sent, thank you
+0 Please pay the rent before the first, it&#x27;s 600 euros
+0 The dentist can see you on Monday at nine
+0 I read your report, great work! One question about page two
+0 We won the match, three to one! What a day
+0 Do you have the number of the garage?
+0 The children are at the party until six
+0 Shall I bring cake or wine tomorrow?
+&quot;&quot;&quot;
+
+TEST = &quot;&quot;&quot;\
+1 WIN a FREE phone!!! Click http://prizes.example
+1 Claim your $1000 prize now
+1 Guaranteed cash, no risk, order today
+1 Your account expires today. Login http://secure-bank.example
+1 Cheap watches, free shipping, limited offer
+1 Hello dear, I have a business proposal for you
+0 Are you free for lunch on Tuesday?
+0 The report is on page three of the photos folder
+0 See you at the station at eight
+0 Can you call me about the kitchen tomorrow?
+0 I won&#x27;t be home before nine, sorry
+0 Thank you for the cake, it was great!
+0 The new watch you gave me is lovely!! Click here for a photo http://photos.example/watch
+0 Mum has a question about the train
+&quot;&quot;&quot;
+
+
+def load(text):
+    &quot;&quot;&quot;A list of (message, is it spam?).&quot;&quot;&quot;
+    return [(line[2:], line[0] == &quot;1&quot;) for line in text.splitlines()]</code></pre></figure><p class="note">The code on this page finds this file in its folder. Every run starts with a fresh copy.</p>
+<figure class="code" id="code-1" data-typed=""><figcaption>spam.py</figcaption><div class="editor"><div class="layers"><pre aria-hidden="true"><code>import re
+from collections import Counter
+from math import exp, log
+
+from messages import LEARN, TEST, load
+
+LINK = re.compile(r&quot;https?://\S+&quot;, re.IGNORECASE)
+
+
+def clues(text):
+    &quot;&quot;&quot;The words of a message, plus a few other things that stand out.&quot;&quot;&quot;
+    found = set()
+    if LINK.search(text):
+        found.add(&quot;&lt;link&gt;&quot;)
+        text = LINK.sub(&quot; &quot;, text)
+    if re.search(r&quot;[$€£]&quot;, text):
+        found.add(&quot;&lt;money&gt;&quot;)
+    if re.search(r&quot;\b[A-Z]{3,}\b&quot;, text):
+        found.add(&quot;&lt;capitals&gt;&quot;)
+    if &quot;!!&quot; in text:
+        found.add(&quot;&lt;!!&gt;&quot;)
+    return found | set(re.findall(r&quot;[a-z&#x27;]{2,}&quot;, text.lower()))
+
+
+class SpamFilter:
+    def __init__(self):
+        self.counts, self.totals = {True: Counter(), False: Counter()}, Counter()
+
+    def learn(self, text, is_spam):
+        self.counts[is_spam].update(clues(text))
+        self.totals[is_spam] += 1
+
+    def strength(self, clue):
+        &quot;&quot;&quot;Above 0 is a sign of spam, below 0 of ham.&quot;&quot;&quot;
+        shares = [(self.counts[kind][clue] + 1) / (self.totals[kind] + 2) for kind in (True, False)]
+        return log(shares[0] / shares[1])
+
+    def chance(self, text):
+        &quot;&quot;&quot;How likely is it that this is spam? From 0 to 1.&quot;&quot;&quot;
+        score = log(self.totals[True] / self.totals[False])
+        for clue in clues(text):
+            if self.counts[True][clue] or self.counts[False][clue]:
+                score += self.strength(clue)
+        return 1 / (1 + exp(-score))
+
+    def reasons(self, text, most=3):
+        &quot;&quot;&quot;The clues that count most in this message.&quot;&quot;&quot;
+        return sorted(clues(text), key=lambda clue: (-abs(self.strength(clue)), clue))[:most]
+
+
+def measure(results):
+    caught = sum(said and really for said, really in results)
+    lost = sum(said and not really for said, really in results)
+    missed = sum(not said and really for said, really in results)
+    return {
+        &quot;precision&quot;: caught / (caught + lost) if caught + lost else 1,
+        &quot;recall&quot;: caught / (caught + missed) if caught + missed else 1,
+        &quot;lost&quot;: lost,
+    }
+
+
+spam_filter = SpamFilter()
+for text, is_spam in load(LEARN):
+    spam_filter.learn(text, is_spam)
+
+strongest = sorted(spam_filter.counts[True] | spam_filter.counts[False], key=lambda clue: (spam_filter.strength(clue), clue))
+print(&quot;signs of spam:&quot;, *strongest[:-6:-1])
+print(&quot;signs of ham: &quot;, *strongest[:5])
+print()
+
+for text, is_spam in load(TEST):
+    chance = spam_filter.chance(text)
+    mark = &quot;  &quot; if (chance &gt; 0.5) == is_spam else &quot;!!&quot;
+    print(f&quot;{mark} {&#x27;spam&#x27; if chance &gt; 0.5 else &#x27;ham &#x27;:4} {chance:4.0%}  {text[:46]:46} {&#x27;, &#x27;.join(spam_filter.reasons(text))}&quot;)
+print()
+
+for limit in (0.5, 0.9, 0.99):
+    results = [(spam_filter.chance(text) &gt; limit, is_spam) for text, is_spam in load(TEST)]
+    numbers = measure(results)
+    print(f&quot;spam from {limit:3.0%}: precision {numbers[&#x27;precision&#x27;]:.0%}, recall {numbers[&#x27;recall&#x27;]:.0%}, good messages lost: {numbers[&#x27;lost&#x27;]}&quot;)
+</code></pre><textarea rows="80" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code: spam.py" aria-describedby="editor-help">
+import re
+from collections import Counter
+from math import exp, log
+
+from messages import LEARN, TEST, load
+
+LINK = re.compile(r&quot;https?://\S+&quot;, re.IGNORECASE)
+
+
+def clues(text):
+    &quot;&quot;&quot;The words of a message, plus a few other things that stand out.&quot;&quot;&quot;
+    found = set()
+    if LINK.search(text):
+        found.add(&quot;&lt;link&gt;&quot;)
+        text = LINK.sub(&quot; &quot;, text)
+    if re.search(r&quot;[$€£]&quot;, text):
+        found.add(&quot;&lt;money&gt;&quot;)
+    if re.search(r&quot;\b[A-Z]{3,}\b&quot;, text):
+        found.add(&quot;&lt;capitals&gt;&quot;)
+    if &quot;!!&quot; in text:
+        found.add(&quot;&lt;!!&gt;&quot;)
+    return found | set(re.findall(r&quot;[a-z&#x27;]{2,}&quot;, text.lower()))
+
+
+class SpamFilter:
+    def __init__(self):
+        self.counts, self.totals = {True: Counter(), False: Counter()}, Counter()
+
+    def learn(self, text, is_spam):
+        self.counts[is_spam].update(clues(text))
+        self.totals[is_spam] += 1
+
+    def strength(self, clue):
+        &quot;&quot;&quot;Above 0 is a sign of spam, below 0 of ham.&quot;&quot;&quot;
+        shares = [(self.counts[kind][clue] + 1) / (self.totals[kind] + 2) for kind in (True, False)]
+        return log(shares[0] / shares[1])
+
+    def chance(self, text):
+        &quot;&quot;&quot;How likely is it that this is spam? From 0 to 1.&quot;&quot;&quot;
+        score = log(self.totals[True] / self.totals[False])
+        for clue in clues(text):
+            if self.counts[True][clue] or self.counts[False][clue]:
+                score += self.strength(clue)
+        return 1 / (1 + exp(-score))
+
+    def reasons(self, text, most=3):
+        &quot;&quot;&quot;The clues that count most in this message.&quot;&quot;&quot;
+        return sorted(clues(text), key=lambda clue: (-abs(self.strength(clue)), clue))[:most]
+
+
+def measure(results):
+    caught = sum(said and really for said, really in results)
+    lost = sum(said and not really for said, really in results)
+    missed = sum(not said and really for said, really in results)
+    return {
+        &quot;precision&quot;: caught / (caught + lost) if caught + lost else 1,
+        &quot;recall&quot;: caught / (caught + missed) if caught + missed else 1,
+        &quot;lost&quot;: lost,
+    }
+
+
+spam_filter = SpamFilter()
+for text, is_spam in load(LEARN):
+    spam_filter.learn(text, is_spam)
+
+strongest = sorted(spam_filter.counts[True] | spam_filter.counts[False], key=lambda clue: (spam_filter.strength(clue), clue))
+print(&quot;signs of spam:&quot;, *strongest[:-6:-1])
+print(&quot;signs of ham: &quot;, *strongest[:5])
+print()
+
+for text, is_spam in load(TEST):
+    chance = spam_filter.chance(text)
+    mark = &quot;  &quot; if (chance &gt; 0.5) == is_spam else &quot;!!&quot;
+    print(f&quot;{mark} {&#x27;spam&#x27; if chance &gt; 0.5 else &#x27;ham &#x27;:4} {chance:4.0%}  {text[:46]:46} {&#x27;, &#x27;.join(spam_filter.reasons(text))}&quot;)
+print()
+
+for limit in (0.5, 0.9, 0.99):
+    results = [(spam_filter.chance(text) &gt; limit, is_spam) for text, is_spam in load(TEST)]
+    numbers = measure(results)
+    print(f&quot;spam from {limit:3.0%}: precision {numbers[&#x27;precision&#x27;]:.0%}, recall {numbers[&#x27;recall&#x27;]:.0%}, good messages lost: {numbers[&#x27;lost&#x27;]}&quot;)</textarea></div></div><div class="actions"><button type="button" class="run">Run</button><button type="button" class="plain reset" hidden>Undo my changes</button><span class="state" role="status"></span></div><div class="paper"><p>Output</p><pre tabindex="0" aria-label="Output">signs of spam: now &lt;!!&gt; today prize no
+signs of ham:  the on at of we
+
+   spam 100%  WIN a FREE phone!!! Click http://prizes.exampl &lt;!!&gt;, &lt;capitals&gt;, &lt;link&gt;
+   spam 100%  Claim your $1000 prize now                     now, &lt;money&gt;, prize
+   spam 100%  Guaranteed cash, no risk, order today          no, today, cash
+   spam  99%  Your account expires today. Login http://secur today, &lt;link&gt;, account
+   spam 100%  Cheap watches, free shipping, limited offer    cheap, offer, free
+!! ham   28%  Hello dear, I have a business proposal for you you, business, dear
+   ham    5%  Are you free for lunch on Tuesday?             on, free, you
+   ham    0%  The report is on page three of the photos fold the, on, of
+   ham    0%  See you at the station at eight                the, at, see
+   ham    0%  Can you call me about the kitchen tomorrow?    the, about, call
+   ham   10%  I won&#x27;t be home before nine, sorry             before, be, nine
+   ham    1%  Thank you for the cake, it was great!          the, you, cake
+!! spam  61%  The new watch you gave me is lovely!! Click he the, &lt;!!&gt;, &lt;link&gt;
+   ham    0%  Mum has a question about the train             the, about, has
+
+spam from 50%: precision 83%, recall 83%, good messages lost: 1
+spam from 90%: precision 100%, recall 83%, good messages lost: 0
+spam from 99%: precision 100%, recall 83%, good messages lost: 0</pre></div></figure>
+<p>The lines with <code class="short">!!</code> are mistakes. Look at them: they tell you more than any percentage.</p>
+<p>The method is <em>naive</em> because it treats all the clues as if they had nothing to do with each other. That isn’t true, of course: <em>prize</em> and <em>claim</em> often come together. So the percentages are far too sure of themselves. But for choosing between two boxes, it works surprisingly well.</p>
+<p>And which limit do you take? That’s not a question for the computer. If losing a good message is worse than seeing some spam, take a high one.</p>
+<h2 id="go-further">Go further</h2>
+<ul><li>Let the user correct the filter: “this isn’t spam”. <code class="short">learn</code> can go on for ever, so it gets better each day.</li><li>Get real messages. Search for “SMS Spam Collection”, a free set with 5,574 of them.</li><li>Compare it with scikit-learn: <code class="short">CountVectorizer</code> and <code class="short">BernoulliNB</code> in a pipeline (<a href="../lessons/working-with-language.html">lesson 9.16</a>). Is it any better?</li><li>Use the same program for something else: is a film review positive or negative? Which language is this?</li></ul>
+<script type="application/json" class="given">{"messages.py": "\"\"\"Made-up messages. 1 is spam, 0 is ham.\"\"\"\n\nLEARN = \"\"\"\\\n1 WIN a FREE holiday now!!! Click http://sun.example\n1 You have won $5000. Claim your prize today\n1 Cheap pills, no prescription. Order now http://pills.example\n1 URGENT: your account is blocked. Click http://bank-login.example\n1 Make money from home, $300 per day, guaranteed\n1 Free entry in our weekly prize draw! Text WIN to 12345\n1 Hot offer: 80% off all watches, today only!!\n1 Congratulations! You are selected for a free phone\n1 Lose weight fast with this one trick http://slim.example\n1 Claim your free gift card now, limited offer!!\n1 Earn cash fast. No risk, guaranteed income\n1 Your parcel is waiting. Pay $2 here http://parcel.example\n1 Last chance!! Your prize expires today\n1 Get a cheap loan now, no questions, instant cash\n0 Are we still on for lunch tomorrow?\n0 Can you send me the report before three?\n0 Thanks for the lovely dinner, see you on Sunday\n0 The meeting is moved to Tuesday at ten\n0 Did you call the plumber about the kitchen?\n0 I'm free on Friday, shall we go to the cinema?\n0 Mum says happy birthday! Call her tonight\n0 The train is late, I'll be home around eight\n0 Here are the photos of the garden http://photos.example/garden\n0 Could you buy bread and milk on your way home?\n0 Your order of tea has been sent, thank you\n0 Please pay the rent before the first, it's 600 euros\n0 The dentist can see you on Monday at nine\n0 I read your report, great work! One question about page two\n0 We won the match, three to one! What a day\n0 Do you have the number of the garage?\n0 The children are at the party until six\n0 Shall I bring cake or wine tomorrow?\n\"\"\"\n\nTEST = \"\"\"\\\n1 WIN a FREE phone!!! Click http://prizes.example\n1 Claim your $1000 prize now\n1 Guaranteed cash, no risk, order today\n1 Your account expires today. Login http://secure-bank.example\n1 Cheap watches, free shipping, limited offer\n1 Hello dear, I have a business proposal for you\n0 Are you free for lunch on Tuesday?\n0 The report is on page three of the photos folder\n0 See you at the station at eight\n0 Can you call me about the kitchen tomorrow?\n0 I won't be home before nine, sorry\n0 Thank you for the cake, it was great!\n0 The new watch you gave me is lovely!! Click here for a photo http://photos.example/watch\n0 Mum has a question about the train\n\"\"\"\n\n\ndef load(text):\n    \"\"\"A list of (message, is it spam?).\"\"\"\n    return [(line[2:], line[0] == \"1\") for line in text.splitlines()]\n"}</script>
+<h2 id="related">Related pages</h2><ul class="entry">
+<li><a href="../lessons/regular-expressions.html">Regular expressions</a><span>Find and replace text by describing what it looks like.</span></li>
+<li><a href="../lessons/the-collections-module.html">The collections module</a><span>Four special containers that save you work: Counter, defaultdict, deque and namedtuple.</span></li>
+<li><a href="../lessons/statistics-for-data-work.html">Statistics for data work</a><span>How sure are you? Spread, samples, correlation, and what chance can do.</span></li>
+<li><a href="../lessons/machine-learning-predicting-categories.html">Machine learning: predicting categories</a><span>Spam or not, which flower, ill or healthy: teach a model to choose, and see what it gets wrong.</span></li>
+<li><a href="../lessons/machine-learning-a-full-workflow.html">Machine learning: a full workflow</a><span>From a messy table to a model that you can trust and save.</span></li>
+<li><a href="../lessons/working-with-language.html">Working with language</a><span>Turn text into numbers, find the words that matter, and sort messages by subject.</span></li>
+</ul>
+<h2 id="sources">Sources</h2><p>The explanations, examples and exercises here were written for this site. These are the books and pages they draw on, and all are free to read online.</p><ul>
+<li><a href="https://www.nltk.org/book/ch06.html">Natural Language Processing with Python</a> by Steven Bird, Ewan Klein and Edward Loper: 6. Learning to Classify Text</li>
+<li><a href="https://jakevdp.github.io/PythonDataScienceHandbook/05.05-naive-bayes.html">Python Data Science Handbook</a> by Jake VanderPlas: In Depth: Naive Bayes Classification</li>
+</ul>
+<div class="ending"><p id="finished" role="status"></p><button type="button" id="finish">Mark this project as finished</button>
+<nav class="pager" aria-label="Lessons"><a href="../lessons/sales-report.html">Previous: Sales data report</a><a href="../lessons/small-language.html">Next: A small programming language</a></nav></div>
+</main>
+</div>
+<p id="editor-help" hidden>Press Control and Enter to run. To leave the code box, press Escape and then Tab.</p>
+<dialog id="search" aria-label="Search">
+<form><label for="search-field">Search the site<input id="search-field" type="search" autocomplete="off"></label><button type="button" class="plain" id="search-close">Close</button></form>
+<p id="search-note" role="status"></p><ul id="search-results"></ul>
+</dialog>
+</body>
+</html>

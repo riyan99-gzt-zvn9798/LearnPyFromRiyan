@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dynamic programming | LearnFromRiyan</title>
+<meta name="description" content="Solve each small part once, write down the answer, and build up the large one.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%230b6238'/%3E%3Cpath d='M9 8h14M9 16h14M9 24h9' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fontsource/marcellus@5.3.1/files/marcellus-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>@view-transition { navigation: auto; }</style>
+<script>(function (page) {
+  function saved(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+  function prefers(what) { return matchMedia("(prefers-" + what + ")").matches; }
+  var themes = { emerald: "dark", gold: "dark", frost: "light" }, look = saved("pylearner-theme");
+  look = { dark: "emerald", light: "frost" }[look] || look;
+  if (!themes.hasOwnProperty(look)) look = prefers("color-scheme: dark") ? "emerald" : "frost";
+  page.look = look; page.theme = themes[look];
+  if (saved("pylearner-menu") === "closed") page.menu = "closed";
+  try {
+    var seen = +localStorage.getItem("pylearner-seen");
+    localStorage.setItem("pylearner-seen", Date.now());
+    if (Date.now() - seen > 1800000 && !prefers("reduced-motion: reduce")) page.splash = "on";
+  } catch (e) { /* without a memory it would play on every page */ }
+})(document.documentElement.dataset);</script>
+<link rel="stylesheet" href="../style.css">
+<script src="../app.js" defer></script><script src="../python.js" defer></script><script src="../code.js" defer></script><script src="../visual.js" defer></script><script src="../motion.js" defer></script>
+</head>
+<body data-root="../" data-kind="lesson" data-key="8.13" data-url="lessons/dynamic-programming.html" data-exercises="3" data-questions="3" data-word="lesson">
+<a class="skip" href="#main">Skip to the page</a>
+<div class="splash" aria-hidden="true"><div class="half"><b><span>LearnFromRiyan</span><i style="--n:0;top:0.0%"></i><i style="--n:1;top:16.6%"></i><i style="--n:2;top:33.2%"></i></b></div><div class="half"><b><span>LearnFromRiyan</span><i style="--n:3;top:49.8%"></i><i style="--n:4;top:66.4%"></i><i style="--n:5;top:83.0%"></i></b></div></div>
+<div class="glow" aria-hidden="true"><i></i><i></i><i></i></div>
+<header class="top">
+<button type="button" id="menu" aria-expanded="false" aria-controls="side"><span class="bars" aria-hidden="true"></span><span class="word">Menu</span></button>
+<a class="brand" href="../index.html">LearnFromRiyan</a>
+<button type="button" class="open-search">Search</button>
+<div class="themes"><button type="button" id="theme" aria-expanded="false" aria-controls="theme-list">Theme</button>
+<div id="theme-list" role="group" aria-label="Theme" hidden><button type="button" data-look="emerald" aria-pressed="false"><i class="swatch" aria-hidden="true"></i>Emerald</button><button type="button" data-look="gold" aria-pressed="false"><i class="swatch" aria-hidden="true"></i>Black and gold</button><button type="button" data-look="frost" aria-pressed="false"><i class="swatch" aria-hidden="true"></i>Frosted glass</button></div></div>
+</header>
+<div class="shell">
+<nav id="side" aria-label="Course"><details class="group" data-group="module-1"><summary>1. Basics<span class="tally"></span></summary><ul><li><a href="../lessons/setting-up-and-running-python.html" data-lesson="1.1">1.1 Setting up and running Python</a></li><li><a href="../lessons/your-first-program.html" data-lesson="1.2">1.2 Your first program</a></li><li><a href="../lessons/reading-error-messages.html" data-lesson="1.3">1.3 Reading error messages</a></li><li><a href="../lessons/variables.html" data-lesson="1.4">1.4 Variables</a></li><li><a href="../lessons/numbers-and-arithmetic.html" data-lesson="1.5">1.5 Numbers and arithmetic</a></li><li><a href="../lessons/strings.html" data-lesson="1.6">1.6 Strings</a></li><li><a href="../lessons/indexing-and-slicing.html" data-lesson="1.7">1.7 Indexing and slicing</a></li><li><a href="../lessons/string-methods.html" data-lesson="1.8">1.8 String methods</a></li><li><a href="../lessons/f-strings.html" data-lesson="1.9">1.9 Formatting with f-strings</a></li><li><a href="../lessons/input-and-converting-types.html" data-lesson="1.10">1.10 Input and converting types</a></li><li><a href="../lessons/true-false-and-comparisons.html" data-lesson="1.11">1.11 True, False and comparisons</a></li></ul></details><details class="group" data-group="module-2"><summary>2. Control flow and functions<span class="tally"></span></summary><ul><li><a href="../lessons/making-decisions-with-if.html" data-lesson="2.1">2.1 Making decisions with if</a></li><li><a href="../lessons/repeating-with-while.html" data-lesson="2.2">2.2 Repeating with while</a></li><li><a href="../lessons/repeating-with-for.html" data-lesson="2.3">2.3 Repeating with for</a></li><li><a href="../lessons/controlling-loops.html" data-lesson="2.4">2.4 Controlling loops</a></li><li><a href="../lessons/choosing-with-match.html" data-lesson="2.5">2.5 Choosing with match</a></li><li><a href="../lessons/using-ready-made-code.html" data-lesson="2.6">2.6 Using ready-made code</a></li><li><a href="../lessons/writing-functions.html" data-lesson="2.7">2.7 Writing functions</a></li><li><a href="../lessons/return-values.html" data-lesson="2.8">2.8 Return values</a></li><li><a href="../lessons/default-and-keyword-arguments.html" data-lesson="2.9">2.9 Default and keyword arguments</a></li><li><a href="../lessons/scope-and-the-call-stack.html" data-lesson="2.10">2.10 Scope and the call stack</a></li><li><a href="../lessons/breaking-a-problem-into-functions.html" data-lesson="2.11">2.11 Breaking a problem into functions</a></li><li><a href="../lessons/recursion-a-first-look.html" data-lesson="2.12">2.12 Recursion, a first look</a></li></ul></details><details class="group" data-group="module-3"><summary>3. Data structures and comprehensions<span class="tally"></span></summary><ul><li><a href="../lessons/lists.html" data-lesson="3.1">3.1 Lists</a></li><li><a href="../lessons/list-methods.html" data-lesson="3.2">3.2 List methods</a></li><li><a href="../lessons/looping-over-collections.html" data-lesson="3.3">3.3 Looping over collections</a></li><li><a href="../lessons/tuples-and-unpacking.html" data-lesson="3.4">3.4 Tuples and unpacking</a></li><li><a href="../lessons/dictionaries.html" data-lesson="3.5">3.5 Dictionaries</a></li><li><a href="../lessons/references-and-copying.html" data-lesson="3.6">3.6 References and copying</a></li><li><a href="../lessons/sets.html" data-lesson="3.7">3.7 Sets</a></li><li><a href="../lessons/nested-data.html" data-lesson="3.8">3.8 Nested data</a></li><li><a href="../lessons/comprehensions.html" data-lesson="3.9">3.9 Comprehensions</a></li><li><a href="../lessons/functions-as-values.html" data-lesson="3.10">3.10 Functions as values</a></li><li><a href="../lessons/flexible-arguments.html" data-lesson="3.11">3.11 Flexible arguments</a></li><li><a href="../lessons/matching-the-shape-of-data.html" data-lesson="3.12">3.12 Matching the shape of data</a></li></ul></details><details class="group" data-group="module-4"><summary>4. Files, errors, modules and packages<span class="tally"></span></summary><ul><li><a href="../lessons/handling-exceptions.html" data-lesson="4.1">4.1 Handling exceptions</a></li><li><a href="../lessons/raising-exceptions.html" data-lesson="4.2">4.2 Raising exceptions</a></li><li><a href="../lessons/reading-and-writing-text-files.html" data-lesson="4.3">4.3 Reading and writing text files</a></li><li><a href="../lessons/paths-and-folders.html" data-lesson="4.4">4.4 Paths and folders</a></li><li><a href="../lessons/text-unicode-and-bytes.html" data-lesson="4.5">4.5 Text, Unicode and bytes</a></li><li><a href="../lessons/csv-files.html" data-lesson="4.6">4.6 CSV files</a></li><li><a href="../lessons/json-data.html" data-lesson="4.7">4.7 JSON data</a></li><li><a href="../lessons/writing-your-own-modules.html" data-lesson="4.8">4.8 Writing your own modules</a></li><li><a href="../lessons/packages.html" data-lesson="4.9">4.9 Packages</a></li><li><a href="../lessons/virtual-environments.html" data-lesson="4.10">4.10 Virtual environments and installing packages</a></li><li><a href="../lessons/laying-out-a-project.html" data-lesson="4.11">4.11 Laying out a project</a></li><li><a href="../lessons/command-line-programs.html" data-lesson="4.12">4.12 Command-line programs</a></li></ul></details><details class="group" data-group="module-5"><summary>5. Object-oriented Python<span class="tally"></span></summary><ul><li><a href="../lessons/classes-and-objects.html" data-lesson="5.1">5.1 Classes and objects</a></li><li><a href="../lessons/methods-and-attributes.html" data-lesson="5.2">5.2 Methods and attributes</a></li><li><a href="../lessons/printing-and-comparing-objects.html" data-lesson="5.3">5.3 Printing and comparing objects</a></li><li><a href="../lessons/properties.html" data-lesson="5.4">5.4 Properties</a></li><li><a href="../lessons/class-methods-and-static-methods.html" data-lesson="5.5">5.5 Class methods and static methods</a></li><li><a href="../lessons/inheritance.html" data-lesson="5.6">5.6 Inheritance</a></li><li><a href="../lessons/composition.html" data-lesson="5.7">5.7 Composition</a></li><li><a href="../lessons/making-objects-feel-built-in.html" data-lesson="5.8">5.8 Making objects feel built in</a></li><li><a href="../lessons/type-hints-the-basics.html" data-lesson="5.9">5.9 Type hints, the basics</a></li><li><a href="../lessons/data-classes.html" data-lesson="5.10">5.10 Data classes</a></li><li><a href="../lessons/enumerations.html" data-lesson="5.11">5.11 Enumerations</a></li><li><a href="../lessons/your-own-exceptions.html" data-lesson="5.12">5.12 Your own exceptions</a></li><li><a href="../lessons/interfaces.html" data-lesson="5.13">5.13 Interfaces</a></li></ul></details><details class="group" data-group="module-6"><summary>6. Advanced Python<span class="tally"></span></summary><ul><li><a href="../lessons/iterators.html" data-lesson="6.1">6.1 Iterators</a></li><li><a href="../lessons/generators.html" data-lesson="6.2">6.2 Generators</a></li><li><a href="../lessons/generator-expressions-and-itertools.html" data-lesson="6.3">6.3 Generator expressions and itertools</a></li><li><a href="../lessons/closures.html" data-lesson="6.4">6.4 Closures</a></li><li><a href="../lessons/decorators.html" data-lesson="6.5">6.5 Decorators</a></li><li><a href="../lessons/decorators-with-arguments-and-functools.html" data-lesson="6.6">6.6 Decorators with arguments, and functools</a></li><li><a href="../lessons/context-managers.html" data-lesson="6.7">6.7 Context managers</a></li><li><a href="../lessons/type-hints-in-depth.html" data-lesson="6.8">6.8 Type hints in depth</a></li><li><a href="../lessons/attribute-lookup-and-descriptors.html" data-lesson="6.9">6.9 Attribute lookup and descriptors</a></li><li><a href="../lessons/metaclasses-and-class-creation.html" data-lesson="6.10">6.10 Metaclasses and how classes are made</a></li><li><a href="../lessons/how-python-runs-your-code.html" data-lesson="6.11">6.11 How Python runs your code</a></li><li><a href="../lessons/concurrency-choosing-a-tool.html" data-lesson="6.12">6.12 Doing several things at once: choosing a tool</a></li><li><a href="../lessons/threads-and-processes.html" data-lesson="6.13">6.13 Threads and processes</a></li><li><a href="../lessons/async-programming.html" data-lesson="6.14">6.14 Async programming</a></li></ul></details><details class="group" data-group="module-7"><summary>7. Standard library, testing and clean code<span class="tally"></span></summary><ul><li><a href="../lessons/regular-expressions.html" data-lesson="7.1">7.1 Regular expressions</a></li><li><a href="../lessons/dates-and-times.html" data-lesson="7.2">7.2 Dates and times</a></li><li><a href="../lessons/the-collections-module.html" data-lesson="7.3">7.3 The collections module</a></li><li><a href="../lessons/numbers-done-right.html" data-lesson="7.4">7.4 Numbers done right</a></li><li><a href="../lessons/databases-with-sqlite.html" data-lesson="7.5">7.5 Databases with SQLite</a></li><li><a href="../lessons/getting-data-from-the-web.html" data-lesson="7.6">7.6 Getting data from the web</a></li><li><a href="../lessons/logging.html" data-lesson="7.7">7.7 Logging</a></li><li><a href="../lessons/debugging.html" data-lesson="7.8">7.8 Debugging</a></li><li><a href="../lessons/testing-with-pytest.html" data-lesson="7.9">7.9 Testing with pytest</a></li><li><a href="../lessons/better-tests.html" data-lesson="7.10">7.10 Better tests</a></li><li><a href="../lessons/measuring-and-improving-speed.html" data-lesson="7.11">7.11 Measuring and improving speed</a></li><li><a href="../lessons/clean-code.html" data-lesson="7.12">7.12 Clean code</a></li><li><a href="../lessons/designing-larger-programs.html" data-lesson="7.13">7.13 Designing larger programs</a></li><li><a href="../lessons/version-control-with-git.html" data-lesson="7.14">7.14 Version control with Git</a></li></ul></details><details class="group" data-group="module-8" open><summary>8. Algorithms and data structures<span class="tally"></span></summary><ul><li><a href="../lessons/big-o.html" data-lesson="8.1">8.1 Big O</a></li><li><a href="../lessons/searching.html" data-lesson="8.2">8.2 Searching</a></li><li><a href="../lessons/simple-sorts.html" data-lesson="8.3">8.3 Simple sorts</a></li><li><a href="../lessons/fast-sorts.html" data-lesson="8.4">8.4 Fast sorts</a></li><li><a href="../lessons/stacks-and-queues.html" data-lesson="8.5">8.5 Stacks and queues</a></li><li><a href="../lessons/linked-lists.html" data-lesson="8.6">8.6 Linked lists</a></li><li><a href="../lessons/hash-tables.html" data-lesson="8.7">8.7 Hash tables</a></li><li><a href="../lessons/recursion-in-depth.html" data-lesson="8.8">8.8 Recursion in depth and backtracking</a></li><li><a href="../lessons/trees.html" data-lesson="8.9">8.9 Trees</a></li><li><a href="../lessons/heaps-and-priority-queues.html" data-lesson="8.10">8.10 Heaps and priority queues</a></li><li><a href="../lessons/graphs.html" data-lesson="8.11">8.11 Graphs</a></li><li><a href="../lessons/shortest-paths.html" data-lesson="8.12">8.12 Shortest paths</a></li><li><a href="../lessons/dynamic-programming.html" data-lesson="8.13" aria-current=page>8.13 Dynamic programming</a><ul><li><a href="#what-it-is-and-when-to-use-it">What it is and when to use it</a></li><li><a href="#the-syntax">The syntax</a></li><li><a href="#see-it-happen">See it happen</a></li><li><a href="#examples">Examples</a></li><li><a href="#common-mistakes">Common mistakes</a></li><li><a href="#exercises">Exercises</a></li><li><a href="#quiz">Quiz</a></li></ul></li></ul></details><details class="group" data-group="module-9"><summary>9. Data, charts, machine learning and language<span class="tally"></span></summary><ul><li><a href="../lessons/numpy-arrays.html" data-lesson="9.1">9.1 NumPy arrays</a></li><li><a href="../lessons/selecting-from-arrays.html" data-lesson="9.2">9.2 Selecting from arrays</a></li><li><a href="../lessons/array-maths-and-broadcasting.html" data-lesson="9.3">9.3 Array maths and broadcasting</a></li><li><a href="../lessons/series-and-dataframes.html" data-lesson="9.4">9.4 Series and DataFrames</a></li><li><a href="../lessons/loading-and-selecting-data.html" data-lesson="9.5">9.5 Loading and selecting data</a></li><li><a href="../lessons/cleaning-data.html" data-lesson="9.6">9.6 Cleaning data</a></li><li><a href="../lessons/grouping-and-summarising.html" data-lesson="9.7">9.7 Grouping and summarising</a></li><li><a href="../lessons/joining-and-reshaping.html" data-lesson="9.8">9.8 Joining and reshaping</a></li><li><a href="../lessons/dates-in-pandas.html" data-lesson="9.9">9.9 Dates in pandas</a></li><li><a href="../lessons/charts-with-matplotlib.html" data-lesson="9.10">9.10 Charts with Matplotlib</a></li><li><a href="../lessons/charts-that-explain.html" data-lesson="9.11">9.11 Charts that explain</a></li><li><a href="../lessons/statistics-for-data-work.html" data-lesson="9.12">9.12 Statistics for data work</a></li><li><a href="../lessons/machine-learning-predicting-numbers.html" data-lesson="9.13">9.13 Machine learning: predicting numbers</a></li><li><a href="../lessons/machine-learning-predicting-categories.html" data-lesson="9.14">9.14 Machine learning: predicting categories</a></li><li><a href="../lessons/machine-learning-a-full-workflow.html" data-lesson="9.15">9.15 Machine learning: a full workflow</a></li><li><a href="../lessons/working-with-language.html" data-lesson="9.16">9.16 Working with language</a></li></ul></details><details class="group" data-group="module-10"><summary>10. Web development<span class="tally"></span></summary><ul><li><a href="../lessons/how-the-web-works.html" data-lesson="10.1">10.1 How the web works</a></li><li><a href="../lessons/flask-your-first-app.html" data-lesson="10.2">10.2 Flask: your first app</a></li><li><a href="../lessons/flask-templates-and-forms.html" data-lesson="10.3">10.3 Flask: templates and forms</a></li><li><a href="../lessons/flask-storing-data.html" data-lesson="10.4">10.4 Flask: storing data</a></li><li><a href="../lessons/flask-users-and-security.html" data-lesson="10.5">10.5 Flask: users and security</a></li><li><a href="../lessons/flask-structure-and-tests.html" data-lesson="10.6">10.6 Flask: structure and tests</a></li><li><a href="../lessons/fastapi-your-first-api.html" data-lesson="10.7">10.7 FastAPI: your first API</a></li><li><a href="../lessons/fastapi-validating-data.html" data-lesson="10.8">10.8 FastAPI: validating data</a></li><li><a href="../lessons/fastapi-dependencies-and-databases.html" data-lesson="10.9">10.9 FastAPI: dependencies and databases</a></li><li><a href="../lessons/fastapi-security-and-tests.html" data-lesson="10.10">10.10 FastAPI: security and tests</a></li><li><a href="../lessons/django-your-first-project.html" data-lesson="10.11">10.11 Django: your first project</a></li><li><a href="../lessons/django-models-and-admin.html" data-lesson="10.12">10.12 Django: models and admin</a></li><li><a href="../lessons/django-templates-and-forms.html" data-lesson="10.13">10.13 Django: templates and forms</a></li><li><a href="../lessons/django-users-and-tests.html" data-lesson="10.14">10.14 Django: users and tests</a></li><li><a href="../lessons/putting-a-site-online.html" data-lesson="10.15">10.15 Putting a site online</a></li></ul></details><details class="group" data-group="module-11"><summary>11. Specialist guides<span class="tally"></span></summary><ul><li><a href="../lessons/tkinter.html" data-lesson="11.1">11.1 Desktop apps with Tkinter</a></li><li><a href="../lessons/pygame.html" data-lesson="11.2">11.2 Games with Pygame</a></li><li><a href="../lessons/kivy.html" data-lesson="11.3">11.3 Touch and mobile apps with Kivy</a></li><li><a href="../lessons/office-files-and-email.html" data-lesson="11.4">11.4 Office files and email</a></li><li><a href="../lessons/images.html" data-lesson="11.5">11.5 Working with images</a></li><li><a href="../lessons/sockets.html" data-lesson="11.6">11.6 Network programming with sockets</a></li><li><a href="../lessons/scipy-and-sympy.html" data-lesson="11.7">11.7 Science maths with SciPy and SymPy</a></li><li><a href="../lessons/simulation.html" data-lesson="11.8">11.8 Simulation and complex systems</a></li><li><a href="../lessons/sound-and-signals.html" data-lesson="11.9">11.9 Sound and signals</a></li><li><a href="../lessons/maps.html" data-lesson="11.10">11.10 Maps and geographic data</a></li><li><a href="../lessons/biology.html" data-lesson="11.11">11.11 Biology with Biopython</a></li><li><a href="../lessons/gpu-computing.html" data-lesson="11.12">11.12 GPU computing with PyOpenCL</a></li><li><a href="../lessons/pyramid-and-tornado.html" data-lesson="11.13">11.13 Other web frameworks: Pyramid and Tornado</a></li></ul></details><details class="group" data-group="module-12"><summary>12. Projects<span class="tally"></span></summary><ul><li><a href="../lessons/number-guessing-game.html" data-lesson="12.1">12.1 Number guessing game</a></li><li><a href="../lessons/tip-and-bill-splitter.html" data-lesson="12.2">12.2 Tip and bill splitter</a></li><li><a href="../lessons/hangman.html" data-lesson="12.3">12.3 Hangman</a></li><li><a href="../lessons/quiz-game.html" data-lesson="12.4">12.4 Quiz game</a></li><li><a href="../lessons/secret-messages.html" data-lesson="12.5">12.5 Secret messages</a></li><li><a href="../lessons/expense-tracker.html" data-lesson="12.6">12.6 Expense tracker</a></li><li><a href="../lessons/to-do-command-line.html" data-lesson="12.7">12.7 To-do list for the command line</a></li><li><a href="../lessons/text-adventure.html" data-lesson="12.8">12.8 Text adventure</a></li><li><a href="../lessons/contact-book.html" data-lesson="12.9">12.9 Contact book with a database</a></li><li><a href="../lessons/log-analyser.html" data-lesson="12.10">12.10 Log file analyser</a></li><li><a href="../lessons/unbeatable-tic-tac-toe.html" data-lesson="12.11">12.11 Unbeatable tic-tac-toe</a></li><li><a href="../lessons/maze-maker.html" data-lesson="12.12">12.12 Maze maker and solver</a></li><li><a href="../lessons/sales-report.html" data-lesson="12.13">12.13 Sales data report</a></li><li><a href="../lessons/spam-filter.html" data-lesson="12.14">12.14 Spam filter</a></li><li><a href="../lessons/small-language.html" data-lesson="12.15">12.15 A small programming language</a></li><li><a href="../lessons/static-site-generator.html" data-lesson="12.16">12.16 Static site generator</a></li><li><a href="../lessons/blog-with-flask.html" data-lesson="12.17">12.17 A blog with Flask</a></li><li><a href="../lessons/task-api-with-fastapi.html" data-lesson="12.18">12.18 A task API with FastAPI</a></li><li><a href="../lessons/library-with-django.html" data-lesson="12.19">12.19 Library catalogue with Django</a></li></ul></details><details class="group" data-group="how-to"><summary>How do I…<span class="tally"></span></summary><ul><li><a href="../how-to/average-per-group.html">calculate an average per group?</a></li><li><a href="../how-to/calculate-days-between-two-dates.html">calculate the days between two dates?</a></li><li><a href="../how-to/check-if-a-file-exists.html">check if a file exists?</a></li><li><a href="../how-to/check-the-type-of-a-value.html">check the type of a value?</a></li><li><a href="../how-to/copy-a-list-or-dictionary.html">copy a list or dictionary?</a></li><li><a href="../how-to/copy-move-or-delete-a-file.html">copy, move or delete a file?</a></li><li><a href="../how-to/count-the-words-in-a-text.html">count the words in a text?</a></li><li><a href="../how-to/find-the-most-common-item.html">count things and find the most common one?</a></li><li><a href="../how-to/deal-with-missing-values.html">deal with missing values in a table?</a></li><li><a href="../how-to/do-several-things-at-once.html">do several slow things at the same time?</a></li><li><a href="../how-to/download-a-file.html">download a file from the web?</a></li><li><a href="../how-to/find-all-numbers-in-a-text.html">find all the numbers in a text?</a></li><li><a href="../how-to/find-the-largest-items.html">find the largest few items?</a></li><li><a href="../how-to/find-the-position-of-an-item.html">find the position of an item?</a></li><li><a href="../how-to/find-similar-words.html">find words that are nearly the same?</a></li><li><a href="../how-to/flatten-a-nested-list.html">flatten a list of lists?</a></li><li><a href="../how-to/install-a-package.html">install a package?</a></li><li><a href="../how-to/remember-results.html">keep a function from doing the same work twice?</a></li><li><a href="../how-to/read-a-setting-from-the-environment.html">keep a password or key out of my code?</a></li><li><a href="../how-to/ask-until-the-answer-is-valid.html">keep asking until the answer is valid?</a></li><li><a href="../how-to/filter-a-list.html">keep only some items of a list?</a></li><li><a href="../how-to/line-up-text-in-columns.html">line up text in columns?</a></li><li><a href="../how-to/list-all-files-in-a-folder.html">list all the files in a folder?</a></li><li><a href="../how-to/make-a-bar-chart.html">make a bar chart?</a></li><li><a href="../how-to/make-a-random-choice.html">make a random choice?</a></li><li><a href="../how-to/make-a-safe-password.html">make a safe password or a random code?</a></li><li><a href="../how-to/zip-and-unzip-files.html">make or open a zip file?</a></li><li><a href="../how-to/print-an-object-nicely.html">make print show something useful for my object?</a></li><li><a href="../how-to/measure-how-long-something-takes.html">measure how long something takes?</a></li><li><a href="../how-to/merge-two-dictionaries.html">merge two dictionaries?</a></li><li><a href="../how-to/print-without-a-new-line.html">print without starting a new line?</a></li><li><a href="../how-to/read-a-csv-file.html">read a CSV file?</a></li><li><a href="../how-to/read-a-file.html">read a text file?</a></li><li><a href="../how-to/read-an-excel-file.html">read an Excel file?</a></li><li><a href="../how-to/read-and-write-json.html">read and write JSON?</a></li><li><a href="../how-to/remove-an-item-from-a-list.html">remove an item from a list or a dictionary?</a></li><li><a href="../how-to/remove-duplicates-from-a-list.html">remove duplicates from a list?</a></li><li><a href="../how-to/rename-many-files.html">rename many files at once?</a></li><li><a href="../how-to/repeat-something-n-times.html">repeat something a number of times?</a></li><li><a href="../how-to/replace-text-in-a-file.html">replace text in a file?</a></li><li><a href="../how-to/reverse-a-list-or-text.html">reverse a list or a text?</a></li><li><a href="../how-to/round-a-number.html">round a number?</a></li><li><a href="../how-to/run-a-python-file.html">run a Python file?</a></li><li><a href="../how-to/save-objects-to-a-file.html">save my own objects to a file?</a></li><li><a href="../how-to/send-an-email.html">send an email?</a></li><li><a href="../how-to/send-data-to-an-api.html">send data to an API?</a></li><li><a href="../how-to/share-a-folder-on-your-network.html">share a folder on my network?</a></li><li><a href="../how-to/show-the-date-and-time.html">show today&#x27;s date and the time?</a></li><li><a href="../how-to/sort-a-dictionary-by-value.html">sort a dictionary by its values?</a></li><li><a href="../how-to/sort-a-list-of-dictionaries.html">sort a list of dictionaries?</a></li><li><a href="../how-to/sort-a-list-of-objects.html">sort a list of my own objects?</a></li><li><a href="../how-to/sort-a-list.html">sort a list?</a></li><li><a href="../how-to/split-a-list-into-chunks.html">split a list into chunks?</a></li><li><a href="../how-to/split-a-text-at-several-signs.html">split a text at several different signs?</a></li><li><a href="../how-to/run-another-program.html">start another program from Python?</a></li><li><a href="../how-to/stop-a-program.html">stop a program early?</a></li><li><a href="../how-to/swap-two-variables.html">swap two variables?</a></li><li><a href="../how-to/join-a-list-into-text.html">turn a list into text?</a></li><li><a href="../how-to/turn-text-into-a-number.html">turn text into a number?</a></li><li><a href="../how-to/write-to-a-file.html">write to a file?</a></li></ul></details><details class="group" data-group="syntax"><summary>Syntax reference<span class="tally"></span></summary><ul><li><a href="../syntax/values-and-operators.html">Values and operators</a></li><li><a href="../syntax/strings.html">Strings</a></li><li><a href="../syntax/control-flow.html">Control flow</a></li><li><a href="../syntax/functions.html">Functions</a></li><li><a href="../syntax/collections.html">Lists, tuples, dictionaries and sets</a></li><li><a href="../syntax/files-and-errors.html">Files and errors</a></li><li><a href="../syntax/classes.html">Classes</a></li><li><a href="../syntax/advanced-features.html">Advanced features</a></li></ul></details><a class="single" href="../progress.html">Your progress</a></nav>
+<main id="main" class="lesson">
+<h1>Dynamic programming</h1>
+<p class="lead">Solve each small part once, write down the answer, and build up the large one.</p>
+<p class="facts">Lesson 8.13, in Algorithms and data structures.
+ You should already know recursion (lesson 8.8) and caching (lesson 6.6).
+</p>
+<h2 id="what-it-is-and-when-to-use-it">What it is and when to use it</h2>
+<p>In how many ways can you climb 30 stairs, one or two at a time? You can work it out with recursion. But then you calculate the answer for 5 stairs thousands of times, because every route comes past there.</p>
+<p><strong>Dynamic programming</strong> has a fancy name, and a simple idea: if the same small questions come back again and again, write down the answers. There are two ways:</p>
+<ul><li><strong>From the top down</strong>: ordinary recursion, with a memory. In Python, that’s often just <code class="short">@cache</code>.</li><li><strong>From the bottom up</strong>: fill in a table, beginning with the smallest question.</li></ul>
+<p>You can use it when a problem has two properties. The large answer can be made out of smaller answers. And the small questions overlap. Many problems of the kind “the cheapest”, “the longest” or “in how many ways” are like that: comparing texts, planning, packing, giving change.</p>
+<p>The hard part isn’t the code. It’s finding the right small question.</p>
+<h2 id="the-syntax">The syntax</h2>
+<h3 id="top-down">Top down</h3>
+<div class="syntax"><pre class="show"><code>from functools import cache
+
+@cache
+def ways(stairs):
+    if stairs &lt;= 1:
+        return 1
+    return ways(stairs - 1) + ways(stairs - 2)</code></pre><dl><div><dt><code>@cache</code></dt><dd>Remembers each answer. That turns <code class="short">O(2ⁿ)</code> into <code class="short">O(n)</code>.</dd></div><div><dt><code>if stairs &lt;= 1:</code></dt><dd>The smallest questions, whose answers you know.</dd></div><div><dt><code>ways(stairs - 1) + ways(stairs - 2)</code></dt><dd>The last step was one stair, or two.</dd></div></dl></div>
+<h3 id="bottom-up">Bottom up</h3>
+<div class="syntax"><pre class="show"><code>def ways(stairs):
+    table = [1, 1]
+    for n in range(2, stairs + 1):
+        table.append(table[n - 1] + table[n - 2])
+    return table[stairs]</code></pre><dl><div><dt><code>table = [1, 1]</code></dt><dd>The answers for 0 and 1 stairs.</dd></div><div><dt><code>table[n - 1] + table[n - 2]</code></dt><dd>Every new answer uses the ones that are there already.</dd></div></dl></div>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col"></th><th scope="col">top down</th><th scope="col">bottom up</th></tr></thead><tbody><tr><td>How you write it</td><td>like you think</td><td>you have to find the order</td></tr><tr><td>Deep recursion</td><td>can be a problem</td><td>no</td></tr><tr><td>Works out</td><td>only what’s needed</td><td>everything</td></tr></tbody></table></div>
+<h2 id="see-it-happen">See it happen</h2>
+<p>What’s the smallest number of coins for each amount, with coins of 1, 3 and 4?</p>
+<figure class="visual drawn"><figcaption>The table fills up</figcaption><ol class="lines"><li><code>coins = [1, 3, 4]</code></li><li><code>fewest = [0]</code></li><li><code>for amount in range(1, 8):</code></li><li><code>    options = [fewest[amount - coin] for coin in coins if coin &lt;= amount]</code></li><li><code>    fewest.append(min(options) + 1)</code></li></ol><div class="stage"></div><p class="caption" aria-live="polite"></p><div class="actions"><button type="button" class="back">Back</button><button type="button" class="next">Next step</button><span class="count"></span></div><script type="application/json">{"steps":[{"line":2,"w":268,"h":80,"shapes":[{"kind":"text","x":0,"y":14,"look":"dim","text":"fewest coins for each amount"},{"kind":"cell","x":0,"y":24,"look":"good","w":33,"h":32,"text":"0"},{"kind":"text","x":16.5,"y":71,"look":"dim","text":"0","middle":true},{"kind":"cell","x":33,"y":24,"w":33,"h":32,"text":""},{"kind":"text","x":49.5,"y":71,"look":"dim","text":"1","middle":true},{"kind":"cell","x":66,"y":24,"w":33,"h":32,"text":""},{"kind":"text","x":82.5,"y":71,"look":"dim","text":"2","middle":true},{"kind":"cell","x":99,"y":24,"w":33,"h":32,"text":""},{"kind":"text","x":115.5,"y":71,"look":"dim","text":"3","middle":true},{"kind":"cell","x":132,"y":24,"w":33,"h":32,"text":""},{"kind":"text","x":148.5,"y":71,"look":"dim","text":"4","middle":true},{"kind":"cell","x":165,"y":24,"w":33,"h":32,"text":""},{"kind":"text","x":181.5,"y":71,"look":"dim","text":"5","middle":true},{"kind":"cell","x":198,"y":24,"w":33,"h":32,"text":""},{"kind":"text","x":214.5,"y":71,"look":"dim","text":"6","middle":true},{"kind":"cell","x":231,"y":24,"w":33,"h":32,"text":""},{"kind":"text","x":247.5,"y":71,"look":"dim","text":"7","middle":true}]},{"line":5,"w":268,"h":80,"shapes":[{"kind":"text","x":0,"y":14,"look":"dim","text":"fewest coins for each amount"},{"kind":"cell","x":0,"y":24,"look":"now","w":33,"h":32,"text":"0"},{"kind":"text","x":16.5,"y":71,"look":"dim","text":"0","middle":true},{"kind":"cell","x":33,"y":24,"look":"good","w":33,"h":32,"text":"1"},{"kind":"text","x":49.5,"y":71,"look":"dim","text":"1","middle":true},{"kind":"cell","x":66,"y":24,"w":33,"h":32,"text":""},{"kind":"text","x":82.5,"y":71,"look":"dim","text":"2","middle":true},{"kind":"cell","x":99,"y":24,"w":33,"h":32,"text":""},{"kind":"text","x":115.5,"y":71,"look":"dim","text":"3","middle":true},{"kind":"cell","x":132,"y":24,"w":33,"h":32,"text":""},{"kind":"text","x":148.5,"y":71,"look":"dim","text":"4","middle":true},{"kind":"cell","x":165,"y":24,"w":33,"h":32,"text":""},{"kind":"text","x":181.5,"y":71,"look":"dim","text":"5","middle":true},{"kind":"cell","x":198,"y":24,"w":33,"h":32,"text":""},{"kind":"text","x":214.5,"y":71,"look":"dim","text":"6","middle":true},{"kind":"cell","x":231,"y":24,"w":33,"h":32,"text":""},{"kind":"text","x":247.5,"y":71,"look":"dim","text":"7","middle":true}]},{"line":5,"w":268,"h":80,"shapes":[{"kind":"text","x":0,"y":14,"look":"dim","text":"fewest coins for each amount"},{"kind":"cell","x":0,"y":24,"w":33,"h":32,"text":"0"},{"kind":"text","x":16.5,"y":71,"look":"dim","text":"0","middle":true},{"kind":"cell","x":33,"y":24,"look":"now","w":33,"h":32,"text":"1"},{"kind":"text","x":49.5,"y":71,"look":"dim","text":"1","middle":true},{"kind":"cell","x":66,"y":24,"look":"good","w":33,"h":32,"text":"2"},{"kind":"text","x":82.5,"y":71,"look":"dim","text":"2","middle":true},{"kind":"cell","x":99,"y":24,"w":33,"h":32,"text":""},{"kind":"text","x":115.5,"y":71,"look":"dim","text":"3","middle":true},{"kind":"cell","x":132,"y":24,"w":33,"h":32,"text":""},{"kind":"text","x":148.5,"y":71,"look":"dim","text":"4","middle":true},{"kind":"cell","x":165,"y":24,"w":33,"h":32,"text":""},{"kind":"text","x":181.5,"y":71,"look":"dim","text":"5","middle":true},{"kind":"cell","x":198,"y":24,"w":33,"h":32,"text":""},{"kind":"text","x":214.5,"y":71,"look":"dim","text":"6","middle":true},{"kind":"cell","x":231,"y":24,"w":33,"h":32,"text":""},{"kind":"text","x":247.5,"y":71,"look":"dim","text":"7","middle":true}]},{"line":5,"w":268,"h":80,"shapes":[{"kind":"text","x":0,"y":14,"look":"dim","text":"fewest coins for each amount"},{"kind":"cell","x":0,"y":24,"look":"now","w":33,"h":32,"text":"0"},{"kind":"text","x":16.5,"y":71,"look":"dim","text":"0","middle":true},{"kind":"cell","x":33,"y":24,"w":33,"h":32,"text":"1"},{"kind":"text","x":49.5,"y":71,"look":"dim","text":"1","middle":true},{"kind":"cell","x":66,"y":24,"look":"now","w":33,"h":32,"text":"2"},{"kind":"text","x":82.5,"y":71,"look":"dim","text":"2","middle":true},{"kind":"cell","x":99,"y":24,"look":"good","w":33,"h":32,"text":"1"},{"kind":"text","x":115.5,"y":71,"look":"dim","text":"3","middle":true},{"kind":"cell","x":132,"y":24,"w":33,"h":32,"text":""},{"kind":"text","x":148.5,"y":71,"look":"dim","text":"4","middle":true},{"kind":"cell","x":165,"y":24,"w":33,"h":32,"text":""},{"kind":"text","x":181.5,"y":71,"look":"dim","text":"5","middle":true},{"kind":"cell","x":198,"y":24,"w":33,"h":32,"text":""},{"kind":"text","x":214.5,"y":71,"look":"dim","text":"6","middle":true},{"kind":"cell","x":231,"y":24,"w":33,"h":32,"text":""},{"kind":"text","x":247.5,"y":71,"look":"dim","text":"7","middle":true}]},{"line":5,"w":268,"h":80,"shapes":[{"kind":"text","x":0,"y":14,"look":"dim","text":"fewest coins for each amount"},{"kind":"cell","x":0,"y":24,"w":33,"h":32,"text":"0"},{"kind":"text","x":16.5,"y":71,"look":"dim","text":"0","middle":true},{"kind":"cell","x":33,"y":24,"w":33,"h":32,"text":"1"},{"kind":"text","x":49.5,"y":71,"look":"dim","text":"1","middle":true},{"kind":"cell","x":66,"y":24,"look":"now","w":33,"h":32,"text":"2"},{"kind":"text","x":82.5,"y":71,"look":"dim","text":"2","middle":true},{"kind":"cell","x":99,"y":24,"look":"now","w":33,"h":32,"text":"1"},{"kind":"text","x":115.5,"y":71,"look":"dim","text":"3","middle":true},{"kind":"cell","x":132,"y":24,"w":33,"h":32,"text":"1"},{"kind":"text","x":148.5,"y":71,"look":"dim","text":"4","middle":true},{"kind":"cell","x":165,"y":24,"look":"now","w":33,"h":32,"text":"2"},{"kind":"text","x":181.5,"y":71,"look":"dim","text":"5","middle":true},{"kind":"cell","x":198,"y":24,"look":"good","w":33,"h":32,"text":"2"},{"kind":"text","x":214.5,"y":71,"look":"dim","text":"6","middle":true},{"kind":"cell","x":231,"y":24,"w":33,"h":32,"text":""},{"kind":"text","x":247.5,"y":71,"look":"dim","text":"7","middle":true}]},{"line":5,"w":268,"h":80,"shapes":[{"kind":"text","x":0,"y":14,"look":"dim","text":"fewest coins for each amount"},{"kind":"cell","x":0,"y":24,"w":33,"h":32,"text":"0"},{"kind":"text","x":16.5,"y":71,"look":"dim","text":"0","middle":true},{"kind":"cell","x":33,"y":24,"w":33,"h":32,"text":"1"},{"kind":"text","x":49.5,"y":71,"look":"dim","text":"1","middle":true},{"kind":"cell","x":66,"y":24,"w":33,"h":32,"text":"2"},{"kind":"text","x":82.5,"y":71,"look":"dim","text":"2","middle":true},{"kind":"cell","x":99,"y":24,"look":"now","w":33,"h":32,"text":"1"},{"kind":"text","x":115.5,"y":71,"look":"dim","text":"3","middle":true},{"kind":"cell","x":132,"y":24,"look":"now","w":33,"h":32,"text":"1"},{"kind":"text","x":148.5,"y":71,"look":"dim","text":"4","middle":true},{"kind":"cell","x":165,"y":24,"w":33,"h":32,"text":"2"},{"kind":"text","x":181.5,"y":71,"look":"dim","text":"5","middle":true},{"kind":"cell","x":198,"y":24,"look":"now","w":33,"h":32,"text":"2"},{"kind":"text","x":214.5,"y":71,"look":"dim","text":"6","middle":true},{"kind":"cell","x":231,"y":24,"look":"good","w":33,"h":32,"text":"2"},{"kind":"text","x":247.5,"y":71,"look":"dim","text":"7","middle":true}]}],"captions":["For an amount of 0, you need 0 coins. The numbers below the cells are the amounts.","For 1: take the coin of 1. Then 0 is left, and that costs 0 coins. Plus 1.","For 2: only the coin of 1 fits. Then 1 is left.","For 3: with a coin of 1, 2 is left (2 coins). With a coin of 3, nothing is left. That’s better.","For 6: look back 1, 3 and 4 places. The smallest there is 1, at amount 3. So 3 + 3, two coins.","For 7: 3 + 4. Always taking the largest coin works here, but for 6 it would have given 4 + 1 + 1."]}</script></figure>
+<h2 id="examples">Examples</h2>
+<h3 id="with-and-without-a-memory">With and without a memory</h3>
+<figure class="code" id="code-1" data-typed=""><figcaption>Count the calls</figcaption><div class="editor"><div class="layers"><pre aria-hidden="true"><code>from functools import cache
+
+calls = 0
+
+def ways(stairs):
+    global calls
+    calls += 1
+    return 1 if stairs &lt;= 1 else ways(stairs - 1) + ways(stairs - 2)
+
+print(ways(20), &quot;ways,&quot;, calls, &quot;calls&quot;)
+
+calls = 0
+
+@cache
+def ways(stairs):
+    global calls
+    calls += 1
+    return 1 if stairs &lt;= 1 else ways(stairs - 1) + ways(stairs - 2)
+
+print(ways(20), &quot;ways,&quot;, calls, &quot;calls&quot;)
+</code></pre><textarea rows="20" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code: Count the calls" aria-describedby="editor-help">
+from functools import cache
+
+calls = 0
+
+def ways(stairs):
+    global calls
+    calls += 1
+    return 1 if stairs &lt;= 1 else ways(stairs - 1) + ways(stairs - 2)
+
+print(ways(20), &quot;ways,&quot;, calls, &quot;calls&quot;)
+
+calls = 0
+
+@cache
+def ways(stairs):
+    global calls
+    calls += 1
+    return 1 if stairs &lt;= 1 else ways(stairs - 1) + ways(stairs - 2)
+
+print(ways(20), &quot;ways,&quot;, calls, &quot;calls&quot;)</textarea></div></div><div class="actions"><button type="button" class="run">Run</button><button type="button" class="plain reset" hidden>Undo my changes</button><span class="state" role="status"></span></div><div class="paper"><p>Output</p><pre tabindex="0" aria-label="Output">10946 ways, 21891 calls
+10946 ways, 21 calls</pre></div></figure>
+<p>One line extra. For 80 stairs, the first version would take longer than the universe has existed.</p>
+<h3 id="change-with-the-fewest-coins">Change with the fewest coins</h3>
+<figure class="code" id="code-2" data-typed=""><figcaption>And which coins are they?</figcaption><div class="editor"><div class="layers"><pre aria-hidden="true"><code>def change(coins, amount):
+    fewest = [0] + [None] * amount
+    last = [None] * (amount + 1)
+    for total in range(1, amount + 1):
+        for coin in coins:
+            if coin &lt;= total and fewest[total - coin] is not None:
+                if fewest[total] is None or fewest[total - coin] + 1 &lt; fewest[total]:
+                    fewest[total] = fewest[total - coin] + 1
+                    last[total] = coin
+    if fewest[amount] is None:
+        return None
+    result = []
+    while amount:
+        result.append(last[amount])
+        amount -= last[amount]
+    return result
+
+print(change([1, 3, 4], 6))
+print(change([1, 2, 5, 10, 20, 50], 88))
+print(change([5, 10], 3))
+</code></pre><textarea rows="20" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code: And which coins are they?" aria-describedby="editor-help">
+def change(coins, amount):
+    fewest = [0] + [None] * amount
+    last = [None] * (amount + 1)
+    for total in range(1, amount + 1):
+        for coin in coins:
+            if coin &lt;= total and fewest[total - coin] is not None:
+                if fewest[total] is None or fewest[total - coin] + 1 &lt; fewest[total]:
+                    fewest[total] = fewest[total - coin] + 1
+                    last[total] = coin
+    if fewest[amount] is None:
+        return None
+    result = []
+    while amount:
+        result.append(last[amount])
+        amount -= last[amount]
+    return result
+
+print(change([1, 3, 4], 6))
+print(change([1, 2, 5, 10, 20, 50], 88))
+print(change([5, 10], 3))</textarea></div></div><div class="actions"><button type="button" class="run">Run</button><button type="button" class="plain reset" hidden>Undo my changes</button><span class="state" role="status"></span></div><div class="paper"><p>Output</p><pre tabindex="0" aria-label="Output">[3, 3]
+[1, 2, 5, 10, 20, 50]
+None</pre></div></figure>
+<p>The table says how <em>many</em>. To know <em>which</em> ones, also store the choice you made, and walk back at the end.</p>
+<h3 id="how-much-do-two-texts-differ">How much do two texts differ?</h3>
+<figure class="code" id="code-3" data-typed=""><figcaption>The number of changes</figcaption><div class="editor"><div class="layers"><pre aria-hidden="true"><code>from functools import cache
+
+def changes(a, b):
+    &quot;&quot;&quot;How many letters do you have to add, remove or replace to get from a to b?&quot;&quot;&quot;
+    @cache
+    def solve(i, j):
+        if i == len(a) or j == len(b):
+            return (len(a) - i) + (len(b) - j)
+        if a[i] == b[j]:
+            return solve(i + 1, j + 1)
+        return 1 + min(solve(i + 1, j), solve(i, j + 1), solve(i + 1, j + 1))
+    return solve(0, 0)
+
+print(changes(&quot;cake&quot;, &quot;lake&quot;), changes(&quot;tea&quot;, &quot;teapot&quot;), changes(&quot;sunday&quot;, &quot;saturday&quot;))
+
+words = [&quot;coffee&quot;, &quot;cookie&quot;, &quot;toffee&quot;, &quot;copy&quot;]
+typed = &quot;cofee&quot;
+print(&quot;Did you mean&quot;, min(words, key=lambda word: changes(typed, word)) + &quot;?&quot;)
+</code></pre><textarea rows="18" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code: The number of changes" aria-describedby="editor-help">
+from functools import cache
+
+def changes(a, b):
+    &quot;&quot;&quot;How many letters do you have to add, remove or replace to get from a to b?&quot;&quot;&quot;
+    @cache
+    def solve(i, j):
+        if i == len(a) or j == len(b):
+            return (len(a) - i) + (len(b) - j)
+        if a[i] == b[j]:
+            return solve(i + 1, j + 1)
+        return 1 + min(solve(i + 1, j), solve(i, j + 1), solve(i + 1, j + 1))
+    return solve(0, 0)
+
+print(changes(&quot;cake&quot;, &quot;lake&quot;), changes(&quot;tea&quot;, &quot;teapot&quot;), changes(&quot;sunday&quot;, &quot;saturday&quot;))
+
+words = [&quot;coffee&quot;, &quot;cookie&quot;, &quot;toffee&quot;, &quot;copy&quot;]
+typed = &quot;cofee&quot;
+print(&quot;Did you mean&quot;, min(words, key=lambda word: changes(typed, word)) + &quot;?&quot;)</textarea></div></div><div class="actions"><button type="button" class="run">Run</button><button type="button" class="plain reset" hidden>Undo my changes</button><span class="state" role="status"></span></div><div class="paper"><p>Output</p><pre tabindex="0" aria-label="Output">1 3 3
+Did you mean coffee?</pre></div></figure>
+<p>The small question here is: “how many changes for the rest of <code class="short">a</code> from <code class="short">i</code>, and the rest of <code class="short">b</code> from <code class="short">j</code>?” Spelling checkers use this, and so does Python itself, for “Did you mean ...?”.</p>
+<h3 id="a-realistic-one-what-do-you-pack">A realistic one: what do you pack?</h3>
+<figure class="code" id="code-4" data-typed=""><figcaption>The most value that fits</figcaption><div class="editor"><div class="layers"><pre aria-hidden="true"><code>def pack(items, limit):
+    &quot;&quot;&quot;items = {name: (weight, value)}. Returns (value, names).&quot;&quot;&quot;
+    best = [(0, ())] * (limit + 1)               # best[w]: the best for weight w
+    for name, (weight, value) in items.items():
+        for room in range(limit, weight - 1, -1):   # from large to small: each item only once
+            old_value, names = best[room - weight]
+            if old_value + value &gt; best[room][0]:
+                best[room] = (old_value + value, (*names, name))
+    return best[limit]
+
+gear = {&quot;tent&quot;: (6, 30), &quot;stove&quot;: (3, 14), &quot;books&quot;: (4, 16), &quot;camera&quot;: (2, 9), &quot;food&quot;: (5, 25)}
+for limit in [5, 10, 14]:
+    value, names = pack(gear, limit)
+    print(f&quot;{limit:&gt;2} kg: value {value}, {&#x27;, &#x27;.join(names)}&quot;)
+</code></pre><textarea rows="14" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code: The most value that fits" aria-describedby="editor-help">
+def pack(items, limit):
+    &quot;&quot;&quot;items = {name: (weight, value)}. Returns (value, names).&quot;&quot;&quot;
+    best = [(0, ())] * (limit + 1)               # best[w]: the best for weight w
+    for name, (weight, value) in items.items():
+        for room in range(limit, weight - 1, -1):   # from large to small: each item only once
+            old_value, names = best[room - weight]
+            if old_value + value &gt; best[room][0]:
+                best[room] = (old_value + value, (*names, name))
+    return best[limit]
+
+gear = {&quot;tent&quot;: (6, 30), &quot;stove&quot;: (3, 14), &quot;books&quot;: (4, 16), &quot;camera&quot;: (2, 9), &quot;food&quot;: (5, 25)}
+for limit in [5, 10, 14]:
+    value, names = pack(gear, limit)
+    print(f&quot;{limit:&gt;2} kg: value {value}, {&#x27;, &#x27;.join(names)}&quot;)</textarea></div></div><div class="actions"><button type="button" class="run">Run</button><button type="button" class="plain reset" hidden>Undo my changes</button><span class="state" role="status"></span></div><div class="paper"><p>Output</p><pre tabindex="0" aria-label="Output"> 5 kg: value 25, food
+10 kg: value 48, stove, camera, food
+14 kg: value 69, tent, stove, food</pre></div></figure>
+<p>This is the famous <strong>knapsack problem</strong>. Trying all subsets, as in <a href="../lessons/recursion-in-depth.html">lesson 8.8</a>, doubles the work with each item. The table needs only <code class="short">items × limit</code> steps.</p>
+<p class="try"><strong>Try this:</strong> what happens if the inner loop goes from small to large? Try it with a limit of 12, and look at the names.</p>
+<h2 id="common-mistakes">Common mistakes</h2>
+<h3 id="a-greedy-choice">A greedy choice</h3>
+<figure class="code" id="code-5" data-typed=""><figcaption>The largest first<span class="mark wrong">Has a bug</span></figcaption><div class="editor"><div class="layers"><pre aria-hidden="true"><code>def greedy(coins, amount):
+    result = []
+    for coin in sorted(coins, reverse=True):
+        while coin &lt;= amount:
+            result.append(coin)
+            amount -= coin
+    return result
+
+print(greedy([1, 3, 4], 6))
+</code></pre><textarea rows="9" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code: The largest first" aria-describedby="editor-help">
+def greedy(coins, amount):
+    result = []
+    for coin in sorted(coins, reverse=True):
+        while coin &lt;= amount:
+            result.append(coin)
+            amount -= coin
+    return result
+
+print(greedy([1, 3, 4], 6))</textarea></div></div><div class="actions"><button type="button" class="run">Run</button><button type="button" class="plain reset" hidden>Undo my changes</button><span class="state" role="status"></span></div><div class="paper"><p>Output</p><pre tabindex="0" aria-label="Output">[4, 1, 1]</pre></div></figure>
+<p>3 + 3 is better. Taking what looks best right now is called <strong>greedy</strong>. It’s fast, and for the coins of most countries it happens to be right. For other problems it isn’t. Always check with a small example that you can work out by hand.</p>
+<h3 id="forgetting-something-in-the-question">Forgetting something in the question</h3>
+<p>If the answer also depends on how much money is left, then that has to be an argument (or a second dimension of the table) too. A cached function must not look at anything that changes outside it.</p>
+<h3 id="a-recursion-that-s-too-deep">A recursion that’s too deep</h3>
+<p><code class="short">ways(5000)</code> with <code class="short">@cache</code> gives a <code class="short">RecursionError</code>: the first call goes 5000 levels down before there’s any answer. Fill the table from the bottom up instead.</p>
+<h2 id="exercises">Exercises</h2>
+<section class="exercise" id="exercise-stairs-three" data-key="stairs-three"><h3>Exercise 1: Three at a time<span class="solved" hidden>Solved</span></h3><p>Write <code class="short">ways(stairs)</code>: in how many ways can you climb the stairs if you may take 1, 2 or 3 at a time? <code class="short">ways(3)</code> is 4: 1+1+1, 1+2, 2+1 and 3. It must also be quick for 100 stairs, and work for 5000.</p><figure class="code" data-typed=""><div class="editor"><div class="layers"><pre aria-hidden="true"><code>def ways(stairs):
+    if stairs &lt; 0:
+        return 0
+    if stairs == 0:
+        return 1
+    return ways(stairs - 1) + ways(stairs - 2) + ways(stairs - 3)
+
+print(ways(3), ways(10))
+</code></pre><textarea rows="8" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Your code: Three at a time" aria-describedby="editor-help">
+def ways(stairs):
+    if stairs &lt; 0:
+        return 0
+    if stairs == 0:
+        return 1
+    return ways(stairs - 1) + ways(stairs - 2) + ways(stairs - 3)
+
+print(ways(3), ways(10))</textarea></div></div><div class="actions"><button type="button" class="check">Check my answer</button><button type="button" class="second run">Run</button><button type="button" class="plain reset" hidden>Start again</button><span class="state" role="status"></span></div><div class="paper" hidden><p>Output</p><pre tabindex="0" aria-label="Output"></pre></div><ul class="results" aria-live="polite" hidden></ul></figure><div class="help"><button type="button" class="plain hint">Show a hint</button><ol class="hints"><li hidden>Begin with <code class="short">table = [1, 1, 2]</code>: the answers for 0, 1 and 2 stairs.</li><li hidden>Each new answer is the sum of the last three.</li></ol><details><summary>Show the solution</summary><pre class="show"><code>def ways(stairs):
+    table = [1, 1, 2]
+    while len(table) &lt;= stairs:
+        table.append(sum(table[-3:]))
+    return table[stairs]
+
+print(ways(3), ways(10))</code></pre></details></div><script type="application/json" class="tests">"# Small ones\nassert [ways(n) for n in range(6)] == [1, 1, 2, 4, 7, 13], f\"For 0 to 5 stairs I got {[ways(n) for n in range(6)]}.\"\n# Without asking the same thing again and again\nimport sys as _s\n_seen = 0\ndef _count(frame, event, arg):\n    global _seen\n    if event == \"call\" and frame.f_code.co_name == \"ways\":\n        _seen += 1\n        assert _seen \u003c 20000, \"For 25 stairs, it calls itself more than 20,000 times.\"\n_old = _s.gettrace()\n_s.settrace(_count)\ntry:\n    _got = ways(25)\nfinally:\n    _s.settrace(_old)\nassert _got == 2555757, f\"For 25 stairs I got {_got}.\"\n# Many stairs\ntry:\n    assert ways(5000) % 1000 == 529, \"The answer for 5000 stairs isn't right.\"\nexcept RecursionError:\n    raise AssertionError(\"For 5000 stairs, the recursion is too deep. Use a table.\") from None"</script></section>
+<section class="exercise" id="exercise-best-houses" data-key="best-houses"><h3>Exercise 2: Not two neighbours<span class="solved" hidden>Solved</span></h3><p>Along a street, each house pays you a different amount for a charity. You can’t ring at two houses next to each other. Write <code class="short">most(amounts)</code>, the most you can collect. For <code class="short">[3, 10, 9, 4, 8]</code> that’s 20: 3 + 9 + 8.</p><figure class="code" data-typed=""><div class="editor"><div class="layers"><pre aria-hidden="true"><code>def most(amounts):
+    return max(sum(amounts[::2]), sum(amounts[1::2]))
+
+print(most([3, 10, 9, 4, 8]))
+</code></pre><textarea rows="4" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Your code: Not two neighbours" aria-describedby="editor-help">
+def most(amounts):
+    return max(sum(amounts[::2]), sum(amounts[1::2]))
+
+print(most([3, 10, 9, 4, 8]))</textarea></div></div><div class="actions"><button type="button" class="check">Check my answer</button><button type="button" class="second run">Run</button><button type="button" class="plain reset" hidden>Start again</button><span class="state" role="status"></span></div><div class="paper" hidden><p>Output</p><pre tabindex="0" aria-label="Output"></pre></div><ul class="results" aria-live="polite" hidden></ul></figure><div class="help"><button type="button" class="plain hint">Show a hint</button><ol class="hints"><li hidden>The small question: what’s the most for the first <code class="short">n</code> houses?</li><li hidden>Either you skip house <code class="short">n</code>: the answer for <code class="short">n - 1</code>. Or you ring there: its amount plus the answer for <code class="short">n - 2</code>.</li></ol><details><summary>Show the solution</summary><pre class="show"><code>def most(amounts):
+    before, best = 0, 0
+    for amount in amounts:
+        before, best = best, max(best, before + amount)
+    return best
+
+print(most([3, 10, 9, 4, 8]))</code></pre><p>Only the last two answers are needed, so there’s no table at all, just two names.</p></details></div><script type="application/json" class="tests">"from itertools import product as _p\ndef _slow(a):\n    return max(sum(x for x, on in zip(a, c) if on) for c in _p([0, 1], repeat=len(a)) if not any(c[i] and c[i + 1] for i in range(len(a) - 1)))\n# The example\nassert most([3, 10, 9, 4, 8]) == 20, f\"I got {most([3, 10, 9, 4, 8])}.\"\n# Sometimes you skip two houses\nassert most([9, 1, 1, 9]) == 18, f\"For [9, 1, 1, 9] I got {most([9, 1, 1, 9])}.\"\n# Few houses\nassert most([]) == 0 and most([5]) == 5 and most([2, 7]) == 7\n# Many different streets\nimport random as _r\n_s = _r.Random(2)\nfor _ in range(40):\n    _a = [_s.randint(1, 20) for _ in range(_s.randint(1, 9))]\n    assert most(_a) == _slow(_a), f\"For {_a} I got {most(_a)}, and it should be {_slow(_a)}.\"\n# A long street\nassert most([1] * 5000) == 2500"</script></section>
+<section class="exercise" id="exercise-grid-paths" data-key="grid-paths"><h3>Exercise 3: Through the grid<span class="solved" hidden>Solved</span></h3><p>You walk from the top left to the bottom right, and only go right or down. Write <code class="short">cheapest(grid)</code>. Each cell has a cost, and you pay for every cell you’re on, also the first and the last.</p><figure class="code" data-typed=""><div class="editor"><div class="layers"><pre aria-hidden="true"><code>def cheapest(grid):
+    return sum(grid[0]) + sum(row[-1] for row in grid[1:])
+
+print(cheapest([[1, 3, 1], [1, 5, 1], [4, 2, 1]]))
+</code></pre><textarea rows="4" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Your code: Through the grid" aria-describedby="editor-help">
+def cheapest(grid):
+    return sum(grid[0]) + sum(row[-1] for row in grid[1:])
+
+print(cheapest([[1, 3, 1], [1, 5, 1], [4, 2, 1]]))</textarea></div></div><div class="actions"><button type="button" class="check">Check my answer</button><button type="button" class="second run">Run</button><button type="button" class="plain reset" hidden>Start again</button><span class="state" role="status"></span></div><div class="paper" hidden><p>Output</p><pre tabindex="0" aria-label="Output"></pre></div><ul class="results" aria-live="polite" hidden></ul></figure><div class="help"><button type="button" class="plain hint">Show a hint</button><ol class="hints"><li hidden>The small question: what’s the cheapest way to get to <strong>this</strong> cell?</li><li hidden>You come from above or from the left. So it’s this cell plus the cheaper of those two.</li></ol><details><summary>Show the solution</summary><pre class="show"><code>def cheapest(grid):
+    best = []
+    for r, line in enumerate(grid):
+        row = []
+        for c, cost in enumerate(line):
+            options = []
+            if r &gt; 0:
+                options.append(best[c])
+            if c &gt; 0:
+                options.append(row[c - 1])
+            row.append(cost + min(options, default=0))
+        best = row
+    return best[-1]
+
+print(cheapest([[1, 3, 1], [1, 5, 1], [4, 2, 1]]))</code></pre></details></div><script type="application/json" class="tests">"# Around the 5\nassert cheapest([[1, 3, 1], [1, 5, 1], [4, 2, 1]]) == 7, f\"I got {cheapest([[1, 3, 1], [1, 5, 1], [4, 2, 1]])}.\"\n# One row, one column, one cell\nassert cheapest([[1, 2, 3]]) == 6 and cheapest([[1], [2]]) == 3 and cheapest([[4]]) == 4\n# Always taking the cheaper neighbour isn't good enough\nassert cheapest([[1, 2, 9], [3, 9, 9], [1, 1, 1]]) == 7, f\"For [[1, 2, 9], [3, 9, 9], [1, 1, 1]] I got {cheapest([[1, 2, 9], [3, 9, 9], [1, 1, 1]])}, and it's 7.\"\n# The grid stays the same\n_g = [[1, 2], [3, 4]]\ncheapest(_g)\nassert _g == [[1, 2], [3, 4]], \"The grid of the caller changed.\"\n# A large one\nassert cheapest([[1] * 120 for _ in range(120)]) == 239"</script></section>
+<h2 id="quiz">Quiz</h2>
+<div class="quiz"><ol><li class="question"><p>When does dynamic programming help?</p><ul class="answers"><li><button type="button" class="answer">For every recursive function</button><p class="why" hidden>For merge sort it doesn’t: the halves are all different.</p></li><li><button type="button" class="answer" data-right>When the same small questions come back many times</button><p class="why" hidden>Then you only have to answer each one once.</p></li><li><button type="button" class="answer">When there’s a lot of data</button><p class="why" hidden>That’s not enough.</p></li></ul></li><li class="question"><p>What does <code class="short">@cache</code> do for a slow recursive function with overlapping questions?</p><ul class="answers"><li><button type="button" class="answer">It makes each call faster</button><p class="why" hidden>Each call takes just as long.</p></li><li><button type="button" class="answer" data-right>It makes sure that each question is answered only once</button><p class="why" hidden>Often that’s the difference between years and milliseconds.</p></li><li><button type="button" class="answer">It turns it into a loop</button><p class="why" hidden>The recursion stays, and so does its depth.</p></li></ul></li><li class="question"><p>A greedy method takes the best-looking choice at each step. Is the result always the best?</p><ul class="answers"><li><button type="button" class="answer">Yes, that’s why it’s called the best choice</button><p class="why" hidden>Try it with coins of 1, 3 and 4, and an amount of 6.</p></li><li><button type="button" class="answer" data-right>No, only for some problems</button><p class="why" hidden>So check it with small examples first.</p></li><li><button type="button" class="answer">Only if you sort first</button><p class="why" hidden>Sorting doesn’t solve it.</p></li></ul></li></ol><p class="score" role="status"></p></div>
+<h2 id="related">Related pages</h2><ul class="entry">
+<li><a href="../lessons/recursion-a-first-look.html">Recursion, a first look</a><span>Functions that call themselves, when that’s a good idea, and how they know when to stop.</span></li>
+<li><a href="../lessons/decorators-with-arguments-and-functools.html">Decorators with arguments, and functools</a><span>Decorators with settings, a memory for results, and other tools for functions.</span></li>
+<li><a href="../lessons/big-o.html">Big O</a><span>Predict how much slower a program gets when there’s more data.</span></li>
+<li><a href="../lessons/recursion-in-depth.html">Recursion in depth and backtracking</a><span>Try something, and if it doesn’t work out, take it back and try the next.</span></li>
+<li><a href="../lessons/shortest-paths.html">Shortest paths</a><span>Find the quickest route when not every road is equally long.</span></li>
+</ul>
+<h2 id="sources">Sources</h2><p>The explanations, examples and exercises here were written for this site. These are the books and pages they draw on, and all are free to read online.</p><ul>
+<li><a href="https://inventwithpython.com/recursion/chapter7.html">The Recursive Book of Recursion</a> by Al Sweigart: chapter 7, Memoization and Dynamic Programming</li>
+<li><a href="https://runestone.academy/ns/books/published/pythonds3/Recursion/DynamicProgramming.html">Problem Solving with Algorithms and Data Structures using Python</a> by Brad Miller and David Ranum: chapter 4.12, Dynamic Programming</li>
+</ul>
+<div class="ending"><p id="finished" role="status"></p><button type="button" id="finish">Mark this lesson as finished</button>
+<nav class="pager" aria-label="Lessons"><a href="../lessons/shortest-paths.html">Previous: Shortest paths</a><a href="../lessons/numpy-arrays.html">Next: NumPy arrays</a></nav></div>
+</main>
+</div>
+<p id="editor-help" hidden>Press Control and Enter to run. To leave the code box, press Escape and then Tab.</p>
+<dialog id="search" aria-label="Search">
+<form><label for="search-field">Search the site<input id="search-field" type="search" autocomplete="off"></label><button type="button" class="plain" id="search-close">Close</button></form>
+<p id="search-note" role="status"></p><ul id="search-results"></ul>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raising exceptions | LearnFromRiyan</title>
+<meta name="description" content="Stop with a clear message when a function gets something it can&#x27;t work with.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%230b6238'/%3E%3Cpath d='M9 8h14M9 16h14M9 24h9' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fontsource/marcellus@5.3.1/files/marcellus-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>@view-transition { navigation: auto; }</style>
+<script>(function (page) {
+  function saved(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+  function prefers(what) { return matchMedia("(prefers-" + what + ")").matches; }
+  var themes = { emerald: "dark", gold: "dark", frost: "light" }, look = saved("pylearner-theme");
+  look = { dark: "emerald", light: "frost" }[look] || look;
+  if (!themes.hasOwnProperty(look)) look = prefers("color-scheme: dark") ? "emerald" : "frost";
+  page.look = look; page.theme = themes[look];
+  if (saved("pylearner-menu") === "closed") page.menu = "closed";
+  try {
+    var seen = +localStorage.getItem("pylearner-seen");
+    localStorage.setItem("pylearner-seen", Date.now());
+    if (Date.now() - seen > 1800000 && !prefers("reduced-motion: reduce")) page.splash = "on";
+  } catch (e) { /* without a memory it would play on every page */ }
+})(document.documentElement.dataset);</script>
+<link rel="stylesheet" href="../style.css">
+<script src="../app.js" defer></script><script src="../python.js" defer></script><script src="../code.js" defer></script><script src="../motion.js" defer></script>
+</head>
+<body data-root="../" data-kind="lesson" data-key="4.2" data-url="lessons/raising-exceptions.html" data-exercises="3" data-questions="3" data-word="lesson">
+<a class="skip" href="#main">Skip to the page</a>
+<div class="splash" aria-hidden="true"><div class="half"><b><span>LearnFromRiyan</span><i style="--n:0;top:0.0%"></i><i style="--n:1;top:16.6%"></i><i style="--n:2;top:33.2%"></i></b></div><div class="half"><b><span>LearnFromRiyan</span><i style="--n:3;top:49.8%"></i><i style="--n:4;top:66.4%"></i><i style="--n:5;top:83.0%"></i></b></div></div>
+<div class="glow" aria-hidden="true"><i></i><i></i><i></i></div>
+<header class="top">
+<button type="button" id="menu" aria-expanded="false" aria-controls="side"><span class="bars" aria-hidden="true"></span><span class="word">Menu</span></button>
+<a class="brand" href="../index.html">LearnFromRiyan</a>
+<button type="button" class="open-search">Search</button>
+<div class="themes"><button type="button" id="theme" aria-expanded="false" aria-controls="theme-list">Theme</button>
+<div id="theme-list" role="group" aria-label="Theme" hidden><button type="button" data-look="emerald" aria-pressed="false"><i class="swatch" aria-hidden="true"></i>Emerald</button><button type="button" data-look="gold" aria-pressed="false"><i class="swatch" aria-hidden="true"></i>Black and gold</button><button type="button" data-look="frost" aria-pressed="false"><i class="swatch" aria-hidden="true"></i>Frosted glass</button></div></div>
+</header>
+<div class="shell">
+<nav id="side" aria-label="Course"><details class="group" data-group="module-1"><summary>1. Basics<span class="tally"></span></summary><ul><li><a href="../lessons/setting-up-and-running-python.html" data-lesson="1.1">1.1 Setting up and running Python</a></li><li><a href="../lessons/your-first-program.html" data-lesson="1.2">1.2 Your first program</a></li><li><a href="../lessons/reading-error-messages.html" data-lesson="1.3">1.3 Reading error messages</a></li><li><a href="../lessons/variables.html" data-lesson="1.4">1.4 Variables</a></li><li><a href="../lessons/numbers-and-arithmetic.html" data-lesson="1.5">1.5 Numbers and arithmetic</a></li><li><a href="../lessons/strings.html" data-lesson="1.6">1.6 Strings</a></li><li><a href="../lessons/indexing-and-slicing.html" data-lesson="1.7">1.7 Indexing and slicing</a></li><li><a href="../lessons/string-methods.html" data-lesson="1.8">1.8 String methods</a></li><li><a href="../lessons/f-strings.html" data-lesson="1.9">1.9 Formatting with f-strings</a></li><li><a href="../lessons/input-and-converting-types.html" data-lesson="1.10">1.10 Input and converting types</a></li><li><a href="../lessons/true-false-and-comparisons.html" data-lesson="1.11">1.11 True, False and comparisons</a></li></ul></details><details class="group" data-group="module-2"><summary>2. Control flow and functions<span class="tally"></span></summary><ul><li><a href="../lessons/making-decisions-with-if.html" data-lesson="2.1">2.1 Making decisions with if</a></li><li><a href="../lessons/repeating-with-while.html" data-lesson="2.2">2.2 Repeating with while</a></li><li><a href="../lessons/repeating-with-for.html" data-lesson="2.3">2.3 Repeating with for</a></li><li><a href="../lessons/controlling-loops.html" data-lesson="2.4">2.4 Controlling loops</a></li><li><a href="../lessons/choosing-with-match.html" data-lesson="2.5">2.5 Choosing with match</a></li><li><a href="../lessons/using-ready-made-code.html" data-lesson="2.6">2.6 Using ready-made code</a></li><li><a href="../lessons/writing-functions.html" data-lesson="2.7">2.7 Writing functions</a></li><li><a href="../lessons/return-values.html" data-lesson="2.8">2.8 Return values</a></li><li><a href="../lessons/default-and-keyword-arguments.html" data-lesson="2.9">2.9 Default and keyword arguments</a></li><li><a href="../lessons/scope-and-the-call-stack.html" data-lesson="2.10">2.10 Scope and the call stack</a></li><li><a href="../lessons/breaking-a-problem-into-functions.html" data-lesson="2.11">2.11 Breaking a problem into functions</a></li><li><a href="../lessons/recursion-a-first-look.html" data-lesson="2.12">2.12 Recursion, a first look</a></li></ul></details><details class="group" data-group="module-3"><summary>3. Data structures and comprehensions<span class="tally"></span></summary><ul><li><a href="../lessons/lists.html" data-lesson="3.1">3.1 Lists</a></li><li><a href="../lessons/list-methods.html" data-lesson="3.2">3.2 List methods</a></li><li><a href="../lessons/looping-over-collections.html" data-lesson="3.3">3.3 Looping over collections</a></li><li><a href="../lessons/tuples-and-unpacking.html" data-lesson="3.4">3.4 Tuples and unpacking</a></li><li><a href="../lessons/dictionaries.html" data-lesson="3.5">3.5 Dictionaries</a></li><li><a href="../lessons/references-and-copying.html" data-lesson="3.6">3.6 References and copying</a></li><li><a href="../lessons/sets.html" data-lesson="3.7">3.7 Sets</a></li><li><a href="../lessons/nested-data.html" data-lesson="3.8">3.8 Nested data</a></li><li><a href="../lessons/comprehensions.html" data-lesson="3.9">3.9 Comprehensions</a></li><li><a href="../lessons/functions-as-values.html" data-lesson="3.10">3.10 Functions as values</a></li><li><a href="../lessons/flexible-arguments.html" data-lesson="3.11">3.11 Flexible arguments</a></li><li><a href="../lessons/matching-the-shape-of-data.html" data-lesson="3.12">3.12 Matching the shape of data</a></li></ul></details><details class="group" data-group="module-4" open><summary>4. Files, errors, modules and packages<span class="tally"></span></summary><ul><li><a href="../lessons/handling-exceptions.html" data-lesson="4.1">4.1 Handling exceptions</a></li><li><a href="../lessons/raising-exceptions.html" data-lesson="4.2" aria-current=page>4.2 Raising exceptions</a><ul><li><a href="#what-it-is-and-when-to-use-it">What it is and when to use it</a></li><li><a href="#the-syntax">The syntax</a></li><li><a href="#examples">Examples</a></li><li><a href="#common-mistakes">Common mistakes</a></li><li><a href="#exercises">Exercises</a></li><li><a href="#quiz">Quiz</a></li></ul></li><li><a href="../lessons/reading-and-writing-text-files.html" data-lesson="4.3">4.3 Reading and writing text files</a></li><li><a href="../lessons/paths-and-folders.html" data-lesson="4.4">4.4 Paths and folders</a></li><li><a href="../lessons/text-unicode-and-bytes.html" data-lesson="4.5">4.5 Text, Unicode and bytes</a></li><li><a href="../lessons/csv-files.html" data-lesson="4.6">4.6 CSV files</a></li><li><a href="../lessons/json-data.html" data-lesson="4.7">4.7 JSON data</a></li><li><a href="../lessons/writing-your-own-modules.html" data-lesson="4.8">4.8 Writing your own modules</a></li><li><a href="../lessons/packages.html" data-lesson="4.9">4.9 Packages</a></li><li><a href="../lessons/virtual-environments.html" data-lesson="4.10">4.10 Virtual environments and installing packages</a></li><li><a href="../lessons/laying-out-a-project.html" data-lesson="4.11">4.11 Laying out a project</a></li><li><a href="../lessons/command-line-programs.html" data-lesson="4.12">4.12 Command-line programs</a></li></ul></details><details class="group" data-group="module-5"><summary>5. Object-oriented Python<span class="tally"></span></summary><ul><li><a href="../lessons/classes-and-objects.html" data-lesson="5.1">5.1 Classes and objects</a></li><li><a href="../lessons/methods-and-attributes.html" data-lesson="5.2">5.2 Methods and attributes</a></li><li><a href="../lessons/printing-and-comparing-objects.html" data-lesson="5.3">5.3 Printing and comparing objects</a></li><li><a href="../lessons/properties.html" data-lesson="5.4">5.4 Properties</a></li><li><a href="../lessons/class-methods-and-static-methods.html" data-lesson="5.5">5.5 Class methods and static methods</a></li><li><a href="../lessons/inheritance.html" data-lesson="5.6">5.6 Inheritance</a></li><li><a href="../lessons/composition.html" data-lesson="5.7">5.7 Composition</a></li><li><a href="../lessons/making-objects-feel-built-in.html" data-lesson="5.8">5.8 Making objects feel built in</a></li><li><a href="../lessons/type-hints-the-basics.html" data-lesson="5.9">5.9 Type hints, the basics</a></li><li><a href="../lessons/data-classes.html" data-lesson="5.10">5.10 Data classes</a></li><li><a href="../lessons/enumerations.html" data-lesson="5.11">5.11 Enumerations</a></li><li><a href="../lessons/your-own-exceptions.html" data-lesson="5.12">5.12 Your own exceptions</a></li><li><a href="../lessons/interfaces.html" data-lesson="5.13">5.13 Interfaces</a></li></ul></details><details class="group" data-group="module-6"><summary>6. Advanced Python<span class="tally"></span></summary><ul><li><a href="../lessons/iterators.html" data-lesson="6.1">6.1 Iterators</a></li><li><a href="../lessons/generators.html" data-lesson="6.2">6.2 Generators</a></li><li><a href="../lessons/generator-expressions-and-itertools.html" data-lesson="6.3">6.3 Generator expressions and itertools</a></li><li><a href="../lessons/closures.html" data-lesson="6.4">6.4 Closures</a></li><li><a href="../lessons/decorators.html" data-lesson="6.5">6.5 Decorators</a></li><li><a href="../lessons/decorators-with-arguments-and-functools.html" data-lesson="6.6">6.6 Decorators with arguments, and functools</a></li><li><a href="../lessons/context-managers.html" data-lesson="6.7">6.7 Context managers</a></li><li><a href="../lessons/type-hints-in-depth.html" data-lesson="6.8">6.8 Type hints in depth</a></li><li><a href="../lessons/attribute-lookup-and-descriptors.html" data-lesson="6.9">6.9 Attribute lookup and descriptors</a></li><li><a href="../lessons/metaclasses-and-class-creation.html" data-lesson="6.10">6.10 Metaclasses and how classes are made</a></li><li><a href="../lessons/how-python-runs-your-code.html" data-lesson="6.11">6.11 How Python runs your code</a></li><li><a href="../lessons/concurrency-choosing-a-tool.html" data-lesson="6.12">6.12 Doing several things at once: choosing a tool</a></li><li><a href="../lessons/threads-and-processes.html" data-lesson="6.13">6.13 Threads and processes</a></li><li><a href="../lessons/async-programming.html" data-lesson="6.14">6.14 Async programming</a></li></ul></details><details class="group" data-group="module-7"><summary>7. Standard library, testing and clean code<span class="tally"></span></summary><ul><li><a href="../lessons/regular-expressions.html" data-lesson="7.1">7.1 Regular expressions</a></li><li><a href="../lessons/dates-and-times.html" data-lesson="7.2">7.2 Dates and times</a></li><li><a href="../lessons/the-collections-module.html" data-lesson="7.3">7.3 The collections module</a></li><li><a href="../lessons/numbers-done-right.html" data-lesson="7.4">7.4 Numbers done right</a></li><li><a href="../lessons/databases-with-sqlite.html" data-lesson="7.5">7.5 Databases with SQLite</a></li><li><a href="../lessons/getting-data-from-the-web.html" data-lesson="7.6">7.6 Getting data from the web</a></li><li><a href="../lessons/logging.html" data-lesson="7.7">7.7 Logging</a></li><li><a href="../lessons/debugging.html" data-lesson="7.8">7.8 Debugging</a></li><li><a href="../lessons/testing-with-pytest.html" data-lesson="7.9">7.9 Testing with pytest</a></li><li><a href="../lessons/better-tests.html" data-lesson="7.10">7.10 Better tests</a></li><li><a href="../lessons/measuring-and-improving-speed.html" data-lesson="7.11">7.11 Measuring and improving speed</a></li><li><a href="../lessons/clean-code.html" data-lesson="7.12">7.12 Clean code</a></li><li><a href="../lessons/designing-larger-programs.html" data-lesson="7.13">7.13 Designing larger programs</a></li><li><a href="../lessons/version-control-with-git.html" data-lesson="7.14">7.14 Version control with Git</a></li></ul></details><details class="group" data-group="module-8"><summary>8. Algorithms and data structures<span class="tally"></span></summary><ul><li><a href="../lessons/big-o.html" data-lesson="8.1">8.1 Big O</a></li><li><a href="../lessons/searching.html" data-lesson="8.2">8.2 Searching</a></li><li><a href="../lessons/simple-sorts.html" data-lesson="8.3">8.3 Simple sorts</a></li><li><a href="../lessons/fast-sorts.html" data-lesson="8.4">8.4 Fast sorts</a></li><li><a href="../lessons/stacks-and-queues.html" data-lesson="8.5">8.5 Stacks and queues</a></li><li><a href="../lessons/linked-lists.html" data-lesson="8.6">8.6 Linked lists</a></li><li><a href="../lessons/hash-tables.html" data-lesson="8.7">8.7 Hash tables</a></li><li><a href="../lessons/recursion-in-depth.html" data-lesson="8.8">8.8 Recursion in depth and backtracking</a></li><li><a href="../lessons/trees.html" data-lesson="8.9">8.9 Trees</a></li><li><a href="../lessons/heaps-and-priority-queues.html" data-lesson="8.10">8.10 Heaps and priority queues</a></li><li><a href="../lessons/graphs.html" data-lesson="8.11">8.11 Graphs</a></li><li><a href="../lessons/shortest-paths.html" data-lesson="8.12">8.12 Shortest paths</a></li><li><a href="../lessons/dynamic-programming.html" data-lesson="8.13">8.13 Dynamic programming</a></li></ul></details><details class="group" data-group="module-9"><summary>9. Data, charts, machine learning and language<span class="tally"></span></summary><ul><li><a href="../lessons/numpy-arrays.html" data-lesson="9.1">9.1 NumPy arrays</a></li><li><a href="../lessons/selecting-from-arrays.html" data-lesson="9.2">9.2 Selecting from arrays</a></li><li><a href="../lessons/array-maths-and-broadcasting.html" data-lesson="9.3">9.3 Array maths and broadcasting</a></li><li><a href="../lessons/series-and-dataframes.html" data-lesson="9.4">9.4 Series and DataFrames</a></li><li><a href="../lessons/loading-and-selecting-data.html" data-lesson="9.5">9.5 Loading and selecting data</a></li><li><a href="../lessons/cleaning-data.html" data-lesson="9.6">9.6 Cleaning data</a></li><li><a href="../lessons/grouping-and-summarising.html" data-lesson="9.7">9.7 Grouping and summarising</a></li><li><a href="../lessons/joining-and-reshaping.html" data-lesson="9.8">9.8 Joining and reshaping</a></li><li><a href="../lessons/dates-in-pandas.html" data-lesson="9.9">9.9 Dates in pandas</a></li><li><a href="../lessons/charts-with-matplotlib.html" data-lesson="9.10">9.10 Charts with Matplotlib</a></li><li><a href="../lessons/charts-that-explain.html" data-lesson="9.11">9.11 Charts that explain</a></li><li><a href="../lessons/statistics-for-data-work.html" data-lesson="9.12">9.12 Statistics for data work</a></li><li><a href="../lessons/machine-learning-predicting-numbers.html" data-lesson="9.13">9.13 Machine learning: predicting numbers</a></li><li><a href="../lessons/machine-learning-predicting-categories.html" data-lesson="9.14">9.14 Machine learning: predicting categories</a></li><li><a href="../lessons/machine-learning-a-full-workflow.html" data-lesson="9.15">9.15 Machine learning: a full workflow</a></li><li><a href="../lessons/working-with-language.html" data-lesson="9.16">9.16 Working with language</a></li></ul></details><details class="group" data-group="module-10"><summary>10. Web development<span class="tally"></span></summary><ul><li><a href="../lessons/how-the-web-works.html" data-lesson="10.1">10.1 How the web works</a></li><li><a href="../lessons/flask-your-first-app.html" data-lesson="10.2">10.2 Flask: your first app</a></li><li><a href="../lessons/flask-templates-and-forms.html" data-lesson="10.3">10.3 Flask: templates and forms</a></li><li><a href="../lessons/flask-storing-data.html" data-lesson="10.4">10.4 Flask: storing data</a></li><li><a href="../lessons/flask-users-and-security.html" data-lesson="10.5">10.5 Flask: users and security</a></li><li><a href="../lessons/flask-structure-and-tests.html" data-lesson="10.6">10.6 Flask: structure and tests</a></li><li><a href="../lessons/fastapi-your-first-api.html" data-lesson="10.7">10.7 FastAPI: your first API</a></li><li><a href="../lessons/fastapi-validating-data.html" data-lesson="10.8">10.8 FastAPI: validating data</a></li><li><a href="../lessons/fastapi-dependencies-and-databases.html" data-lesson="10.9">10.9 FastAPI: dependencies and databases</a></li><li><a href="../lessons/fastapi-security-and-tests.html" data-lesson="10.10">10.10 FastAPI: security and tests</a></li><li><a href="../lessons/django-your-first-project.html" data-lesson="10.11">10.11 Django: your first project</a></li><li><a href="../lessons/django-models-and-admin.html" data-lesson="10.12">10.12 Django: models and admin</a></li><li><a href="../lessons/django-templates-and-forms.html" data-lesson="10.13">10.13 Django: templates and forms</a></li><li><a href="../lessons/django-users-and-tests.html" data-lesson="10.14">10.14 Django: users and tests</a></li><li><a href="../lessons/putting-a-site-online.html" data-lesson="10.15">10.15 Putting a site online</a></li></ul></details><details class="group" data-group="module-11"><summary>11. Specialist guides<span class="tally"></span></summary><ul><li><a href="../lessons/tkinter.html" data-lesson="11.1">11.1 Desktop apps with Tkinter</a></li><li><a href="../lessons/pygame.html" data-lesson="11.2">11.2 Games with Pygame</a></li><li><a href="../lessons/kivy.html" data-lesson="11.3">11.3 Touch and mobile apps with Kivy</a></li><li><a href="../lessons/office-files-and-email.html" data-lesson="11.4">11.4 Office files and email</a></li><li><a href="../lessons/images.html" data-lesson="11.5">11.5 Working with images</a></li><li><a href="../lessons/sockets.html" data-lesson="11.6">11.6 Network programming with sockets</a></li><li><a href="../lessons/scipy-and-sympy.html" data-lesson="11.7">11.7 Science maths with SciPy and SymPy</a></li><li><a href="../lessons/simulation.html" data-lesson="11.8">11.8 Simulation and complex systems</a></li><li><a href="../lessons/sound-and-signals.html" data-lesson="11.9">11.9 Sound and signals</a></li><li><a href="../lessons/maps.html" data-lesson="11.10">11.10 Maps and geographic data</a></li><li><a href="../lessons/biology.html" data-lesson="11.11">11.11 Biology with Biopython</a></li><li><a href="../lessons/gpu-computing.html" data-lesson="11.12">11.12 GPU computing with PyOpenCL</a></li><li><a href="../lessons/pyramid-and-tornado.html" data-lesson="11.13">11.13 Other web frameworks: Pyramid and Tornado</a></li></ul></details><details class="group" data-group="module-12"><summary>12. Projects<span class="tally"></span></summary><ul><li><a href="../lessons/number-guessing-game.html" data-lesson="12.1">12.1 Number guessing game</a></li><li><a href="../lessons/tip-and-bill-splitter.html" data-lesson="12.2">12.2 Tip and bill splitter</a></li><li><a href="../lessons/hangman.html" data-lesson="12.3">12.3 Hangman</a></li><li><a href="../lessons/quiz-game.html" data-lesson="12.4">12.4 Quiz game</a></li><li><a href="../lessons/secret-messages.html" data-lesson="12.5">12.5 Secret messages</a></li><li><a href="../lessons/expense-tracker.html" data-lesson="12.6">12.6 Expense tracker</a></li><li><a href="../lessons/to-do-command-line.html" data-lesson="12.7">12.7 To-do list for the command line</a></li><li><a href="../lessons/text-adventure.html" data-lesson="12.8">12.8 Text adventure</a></li><li><a href="../lessons/contact-book.html" data-lesson="12.9">12.9 Contact book with a database</a></li><li><a href="../lessons/log-analyser.html" data-lesson="12.10">12.10 Log file analyser</a></li><li><a href="../lessons/unbeatable-tic-tac-toe.html" data-lesson="12.11">12.11 Unbeatable tic-tac-toe</a></li><li><a href="../lessons/maze-maker.html" data-lesson="12.12">12.12 Maze maker and solver</a></li><li><a href="../lessons/sales-report.html" data-lesson="12.13">12.13 Sales data report</a></li><li><a href="../lessons/spam-filter.html" data-lesson="12.14">12.14 Spam filter</a></li><li><a href="../lessons/small-language.html" data-lesson="12.15">12.15 A small programming language</a></li><li><a href="../lessons/static-site-generator.html" data-lesson="12.16">12.16 Static site generator</a></li><li><a href="../lessons/blog-with-flask.html" data-lesson="12.17">12.17 A blog with Flask</a></li><li><a href="../lessons/task-api-with-fastapi.html" data-lesson="12.18">12.18 A task API with FastAPI</a></li><li><a href="../lessons/library-with-django.html" data-lesson="12.19">12.19 Library catalogue with Django</a></li></ul></details><details class="group" data-group="how-to"><summary>How do I…<span class="tally"></span></summary><ul><li><a href="../how-to/average-per-group.html">calculate an average per group?</a></li><li><a href="../how-to/calculate-days-between-two-dates.html">calculate the days between two dates?</a></li><li><a href="../how-to/check-if-a-file-exists.html">check if a file exists?</a></li><li><a href="../how-to/check-the-type-of-a-value.html">check the type of a value?</a></li><li><a href="../how-to/copy-a-list-or-dictionary.html">copy a list or dictionary?</a></li><li><a href="../how-to/copy-move-or-delete-a-file.html">copy, move or delete a file?</a></li><li><a href="../how-to/count-the-words-in-a-text.html">count the words in a text?</a></li><li><a href="../how-to/find-the-most-common-item.html">count things and find the most common one?</a></li><li><a href="../how-to/deal-with-missing-values.html">deal with missing values in a table?</a></li><li><a href="../how-to/do-several-things-at-once.html">do several slow things at the same time?</a></li><li><a href="../how-to/download-a-file.html">download a file from the web?</a></li><li><a href="../how-to/find-all-numbers-in-a-text.html">find all the numbers in a text?</a></li><li><a href="../how-to/find-the-largest-items.html">find the largest few items?</a></li><li><a href="../how-to/find-the-position-of-an-item.html">find the position of an item?</a></li><li><a href="../how-to/find-similar-words.html">find words that are nearly the same?</a></li><li><a href="../how-to/flatten-a-nested-list.html">flatten a list of lists?</a></li><li><a href="../how-to/install-a-package.html">install a package?</a></li><li><a href="../how-to/remember-results.html">keep a function from doing the same work twice?</a></li><li><a href="../how-to/read-a-setting-from-the-environment.html">keep a password or key out of my code?</a></li><li><a href="../how-to/ask-until-the-answer-is-valid.html">keep asking until the answer is valid?</a></li><li><a href="../how-to/filter-a-list.html">keep only some items of a list?</a></li><li><a href="../how-to/line-up-text-in-columns.html">line up text in columns?</a></li><li><a href="../how-to/list-all-files-in-a-folder.html">list all the files in a folder?</a></li><li><a href="../how-to/make-a-bar-chart.html">make a bar chart?</a></li><li><a href="../how-to/make-a-random-choice.html">make a random choice?</a></li><li><a href="../how-to/make-a-safe-password.html">make a safe password or a random code?</a></li><li><a href="../how-to/zip-and-unzip-files.html">make or open a zip file?</a></li><li><a href="../how-to/print-an-object-nicely.html">make print show something useful for my object?</a></li><li><a href="../how-to/measure-how-long-something-takes.html">measure how long something takes?</a></li><li><a href="../how-to/merge-two-dictionaries.html">merge two dictionaries?</a></li><li><a href="../how-to/print-without-a-new-line.html">print without starting a new line?</a></li><li><a href="../how-to/read-a-csv-file.html">read a CSV file?</a></li><li><a href="../how-to/read-a-file.html">read a text file?</a></li><li><a href="../how-to/read-an-excel-file.html">read an Excel file?</a></li><li><a href="../how-to/read-and-write-json.html">read and write JSON?</a></li><li><a href="../how-to/remove-an-item-from-a-list.html">remove an item from a list or a dictionary?</a></li><li><a href="../how-to/remove-duplicates-from-a-list.html">remove duplicates from a list?</a></li><li><a href="../how-to/rename-many-files.html">rename many files at once?</a></li><li><a href="../how-to/repeat-something-n-times.html">repeat something a number of times?</a></li><li><a href="../how-to/replace-text-in-a-file.html">replace text in a file?</a></li><li><a href="../how-to/reverse-a-list-or-text.html">reverse a list or a text?</a></li><li><a href="../how-to/round-a-number.html">round a number?</a></li><li><a href="../how-to/run-a-python-file.html">run a Python file?</a></li><li><a href="../how-to/save-objects-to-a-file.html">save my own objects to a file?</a></li><li><a href="../how-to/send-an-email.html">send an email?</a></li><li><a href="../how-to/send-data-to-an-api.html">send data to an API?</a></li><li><a href="../how-to/share-a-folder-on-your-network.html">share a folder on my network?</a></li><li><a href="../how-to/show-the-date-and-time.html">show today&#x27;s date and the time?</a></li><li><a href="../how-to/sort-a-dictionary-by-value.html">sort a dictionary by its values?</a></li><li><a href="../how-to/sort-a-list-of-dictionaries.html">sort a list of dictionaries?</a></li><li><a href="../how-to/sort-a-list-of-objects.html">sort a list of my own objects?</a></li><li><a href="../how-to/sort-a-list.html">sort a list?</a></li><li><a href="../how-to/split-a-list-into-chunks.html">split a list into chunks?</a></li><li><a href="../how-to/split-a-text-at-several-signs.html">split a text at several different signs?</a></li><li><a href="../how-to/run-another-program.html">start another program from Python?</a></li><li><a href="../how-to/stop-a-program.html">stop a program early?</a></li><li><a href="../how-to/swap-two-variables.html">swap two variables?</a></li><li><a href="../how-to/join-a-list-into-text.html">turn a list into text?</a></li><li><a href="../how-to/turn-text-into-a-number.html">turn text into a number?</a></li><li><a href="../how-to/write-to-a-file.html">write to a file?</a></li></ul></details><details class="group" data-group="syntax"><summary>Syntax reference<span class="tally"></span></summary><ul><li><a href="../syntax/values-and-operators.html">Values and operators</a></li><li><a href="../syntax/strings.html">Strings</a></li><li><a href="../syntax/control-flow.html">Control flow</a></li><li><a href="../syntax/functions.html">Functions</a></li><li><a href="../syntax/collections.html">Lists, tuples, dictionaries and sets</a></li><li><a href="../syntax/files-and-errors.html">Files and errors</a></li><li><a href="../syntax/classes.html">Classes</a></li><li><a href="../syntax/advanced-features.html">Advanced features</a></li></ul></details><a class="single" href="../progress.html">Your progress</a></nav>
+<main id="main" class="lesson">
+<h1>Raising exceptions</h1>
+<p class="lead">Stop with a clear message when a function gets something it can’t work with.</p>
+<p class="facts">Lesson 4.2, in Files, errors, modules and packages.
+ You should already know handling exceptions (lesson 4.1) and functions.
+</p>
+<h2 id="what-it-is-and-when-to-use-it">What it is and when to use it</h2>
+<p>You can cause an error yourself, with <code class="short">raise</code>. That sounds odd. Why would you want an error?</p>
+<p>Because a function that gets something impossible has only bad choices. It could guess. It could return a strange value and let the program go on, until something goes wrong far away from the real cause. Or it can stop right there and say what’s wrong. The last one is the kindest to whoever has to find the problem, and that’s usually you.</p>
+<p>You’d use <code class="short">raise</code> at the start of a function, to check what comes in: a negative price, an empty list, a date that doesn’t exist.</p>
+<h2 id="the-syntax">The syntax</h2>
+<div class="syntax"><pre class="show"><code>def set_price(price):
+    if price &lt; 0:
+        raise ValueError(f&quot;price can&#x27;t be negative: {price}&quot;)
+    return price</code></pre><dl><div><dt><code>if price &lt; 0:</code></dt><dd>Check first.</dd></div><div><dt><code>raise</code></dt><dd>Stops the function here, like <code class="short">return</code>, but with an error.</dd></div><div><dt><code>ValueError</code></dt><dd>Which kind of error. Choose the one that fits best.</dd></div><div><dt><code>f&quot;price can&#x27;t be negative: {price}&quot;</code></dt><dd>The message. Say what’s wrong, and with which value.</dd></div></dl></div>
+<p>For most checks, two kinds are enough: <code class="short">ValueError</code> if the value makes no sense, and <code class="short">TypeError</code> if it’s the wrong type of thing.</p>
+<h3 id="pass-an-error-on">Pass an error on</h3>
+<p>Inside an <code class="short">except</code> block, <code class="short">raise</code> on its own sends the same error further up:</p>
+<figure class="still"><figcaption>Do something, then let it go</figcaption><pre class="show"><code>try:
+    save(order)
+except OSError:
+    print(&quot;Couldn&#x27;t save the order&quot;)
+    raise</code></pre></figure>
+<p>And <code class="short">raise ... from ...</code> replaces an error by a clearer one, while keeping the first one in the report:</p>
+<figure class="still"><figcaption>Translate it</figcaption><pre class="show"><code>try:
+    price = float(text)
+except ValueError as problem:
+    raise ValueError(f&quot;line {number}: {text!r} isn&#x27;t a price&quot;) from problem</code></pre></figure>
+<h3 id="assert-for-things-that-can-t-happen"><code class="short">assert</code>, for things that can’t happen</h3>
+<p><code class="short">assert</code> checks something that must be true if your own code is right:</p>
+<div class="syntax"><pre class="show"><code>assert total &gt;= 0, &quot;the total went below zero&quot;</code></pre><dl><div><dt><code>assert</code></dt><dd>If what follows is true, nothing happens.</dd></div><div><dt><code>total &gt;= 0</code></dt><dd>What should be true here.</dd></div><div><dt><code>&quot;the total went below zero&quot;</code></dt><dd>The message of the <code class="short">AssertionError</code> if it isn’t.</dd></div></dl></div>
+<p>Use it to find your own mistakes, and in tests (<a href="../lessons/testing-with-pytest.html">lesson 7.9</a>). Don’t use it to check what a user types: Python skips every <code class="short">assert</code> when it’s started with the option <code class="short">-O</code>.</p>
+<h2 id="examples">Examples</h2>
+<h3 id="check-at-the-door">Check at the door</h3>
+<figure class="code" id="code-1" data-typed=""><figcaption>An impossible percentage</figcaption><div class="editor"><div class="layers"><pre aria-hidden="true"><code>def discounted(price, percent):
+    if not 0 &lt;= percent &lt;= 100:
+        raise ValueError(f&quot;percent must be from 0 to 100, not {percent}&quot;)
+    return price * (100 - percent) / 100
+
+print(discounted(80, 25))
+
+try:
+    print(discounted(80, 250))
+except ValueError as problem:
+    print(&quot;Refused:&quot;, problem)
+</code></pre><textarea rows="11" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code: An impossible percentage" aria-describedby="editor-help">
+def discounted(price, percent):
+    if not 0 &lt;= percent &lt;= 100:
+        raise ValueError(f&quot;percent must be from 0 to 100, not {percent}&quot;)
+    return price * (100 - percent) / 100
+
+print(discounted(80, 25))
+
+try:
+    print(discounted(80, 250))
+except ValueError as problem:
+    print(&quot;Refused:&quot;, problem)</textarea></div></div><div class="actions"><button type="button" class="run">Run</button><button type="button" class="plain reset" hidden>Undo my changes</button><span class="state" role="status"></span></div><div class="paper"><p>Output</p><pre tabindex="0" aria-label="Output">60.0
+Refused: percent must be from 0 to 100, not 250</pre></div></figure>
+<p>Without the check, 250 percent off would have given a price of -120. That’s a problem that someone finds weeks later.</p>
+<h3 id="the-message-is-for-a-person">The message is for a person</h3>
+<figure class="code" id="code-2" data-typed=""><figcaption>Vague or helpful</figcaption><div class="editor"><div class="layers"><pre aria-hidden="true"><code>def month_name(number):
+    names = [&quot;Jan&quot;, &quot;Feb&quot;, &quot;Mar&quot;, &quot;Apr&quot;, &quot;May&quot;, &quot;Jun&quot;,
+             &quot;Jul&quot;, &quot;Aug&quot;, &quot;Sep&quot;, &quot;Oct&quot;, &quot;Nov&quot;, &quot;Dec&quot;]
+    if number not in range(1, 13):
+        raise ValueError(f&quot;month must be 1 to 12, but I got {number!r}&quot;)
+    return names[number - 1]
+
+for month in [2, 0]:
+    try:
+        print(month_name(month))
+    except ValueError as problem:
+        print(problem)
+</code></pre><textarea rows="12" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code: Vague or helpful" aria-describedby="editor-help">
+def month_name(number):
+    names = [&quot;Jan&quot;, &quot;Feb&quot;, &quot;Mar&quot;, &quot;Apr&quot;, &quot;May&quot;, &quot;Jun&quot;,
+             &quot;Jul&quot;, &quot;Aug&quot;, &quot;Sep&quot;, &quot;Oct&quot;, &quot;Nov&quot;, &quot;Dec&quot;]
+    if number not in range(1, 13):
+        raise ValueError(f&quot;month must be 1 to 12, but I got {number!r}&quot;)
+    return names[number - 1]
+
+for month in [2, 0]:
+    try:
+        print(month_name(month))
+    except ValueError as problem:
+        print(problem)</textarea></div></div><div class="actions"><button type="button" class="run">Run</button><button type="button" class="plain reset" hidden>Undo my changes</button><span class="state" role="status"></span></div><div class="paper"><p>Output</p><pre tabindex="0" aria-label="Output">Feb
+month must be 1 to 12, but I got 0</pre></div></figure>
+<p>A good message says what was expected <strong>and</strong> what came in. <code class="short">!r</code> shows a string with its quotes, so you can see the difference between <code class="short">0</code> and <code class="short">&#x27;0&#x27;</code>. And without this check, <code class="short">month_name(0)</code> would have said “Dec”, because position -1 is the last one.</p>
+<h3 id="two-errors-in-one-report">Two errors in one report</h3>
+<figure class="code" id="code-3" data-typed=""><figcaption>Keep the cause<span class="mark wrong">Has a bug</span></figcaption><div class="editor"><div class="layers"><pre aria-hidden="true"><code>def read_age(text):
+    try:
+        return int(text)
+    except ValueError as problem:
+        raise ValueError(f&quot;age must be a number, not {text!r}&quot;) from problem
+
+read_age(&quot;ten&quot;)
+</code></pre><textarea rows="7" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code: Keep the cause" aria-describedby="editor-help">
+def read_age(text):
+    try:
+        return int(text)
+    except ValueError as problem:
+        raise ValueError(f&quot;age must be a number, not {text!r}&quot;) from problem
+
+read_age(&quot;ten&quot;)</textarea></div></div><div class="actions"><button type="button" class="run">Run</button><button type="button" class="plain reset" hidden>Undo my changes</button><span class="state" role="status"></span></div><div class="paper"><p>Output</p><pre tabindex="0" aria-label="Output"><span class="error">Traceback (most recent call last):
+  File &quot;main.py&quot;, line 3, in read_age
+    return int(text)
+ValueError: invalid literal for int() with base 10: &#x27;ten&#x27;
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File &quot;main.py&quot;, line 7, in &lt;module&gt;
+    read_age(&quot;ten&quot;)
+    ~~~~~~~~^^^^^^^
+  File &quot;main.py&quot;, line 5, in read_age
+    raise ValueError(f&quot;age must be a number, not {text!r}&quot;) from problem
+ValueError: age must be a number, not &#x27;ten&#x27;</span></pre></div></figure>
+<p>Read the last error first. It tells you what it means for this program. The first one tells you exactly what Python tripped over.</p>
+<h3 id="a-realistic-one-check-a-sign-up-form">A realistic one: check a sign-up form</h3>
+<figure class="code" id="code-4" data-typed=""><figcaption>All the problems in one go</figcaption><div class="editor"><div class="layers"><pre aria-hidden="true"><code>def check_form(form):
+    problems = []
+    if not form.get(&quot;name&quot;, &quot;&quot;).strip():
+        problems.append(&quot;name is empty&quot;)
+    if &quot;@&quot; not in form.get(&quot;email&quot;, &quot;&quot;):
+        problems.append(&quot;email has no @&quot;)
+    if len(form.get(&quot;password&quot;, &quot;&quot;)) &lt; 8:
+        problems.append(&quot;password is shorter than 8 characters&quot;)
+    if problems:
+        raise ValueError(&quot;; &quot;.join(problems))
+
+forms = [
+    {&quot;name&quot;: &quot;Ana&quot;, &quot;email&quot;: &quot;ana@example.com&quot;, &quot;password&quot;: &quot;correct horse&quot;},
+    {&quot;name&quot;: &quot; &quot;, &quot;email&quot;: &quot;bo&quot;, &quot;password&quot;: &quot;12345678&quot;},
+]
+for form in forms:
+    try:
+        check_form(form)
+        print(&quot;Welcome,&quot;, form[&quot;name&quot;])
+    except ValueError as problem:
+        print(&quot;Please fix:&quot;, problem)
+</code></pre><textarea rows="21" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code: All the problems in one go" aria-describedby="editor-help">
+def check_form(form):
+    problems = []
+    if not form.get(&quot;name&quot;, &quot;&quot;).strip():
+        problems.append(&quot;name is empty&quot;)
+    if &quot;@&quot; not in form.get(&quot;email&quot;, &quot;&quot;):
+        problems.append(&quot;email has no @&quot;)
+    if len(form.get(&quot;password&quot;, &quot;&quot;)) &lt; 8:
+        problems.append(&quot;password is shorter than 8 characters&quot;)
+    if problems:
+        raise ValueError(&quot;; &quot;.join(problems))
+
+forms = [
+    {&quot;name&quot;: &quot;Ana&quot;, &quot;email&quot;: &quot;ana@example.com&quot;, &quot;password&quot;: &quot;correct horse&quot;},
+    {&quot;name&quot;: &quot; &quot;, &quot;email&quot;: &quot;bo&quot;, &quot;password&quot;: &quot;12345678&quot;},
+]
+for form in forms:
+    try:
+        check_form(form)
+        print(&quot;Welcome,&quot;, form[&quot;name&quot;])
+    except ValueError as problem:
+        print(&quot;Please fix:&quot;, problem)</textarea></div></div><div class="actions"><button type="button" class="run">Run</button><button type="button" class="plain reset" hidden>Undo my changes</button><span class="state" role="status"></span></div><div class="paper"><p>Output</p><pre tabindex="0" aria-label="Output">Welcome, Ana
+Please fix: name is empty; email has no @</pre></div></figure>
+<p>A person who fills in a form wants to hear everything at once. So the function collects the problems first, and raises one error at the end.</p>
+<p class="try"><strong>Try this:</strong> add a check that the name isn’t longer than 20 characters, and a third form that breaks it.</p>
+<h2 id="common-mistakes">Common mistakes</h2>
+<h3 id="printing-instead-of-raising">Printing instead of raising</h3>
+<figure class="code" id="code-5" data-typed=""><figcaption>The program goes on with nothing<span class="mark wrong">Has a bug</span></figcaption><div class="editor"><div class="layers"><pre aria-hidden="true"><code>def half(number):
+    if number % 2:
+        print(&quot;Error: the number must be even&quot;)
+    else:
+        return number // 2
+
+print(half(7) + 1)
+</code></pre><textarea rows="7" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code: The program goes on with nothing" aria-describedby="editor-help">
+def half(number):
+    if number % 2:
+        print(&quot;Error: the number must be even&quot;)
+    else:
+        return number // 2
+
+print(half(7) + 1)</textarea></div></div><div class="actions"><button type="button" class="run">Run</button><button type="button" class="plain reset" hidden>Undo my changes</button><span class="state" role="status"></span></div><div class="paper"><p>Output</p><pre tabindex="0" aria-label="Output">Error: the number must be even
+<span class="error">Traceback (most recent call last):
+  File &quot;main.py&quot;, line 7, in &lt;module&gt;
+    print(half(7) + 1)
+          ~~~~~~~~^~~
+TypeError: unsupported operand type(s) for +: &#x27;NoneType&#x27; and &#x27;int&#x27;</span></pre></div></figure>
+<p>A printed message doesn’t stop anything. The function returns <code class="short">None</code>, and the program fails on another line with a puzzling error. Raise it where it happens:</p>
+<figure class="code" id="code-6" data-typed=""><figcaption>The real reason<span class="mark wrong">Has a bug</span></figcaption><div class="editor"><div class="layers"><pre aria-hidden="true"><code>def half(number):
+    if number % 2:
+        raise ValueError(f&quot;the number must be even, not {number}&quot;)
+    return number // 2
+
+print(half(7) + 1)
+</code></pre><textarea rows="6" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code: The real reason" aria-describedby="editor-help">
+def half(number):
+    if number % 2:
+        raise ValueError(f&quot;the number must be even, not {number}&quot;)
+    return number // 2
+
+print(half(7) + 1)</textarea></div></div><div class="actions"><button type="button" class="run">Run</button><button type="button" class="plain reset" hidden>Undo my changes</button><span class="state" role="status"></span></div><div class="paper"><p>Output</p><pre tabindex="0" aria-label="Output"><span class="error">Traceback (most recent call last):
+  File &quot;main.py&quot;, line 6, in &lt;module&gt;
+    print(half(7) + 1)
+          ~~~~^^^
+  File &quot;main.py&quot;, line 3, in half
+    raise ValueError(f&quot;the number must be even, not {number}&quot;)
+ValueError: the number must be even, not 7</span></pre></div></figure>
+<h3 id="forgetting-raise">Forgetting <code class="short">raise</code></h3>
+<figure class="code" id="code-7" data-typed=""><figcaption>Nothing happens<span class="mark wrong">Has a bug</span></figcaption><div class="editor"><div class="layers"><pre aria-hidden="true"><code>def set_age(age):
+    if age &lt; 0:
+        ValueError(&quot;age can&#x27;t be negative&quot;)
+    return age
+
+print(set_age(-5))
+</code></pre><textarea rows="6" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code: Nothing happens" aria-describedby="editor-help">
+def set_age(age):
+    if age &lt; 0:
+        ValueError(&quot;age can&#x27;t be negative&quot;)
+    return age
+
+print(set_age(-5))</textarea></div></div><div class="actions"><button type="button" class="run">Run</button><button type="button" class="plain reset" hidden>Undo my changes</button><span class="state" role="status"></span></div><div class="paper"><p>Output</p><pre tabindex="0" aria-label="Output">-5</pre></div></figure>
+<p><code class="short">ValueError(...)</code> only makes the error. It doesn’t throw it. That takes the word <code class="short">raise</code>:</p>
+<figure class="code" id="code-8" data-typed=""><figcaption>Really raised<span class="mark fixed">Fixed</span></figcaption><div class="editor"><div class="layers"><pre aria-hidden="true"><code>def set_age(age):
+    if age &lt; 0:
+        raise ValueError(&quot;age can&#x27;t be negative&quot;)
+    return age
+
+try:
+    print(set_age(-5))
+except ValueError as problem:
+    print(&quot;Refused:&quot;, problem)
+</code></pre><textarea rows="9" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code: Really raised" aria-describedby="editor-help">
+def set_age(age):
+    if age &lt; 0:
+        raise ValueError(&quot;age can&#x27;t be negative&quot;)
+    return age
+
+try:
+    print(set_age(-5))
+except ValueError as problem:
+    print(&quot;Refused:&quot;, problem)</textarea></div></div><div class="actions"><button type="button" class="run">Run</button><button type="button" class="plain reset" hidden>Undo my changes</button><span class="state" role="status"></span></div><div class="paper"><p>Output</p><pre tabindex="0" aria-label="Output">Refused: age can&#x27;t be negative</pre></div></figure>
+<h3 id="raising-plain-exception">Raising plain <code class="short">Exception</code></h3>
+<p><code>raise Exception(&quot;no such product&quot;)</code> works, but then the caller can only catch it with <code class="short">except Exception</code>, which catches nearly everything else too. Choose the kind that fits. In <a href="../lessons/your-own-exceptions.html">lesson 5.12</a> you make your own.</p>
+<h2 id="exercises">Exercises</h2>
+<section class="exercise" id="exercise-check-temperature" data-key="check-temperature"><h3>Exercise 1: It can’t get colder<span class="solved" hidden>Solved</span></h3><p>Nothing can be colder than -273.15 °C. Write <code class="short">to_kelvin(celsius)</code>, which returns <code class="short">celsius + 273.15</code>. For a temperature below -273.15, raise a <code class="short">ValueError</code> with the wrong number in the message.</p><figure class="code" data-typed=""><div class="editor"><div class="layers"><pre aria-hidden="true"><code>def to_kelvin(celsius):
+    return celsius + 273.15
+
+print(to_kelvin(20))
+</code></pre><textarea rows="4" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Your code: It can&#x27;t get colder" aria-describedby="editor-help">
+def to_kelvin(celsius):
+    return celsius + 273.15
+
+print(to_kelvin(20))</textarea></div></div><div class="actions"><button type="button" class="check">Check my answer</button><button type="button" class="second run">Run</button><button type="button" class="plain reset" hidden>Start again</button><span class="state" role="status"></span></div><div class="paper" hidden><p>Output</p><pre tabindex="0" aria-label="Output"></pre></div><ul class="results" aria-live="polite" hidden></ul></figure><div class="help"><button type="button" class="plain hint">Show a hint</button><ol class="hints"><li hidden>Check with <code class="short">if</code> before you calculate.</li><li hidden><code>raise ValueError(f&quot;... {celsius}&quot;)</code></li></ol><details><summary>Show the solution</summary><pre class="show"><code>def to_kelvin(celsius):
+    if celsius &lt; -273.15:
+        raise ValueError(f&quot;too cold to exist: {celsius}&quot;)
+    return celsius + 273.15
+
+print(to_kelvin(20))</code></pre></details></div><script type="application/json" class="tests">"# 20 degrees, and the coldest one that's possible\nassert to_kelvin(20) == 293.15 and to_kelvin(-273.15) == 0, \"20 gives 293.15, and -273.15 itself is still allowed.\"\n# -300 is refused, with a clear message\ntry:\n    _answer = to_kelvin(-300)\nexcept ValueError as _problem:\n    assert \"-300\" in str(_problem), \"Put the wrong number in the message.\"\nelse:\n    assert False, f\"to_kelvin(-300) gave {_answer} and no error.\""</script></section>
+<section class="exercise" id="exercise-average-or-error" data-key="average-or-error"><h3>Exercise 2: An average of nothing<span class="solved" hidden>Solved</span></h3><p><code class="short">average([])</code> stops with “division by zero”, which doesn’t tell the user much. Make it raise a <code class="short">ValueError</code> with the message <code class="short">no numbers</code> for an empty list.</p><figure class="code" data-typed=""><div class="editor"><div class="layers"><pre aria-hidden="true"><code>def average(numbers):
+    return sum(numbers) / len(numbers)
+
+print(average([4, 6]))
+</code></pre><textarea rows="4" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Your code: An average of nothing" aria-describedby="editor-help">
+def average(numbers):
+    return sum(numbers) / len(numbers)
+
+print(average([4, 6]))</textarea></div></div><div class="actions"><button type="button" class="check">Check my answer</button><button type="button" class="second run">Run</button><button type="button" class="plain reset" hidden>Start again</button><span class="state" role="status"></span></div><div class="paper" hidden><p>Output</p><pre tabindex="0" aria-label="Output"></pre></div><ul class="results" aria-live="polite" hidden></ul></figure><div class="help"><button type="button" class="plain hint">Show a hint</button><ol class="hints"><li hidden>An empty list counts as false: <code class="short">if not numbers:</code></li></ol><details><summary>Show the solution</summary><pre class="show"><code>def average(numbers):
+    if not numbers:
+        raise ValueError(&quot;no numbers&quot;)
+    return sum(numbers) / len(numbers)
+
+print(average([4, 6]))</code></pre></details></div><script type="application/json" class="tests">"# 4 and 6 give 5\nassert average([4, 6]) == 5\n# An empty list gives your error\ntry:\n    average([])\nexcept ValueError as _problem:\n    assert str(_problem) == \"no numbers\", f\"The message is {str(_problem)!r}.\"\nexcept ZeroDivisionError:\n    assert False, \"It still divides by zero. Check the list first.\"\nelse:\n    assert False, \"There was no error at all.\""</script></section>
+<section class="exercise" id="exercise-line-number" data-key="line-number"><h3>Exercise 3: Which line was it?<span class="solved" hidden>Solved</span></h3><p><code class="short">add_up(lines)</code> adds up numbers that come as text. If one is wrong, the error doesn’t say where. Catch the <code class="short">ValueError</code> and raise a new one with the message <code class="short">line 2: &#x27;x&#x27;</code>, for the right line number (from 1) and text. Keep the first error as the cause.</p><figure class="code" data-typed=""><div class="editor"><div class="layers"><pre aria-hidden="true"><code>def add_up(lines):
+    total = 0
+    for line in lines:
+        total += int(line)
+    return total
+
+print(add_up([&quot;1&quot;, &quot;2&quot;, &quot;3&quot;]))
+</code></pre><textarea rows="7" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Your code: Which line was it?" aria-describedby="editor-help">
+def add_up(lines):
+    total = 0
+    for line in lines:
+        total += int(line)
+    return total
+
+print(add_up([&quot;1&quot;, &quot;2&quot;, &quot;3&quot;]))</textarea></div></div><div class="actions"><button type="button" class="check">Check my answer</button><button type="button" class="second run">Run</button><button type="button" class="plain reset" hidden>Start again</button><span class="state" role="status"></span></div><div class="paper" hidden><p>Output</p><pre tabindex="0" aria-label="Output"></pre></div><ul class="results" aria-live="polite" hidden></ul></figure><div class="help"><button type="button" class="plain hint">Show a hint</button><ol class="hints"><li hidden><code>enumerate(lines, start=1)</code> gives the line numbers.</li><li hidden><code>except ValueError as problem:</code> and then <code>raise ValueError(f&quot;line {number}: {line!r}&quot;) from problem</code></li></ol><details><summary>Show the solution</summary><pre class="show"><code>def add_up(lines):
+    total = 0
+    for number, line in enumerate(lines, start=1):
+        try:
+            total += int(line)
+        except ValueError as problem:
+            raise ValueError(f&quot;line {number}: {line!r}&quot;) from problem
+    return total
+
+print(add_up([&quot;1&quot;, &quot;2&quot;, &quot;3&quot;]))</code></pre></details></div><script type="application/json" class="tests">"# Good lines still work\nassert add_up([\"1\", \"2\", \"3\"]) == 6\n# The message names the line\ndef _why(lines):\n    try:\n        add_up(lines)\n    except ValueError as problem:\n        return problem\nassert str(_why([\"1\", \"x\", \"3\"])) == \"line 2: 'x'\", f\"The message is: {_why(['1', 'x', '3'])}\"\nassert str(_why([\"1\", \"2\", \"\"])) == \"line 3: ''\", f\"The message is: {_why(['1', '2', ''])}\"\n# The first error is kept\nassert isinstance(_why([\"x\"]).__cause__, ValueError), \"Use `raise ... from problem`.\""</script></section>
+<h2 id="quiz">Quiz</h2>
+<div class="quiz"><ol><li class="question"><p>What does this print?</p><pre class="show"><code>def check(n):
+    if n &gt; 10:
+        raise ValueError(&quot;too big&quot;)
+    return n
+
+try:
+    print(check(5))
+    print(check(50))
+except ValueError as e:
+    print(e)</code></pre><ul class="answers"><li><button type="button" class="answer"><code class="short">5</code></button><p class="why" hidden>The second call raises an error, and the <code class="short">except</code> prints it.</p></li><li><button type="button" class="answer" data-right><code class="short">5</code> and then <code class="short">too big</code></button><p class="why" hidden>The message is the text you gave to the error.</p></li><li><button type="button" class="answer"><code class="short">5</code> and then <code class="short">50</code></button><p class="why" hidden><code class="short">raise</code> leaves the function before the <code class="short">return</code>.</p></li></ul></li><li class="question"><p>A function gets the text “blue”, where a number from 1 to 12 is needed. What’s the best thing to do?</p><ul class="answers"><li><button type="button" class="answer">Return -1</button><p class="why" hidden>Then the program goes on with a number that means nothing.</p></li><li><button type="button" class="answer">Print a message and return nothing</button><p class="why" hidden>The caller gets <code class="short">None</code>, and stumbles over it later.</p></li><li><button type="button" class="answer" data-right>Raise a <code class="short">ValueError</code> that says what came in</button><p class="why" hidden>Then the problem is visible at the place where it starts.</p></li></ul></li><li class="question"><p>What is <code class="short">assert</code> for?</p><ul class="answers"><li><button type="button" class="answer">Checking what a user typed</button><p class="why" hidden>It can be switched off, so it isn’t safe for that.</p></li><li><button type="button" class="answer" data-right>Finding mistakes in your own code, and tests</button><p class="why" hidden>It says: if this isn’t true, I made a mistake.</p></li><li><button type="button" class="answer">Catching errors</button><p class="why" hidden>That’s <code class="short">except</code>.</p></li></ul></li></ol><p class="score" role="status"></p></div>
+<h2 id="related">Related pages</h2><ul class="entry">
+<li><a href="../lessons/handling-exceptions.html">Handling exceptions</a><span>Decide what happens when something goes wrong, instead of letting the program stop.</span></li>
+<li><a href="../lessons/return-values.html">Return values</a><span>Let a function give you an answer that the rest of your program can use.</span></li>
+<li><a href="../lessons/your-own-exceptions.html">Your own exceptions</a><span>Give the errors of your program a name, so that others can catch exactly those.</span></li>
+<li><a href="../lessons/testing-with-pytest.html">Testing with pytest</a><span>Let the computer check, again and again, that your program still works.</span></li>
+</ul>
+<h2 id="sources">Sources</h2><p>The explanations, examples and exercises here were written for this site. These are the books and pages they draw on, and all are free to read online.</p><ul>
+<li><a href="https://docs.python.org/3/tutorial/errors.html#raising-exceptions">Python documentation</a> by Python Software Foundation: tutorial, sections 8.4 and 8.5</li>
+<li><a href="https://third-bit.com/py-rse/errors.html#writing-useful-error-messages">Research Software Engineering with Python</a> by Damien Irving and others: chapter 12.2, Writing Useful Error Messages</li>
+<li><a href="https://automatetheboringstuff.com/3e/chapter5.html">Automate the Boring Stuff with Python</a> by Al Sweigart: chapter 5, Debugging</li>
+</ul>
+<div class="ending"><p id="finished" role="status"></p><button type="button" id="finish">Mark this lesson as finished</button>
+<nav class="pager" aria-label="Lessons"><a href="../lessons/handling-exceptions.html">Previous: Handling exceptions</a><a href="../lessons/reading-and-writing-text-files.html">Next: Reading and writing text files</a></nav></div>
+</main>
+</div>
+<p id="editor-help" hidden>Press Control and Enter to run. To leave the code box, press Escape and then Tab.</p>
+<dialog id="search" aria-label="Search">
+<form><label for="search-field">Search the site<input id="search-field" type="search" autocomplete="off"></label><button type="button" class="plain" id="search-close">Close</button></form>
+<p id="search-note" role="status"></p><ul id="search-results"></ul>
+</dialog>
+</body>
+</html>

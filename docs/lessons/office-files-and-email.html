@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Office files and email | LearnFromRiyan</title>
+<meta name="description" content="Let Python fill in Excel sheets, write Word documents, read PDFs and send the mail.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%230b6238'/%3E%3Cpath d='M9 8h14M9 16h14M9 24h9' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fontsource/marcellus@5.3.1/files/marcellus-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>@view-transition { navigation: auto; }</style>
+<script>(function (page) {
+  function saved(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+  function prefers(what) { return matchMedia("(prefers-" + what + ")").matches; }
+  var themes = { emerald: "dark", gold: "dark", frost: "light" }, look = saved("pylearner-theme");
+  look = { dark: "emerald", light: "frost" }[look] || look;
+  if (!themes.hasOwnProperty(look)) look = prefers("color-scheme: dark") ? "emerald" : "frost";
+  page.look = look; page.theme = themes[look];
+  if (saved("pylearner-menu") === "closed") page.menu = "closed";
+  try {
+    var seen = +localStorage.getItem("pylearner-seen");
+    localStorage.setItem("pylearner-seen", Date.now());
+    if (Date.now() - seen > 1800000 && !prefers("reduced-motion: reduce")) page.splash = "on";
+  } catch (e) { /* without a memory it would play on every page */ }
+})(document.documentElement.dataset);</script>
+<link rel="stylesheet" href="../style.css">
+<script src="../app.js" defer></script><script src="../python.js" defer></script><script src="../code.js" defer></script><script src="../motion.js" defer></script>
+</head>
+<body data-root="../" data-kind="lesson" data-key="11.4" data-url="lessons/office-files-and-email.html" data-exercises="2" data-questions="0" data-word="guide">
+<a class="skip" href="#main">Skip to the page</a>
+<div class="splash" aria-hidden="true"><div class="half"><b><span>LearnFromRiyan</span><i style="--n:0;top:0.0%"></i><i style="--n:1;top:16.6%"></i><i style="--n:2;top:33.2%"></i></b></div><div class="half"><b><span>LearnFromRiyan</span><i style="--n:3;top:49.8%"></i><i style="--n:4;top:66.4%"></i><i style="--n:5;top:83.0%"></i></b></div></div>
+<div class="glow" aria-hidden="true"><i></i><i></i><i></i></div>
+<header class="top">
+<button type="button" id="menu" aria-expanded="false" aria-controls="side"><span class="bars" aria-hidden="true"></span><span class="word">Menu</span></button>
+<a class="brand" href="../index.html">LearnFromRiyan</a>
+<button type="button" class="open-search">Search</button>
+<div class="themes"><button type="button" id="theme" aria-expanded="false" aria-controls="theme-list">Theme</button>
+<div id="theme-list" role="group" aria-label="Theme" hidden><button type="button" data-look="emerald" aria-pressed="false"><i class="swatch" aria-hidden="true"></i>Emerald</button><button type="button" data-look="gold" aria-pressed="false"><i class="swatch" aria-hidden="true"></i>Black and gold</button><button type="button" data-look="frost" aria-pressed="false"><i class="swatch" aria-hidden="true"></i>Frosted glass</button></div></div>
+</header>
+<div class="shell">
+<nav id="side" aria-label="Course"><details class="group" data-group="module-1"><summary>1. Basics<span class="tally"></span></summary><ul><li><a href="../lessons/setting-up-and-running-python.html" data-lesson="1.1">1.1 Setting up and running Python</a></li><li><a href="../lessons/your-first-program.html" data-lesson="1.2">1.2 Your first program</a></li><li><a href="../lessons/reading-error-messages.html" data-lesson="1.3">1.3 Reading error messages</a></li><li><a href="../lessons/variables.html" data-lesson="1.4">1.4 Variables</a></li><li><a href="../lessons/numbers-and-arithmetic.html" data-lesson="1.5">1.5 Numbers and arithmetic</a></li><li><a href="../lessons/strings.html" data-lesson="1.6">1.6 Strings</a></li><li><a href="../lessons/indexing-and-slicing.html" data-lesson="1.7">1.7 Indexing and slicing</a></li><li><a href="../lessons/string-methods.html" data-lesson="1.8">1.8 String methods</a></li><li><a href="../lessons/f-strings.html" data-lesson="1.9">1.9 Formatting with f-strings</a></li><li><a href="../lessons/input-and-converting-types.html" data-lesson="1.10">1.10 Input and converting types</a></li><li><a href="../lessons/true-false-and-comparisons.html" data-lesson="1.11">1.11 True, False and comparisons</a></li></ul></details><details class="group" data-group="module-2"><summary>2. Control flow and functions<span class="tally"></span></summary><ul><li><a href="../lessons/making-decisions-with-if.html" data-lesson="2.1">2.1 Making decisions with if</a></li><li><a href="../lessons/repeating-with-while.html" data-lesson="2.2">2.2 Repeating with while</a></li><li><a href="../lessons/repeating-with-for.html" data-lesson="2.3">2.3 Repeating with for</a></li><li><a href="../lessons/controlling-loops.html" data-lesson="2.4">2.4 Controlling loops</a></li><li><a href="../lessons/choosing-with-match.html" data-lesson="2.5">2.5 Choosing with match</a></li><li><a href="../lessons/using-ready-made-code.html" data-lesson="2.6">2.6 Using ready-made code</a></li><li><a href="../lessons/writing-functions.html" data-lesson="2.7">2.7 Writing functions</a></li><li><a href="../lessons/return-values.html" data-lesson="2.8">2.8 Return values</a></li><li><a href="../lessons/default-and-keyword-arguments.html" data-lesson="2.9">2.9 Default and keyword arguments</a></li><li><a href="../lessons/scope-and-the-call-stack.html" data-lesson="2.10">2.10 Scope and the call stack</a></li><li><a href="../lessons/breaking-a-problem-into-functions.html" data-lesson="2.11">2.11 Breaking a problem into functions</a></li><li><a href="../lessons/recursion-a-first-look.html" data-lesson="2.12">2.12 Recursion, a first look</a></li></ul></details><details class="group" data-group="module-3"><summary>3. Data structures and comprehensions<span class="tally"></span></summary><ul><li><a href="../lessons/lists.html" data-lesson="3.1">3.1 Lists</a></li><li><a href="../lessons/list-methods.html" data-lesson="3.2">3.2 List methods</a></li><li><a href="../lessons/looping-over-collections.html" data-lesson="3.3">3.3 Looping over collections</a></li><li><a href="../lessons/tuples-and-unpacking.html" data-lesson="3.4">3.4 Tuples and unpacking</a></li><li><a href="../lessons/dictionaries.html" data-lesson="3.5">3.5 Dictionaries</a></li><li><a href="../lessons/references-and-copying.html" data-lesson="3.6">3.6 References and copying</a></li><li><a href="../lessons/sets.html" data-lesson="3.7">3.7 Sets</a></li><li><a href="../lessons/nested-data.html" data-lesson="3.8">3.8 Nested data</a></li><li><a href="../lessons/comprehensions.html" data-lesson="3.9">3.9 Comprehensions</a></li><li><a href="../lessons/functions-as-values.html" data-lesson="3.10">3.10 Functions as values</a></li><li><a href="../lessons/flexible-arguments.html" data-lesson="3.11">3.11 Flexible arguments</a></li><li><a href="../lessons/matching-the-shape-of-data.html" data-lesson="3.12">3.12 Matching the shape of data</a></li></ul></details><details class="group" data-group="module-4"><summary>4. Files, errors, modules and packages<span class="tally"></span></summary><ul><li><a href="../lessons/handling-exceptions.html" data-lesson="4.1">4.1 Handling exceptions</a></li><li><a href="../lessons/raising-exceptions.html" data-lesson="4.2">4.2 Raising exceptions</a></li><li><a href="../lessons/reading-and-writing-text-files.html" data-lesson="4.3">4.3 Reading and writing text files</a></li><li><a href="../lessons/paths-and-folders.html" data-lesson="4.4">4.4 Paths and folders</a></li><li><a href="../lessons/text-unicode-and-bytes.html" data-lesson="4.5">4.5 Text, Unicode and bytes</a></li><li><a href="../lessons/csv-files.html" data-lesson="4.6">4.6 CSV files</a></li><li><a href="../lessons/json-data.html" data-lesson="4.7">4.7 JSON data</a></li><li><a href="../lessons/writing-your-own-modules.html" data-lesson="4.8">4.8 Writing your own modules</a></li><li><a href="../lessons/packages.html" data-lesson="4.9">4.9 Packages</a></li><li><a href="../lessons/virtual-environments.html" data-lesson="4.10">4.10 Virtual environments and installing packages</a></li><li><a href="../lessons/laying-out-a-project.html" data-lesson="4.11">4.11 Laying out a project</a></li><li><a href="../lessons/command-line-programs.html" data-lesson="4.12">4.12 Command-line programs</a></li></ul></details><details class="group" data-group="module-5"><summary>5. Object-oriented Python<span class="tally"></span></summary><ul><li><a href="../lessons/classes-and-objects.html" data-lesson="5.1">5.1 Classes and objects</a></li><li><a href="../lessons/methods-and-attributes.html" data-lesson="5.2">5.2 Methods and attributes</a></li><li><a href="../lessons/printing-and-comparing-objects.html" data-lesson="5.3">5.3 Printing and comparing objects</a></li><li><a href="../lessons/properties.html" data-lesson="5.4">5.4 Properties</a></li><li><a href="../lessons/class-methods-and-static-methods.html" data-lesson="5.5">5.5 Class methods and static methods</a></li><li><a href="../lessons/inheritance.html" data-lesson="5.6">5.6 Inheritance</a></li><li><a href="../lessons/composition.html" data-lesson="5.7">5.7 Composition</a></li><li><a href="../lessons/making-objects-feel-built-in.html" data-lesson="5.8">5.8 Making objects feel built in</a></li><li><a href="../lessons/type-hints-the-basics.html" data-lesson="5.9">5.9 Type hints, the basics</a></li><li><a href="../lessons/data-classes.html" data-lesson="5.10">5.10 Data classes</a></li><li><a href="../lessons/enumerations.html" data-lesson="5.11">5.11 Enumerations</a></li><li><a href="../lessons/your-own-exceptions.html" data-lesson="5.12">5.12 Your own exceptions</a></li><li><a href="../lessons/interfaces.html" data-lesson="5.13">5.13 Interfaces</a></li></ul></details><details class="group" data-group="module-6"><summary>6. Advanced Python<span class="tally"></span></summary><ul><li><a href="../lessons/iterators.html" data-lesson="6.1">6.1 Iterators</a></li><li><a href="../lessons/generators.html" data-lesson="6.2">6.2 Generators</a></li><li><a href="../lessons/generator-expressions-and-itertools.html" data-lesson="6.3">6.3 Generator expressions and itertools</a></li><li><a href="../lessons/closures.html" data-lesson="6.4">6.4 Closures</a></li><li><a href="../lessons/decorators.html" data-lesson="6.5">6.5 Decorators</a></li><li><a href="../lessons/decorators-with-arguments-and-functools.html" data-lesson="6.6">6.6 Decorators with arguments, and functools</a></li><li><a href="../lessons/context-managers.html" data-lesson="6.7">6.7 Context managers</a></li><li><a href="../lessons/type-hints-in-depth.html" data-lesson="6.8">6.8 Type hints in depth</a></li><li><a href="../lessons/attribute-lookup-and-descriptors.html" data-lesson="6.9">6.9 Attribute lookup and descriptors</a></li><li><a href="../lessons/metaclasses-and-class-creation.html" data-lesson="6.10">6.10 Metaclasses and how classes are made</a></li><li><a href="../lessons/how-python-runs-your-code.html" data-lesson="6.11">6.11 How Python runs your code</a></li><li><a href="../lessons/concurrency-choosing-a-tool.html" data-lesson="6.12">6.12 Doing several things at once: choosing a tool</a></li><li><a href="../lessons/threads-and-processes.html" data-lesson="6.13">6.13 Threads and processes</a></li><li><a href="../lessons/async-programming.html" data-lesson="6.14">6.14 Async programming</a></li></ul></details><details class="group" data-group="module-7"><summary>7. Standard library, testing and clean code<span class="tally"></span></summary><ul><li><a href="../lessons/regular-expressions.html" data-lesson="7.1">7.1 Regular expressions</a></li><li><a href="../lessons/dates-and-times.html" data-lesson="7.2">7.2 Dates and times</a></li><li><a href="../lessons/the-collections-module.html" data-lesson="7.3">7.3 The collections module</a></li><li><a href="../lessons/numbers-done-right.html" data-lesson="7.4">7.4 Numbers done right</a></li><li><a href="../lessons/databases-with-sqlite.html" data-lesson="7.5">7.5 Databases with SQLite</a></li><li><a href="../lessons/getting-data-from-the-web.html" data-lesson="7.6">7.6 Getting data from the web</a></li><li><a href="../lessons/logging.html" data-lesson="7.7">7.7 Logging</a></li><li><a href="../lessons/debugging.html" data-lesson="7.8">7.8 Debugging</a></li><li><a href="../lessons/testing-with-pytest.html" data-lesson="7.9">7.9 Testing with pytest</a></li><li><a href="../lessons/better-tests.html" data-lesson="7.10">7.10 Better tests</a></li><li><a href="../lessons/measuring-and-improving-speed.html" data-lesson="7.11">7.11 Measuring and improving speed</a></li><li><a href="../lessons/clean-code.html" data-lesson="7.12">7.12 Clean code</a></li><li><a href="../lessons/designing-larger-programs.html" data-lesson="7.13">7.13 Designing larger programs</a></li><li><a href="../lessons/version-control-with-git.html" data-lesson="7.14">7.14 Version control with Git</a></li></ul></details><details class="group" data-group="module-8"><summary>8. Algorithms and data structures<span class="tally"></span></summary><ul><li><a href="../lessons/big-o.html" data-lesson="8.1">8.1 Big O</a></li><li><a href="../lessons/searching.html" data-lesson="8.2">8.2 Searching</a></li><li><a href="../lessons/simple-sorts.html" data-lesson="8.3">8.3 Simple sorts</a></li><li><a href="../lessons/fast-sorts.html" data-lesson="8.4">8.4 Fast sorts</a></li><li><a href="../lessons/stacks-and-queues.html" data-lesson="8.5">8.5 Stacks and queues</a></li><li><a href="../lessons/linked-lists.html" data-lesson="8.6">8.6 Linked lists</a></li><li><a href="../lessons/hash-tables.html" data-lesson="8.7">8.7 Hash tables</a></li><li><a href="../lessons/recursion-in-depth.html" data-lesson="8.8">8.8 Recursion in depth and backtracking</a></li><li><a href="../lessons/trees.html" data-lesson="8.9">8.9 Trees</a></li><li><a href="../lessons/heaps-and-priority-queues.html" data-lesson="8.10">8.10 Heaps and priority queues</a></li><li><a href="../lessons/graphs.html" data-lesson="8.11">8.11 Graphs</a></li><li><a href="../lessons/shortest-paths.html" data-lesson="8.12">8.12 Shortest paths</a></li><li><a href="../lessons/dynamic-programming.html" data-lesson="8.13">8.13 Dynamic programming</a></li></ul></details><details class="group" data-group="module-9"><summary>9. Data, charts, machine learning and language<span class="tally"></span></summary><ul><li><a href="../lessons/numpy-arrays.html" data-lesson="9.1">9.1 NumPy arrays</a></li><li><a href="../lessons/selecting-from-arrays.html" data-lesson="9.2">9.2 Selecting from arrays</a></li><li><a href="../lessons/array-maths-and-broadcasting.html" data-lesson="9.3">9.3 Array maths and broadcasting</a></li><li><a href="../lessons/series-and-dataframes.html" data-lesson="9.4">9.4 Series and DataFrames</a></li><li><a href="../lessons/loading-and-selecting-data.html" data-lesson="9.5">9.5 Loading and selecting data</a></li><li><a href="../lessons/cleaning-data.html" data-lesson="9.6">9.6 Cleaning data</a></li><li><a href="../lessons/grouping-and-summarising.html" data-lesson="9.7">9.7 Grouping and summarising</a></li><li><a href="../lessons/joining-and-reshaping.html" data-lesson="9.8">9.8 Joining and reshaping</a></li><li><a href="../lessons/dates-in-pandas.html" data-lesson="9.9">9.9 Dates in pandas</a></li><li><a href="../lessons/charts-with-matplotlib.html" data-lesson="9.10">9.10 Charts with Matplotlib</a></li><li><a href="../lessons/charts-that-explain.html" data-lesson="9.11">9.11 Charts that explain</a></li><li><a href="../lessons/statistics-for-data-work.html" data-lesson="9.12">9.12 Statistics for data work</a></li><li><a href="../lessons/machine-learning-predicting-numbers.html" data-lesson="9.13">9.13 Machine learning: predicting numbers</a></li><li><a href="../lessons/machine-learning-predicting-categories.html" data-lesson="9.14">9.14 Machine learning: predicting categories</a></li><li><a href="../lessons/machine-learning-a-full-workflow.html" data-lesson="9.15">9.15 Machine learning: a full workflow</a></li><li><a href="../lessons/working-with-language.html" data-lesson="9.16">9.16 Working with language</a></li></ul></details><details class="group" data-group="module-10"><summary>10. Web development<span class="tally"></span></summary><ul><li><a href="../lessons/how-the-web-works.html" data-lesson="10.1">10.1 How the web works</a></li><li><a href="../lessons/flask-your-first-app.html" data-lesson="10.2">10.2 Flask: your first app</a></li><li><a href="../lessons/flask-templates-and-forms.html" data-lesson="10.3">10.3 Flask: templates and forms</a></li><li><a href="../lessons/flask-storing-data.html" data-lesson="10.4">10.4 Flask: storing data</a></li><li><a href="../lessons/flask-users-and-security.html" data-lesson="10.5">10.5 Flask: users and security</a></li><li><a href="../lessons/flask-structure-and-tests.html" data-lesson="10.6">10.6 Flask: structure and tests</a></li><li><a href="../lessons/fastapi-your-first-api.html" data-lesson="10.7">10.7 FastAPI: your first API</a></li><li><a href="../lessons/fastapi-validating-data.html" data-lesson="10.8">10.8 FastAPI: validating data</a></li><li><a href="../lessons/fastapi-dependencies-and-databases.html" data-lesson="10.9">10.9 FastAPI: dependencies and databases</a></li><li><a href="../lessons/fastapi-security-and-tests.html" data-lesson="10.10">10.10 FastAPI: security and tests</a></li><li><a href="../lessons/django-your-first-project.html" data-lesson="10.11">10.11 Django: your first project</a></li><li><a href="../lessons/django-models-and-admin.html" data-lesson="10.12">10.12 Django: models and admin</a></li><li><a href="../lessons/django-templates-and-forms.html" data-lesson="10.13">10.13 Django: templates and forms</a></li><li><a href="../lessons/django-users-and-tests.html" data-lesson="10.14">10.14 Django: users and tests</a></li><li><a href="../lessons/putting-a-site-online.html" data-lesson="10.15">10.15 Putting a site online</a></li></ul></details><details class="group" data-group="module-11" open><summary>11. Specialist guides<span class="tally"></span></summary><ul><li><a href="../lessons/tkinter.html" data-lesson="11.1">11.1 Desktop apps with Tkinter</a></li><li><a href="../lessons/pygame.html" data-lesson="11.2">11.2 Games with Pygame</a></li><li><a href="../lessons/kivy.html" data-lesson="11.3">11.3 Touch and mobile apps with Kivy</a></li><li><a href="../lessons/office-files-and-email.html" data-lesson="11.4" aria-current=page>11.4 Office files and email</a><ul><li><a href="#what-it-is-and-when-to-use-it">What it is and when to use it</a></li><li><a href="#set-it-up">Set it up</a></li><li><a href="#examples">Examples</a></li><li><a href="#common-mistakes">Common mistakes</a></li><li><a href="#exercises">Exercises</a></li><li><a href="#where-to-go-next">Where to go next</a></li></ul></li><li><a href="../lessons/images.html" data-lesson="11.5">11.5 Working with images</a></li><li><a href="../lessons/sockets.html" data-lesson="11.6">11.6 Network programming with sockets</a></li><li><a href="../lessons/scipy-and-sympy.html" data-lesson="11.7">11.7 Science maths with SciPy and SymPy</a></li><li><a href="../lessons/simulation.html" data-lesson="11.8">11.8 Simulation and complex systems</a></li><li><a href="../lessons/sound-and-signals.html" data-lesson="11.9">11.9 Sound and signals</a></li><li><a href="../lessons/maps.html" data-lesson="11.10">11.10 Maps and geographic data</a></li><li><a href="../lessons/biology.html" data-lesson="11.11">11.11 Biology with Biopython</a></li><li><a href="../lessons/gpu-computing.html" data-lesson="11.12">11.12 GPU computing with PyOpenCL</a></li><li><a href="../lessons/pyramid-and-tornado.html" data-lesson="11.13">11.13 Other web frameworks: Pyramid and Tornado</a></li></ul></details><details class="group" data-group="module-12"><summary>12. Projects<span class="tally"></span></summary><ul><li><a href="../lessons/number-guessing-game.html" data-lesson="12.1">12.1 Number guessing game</a></li><li><a href="../lessons/tip-and-bill-splitter.html" data-lesson="12.2">12.2 Tip and bill splitter</a></li><li><a href="../lessons/hangman.html" data-lesson="12.3">12.3 Hangman</a></li><li><a href="../lessons/quiz-game.html" data-lesson="12.4">12.4 Quiz game</a></li><li><a href="../lessons/secret-messages.html" data-lesson="12.5">12.5 Secret messages</a></li><li><a href="../lessons/expense-tracker.html" data-lesson="12.6">12.6 Expense tracker</a></li><li><a href="../lessons/to-do-command-line.html" data-lesson="12.7">12.7 To-do list for the command line</a></li><li><a href="../lessons/text-adventure.html" data-lesson="12.8">12.8 Text adventure</a></li><li><a href="../lessons/contact-book.html" data-lesson="12.9">12.9 Contact book with a database</a></li><li><a href="../lessons/log-analyser.html" data-lesson="12.10">12.10 Log file analyser</a></li><li><a href="../lessons/unbeatable-tic-tac-toe.html" data-lesson="12.11">12.11 Unbeatable tic-tac-toe</a></li><li><a href="../lessons/maze-maker.html" data-lesson="12.12">12.12 Maze maker and solver</a></li><li><a href="../lessons/sales-report.html" data-lesson="12.13">12.13 Sales data report</a></li><li><a href="../lessons/spam-filter.html" data-lesson="12.14">12.14 Spam filter</a></li><li><a href="../lessons/small-language.html" data-lesson="12.15">12.15 A small programming language</a></li><li><a href="../lessons/static-site-generator.html" data-lesson="12.16">12.16 Static site generator</a></li><li><a href="../lessons/blog-with-flask.html" data-lesson="12.17">12.17 A blog with Flask</a></li><li><a href="../lessons/task-api-with-fastapi.html" data-lesson="12.18">12.18 A task API with FastAPI</a></li><li><a href="../lessons/library-with-django.html" data-lesson="12.19">12.19 Library catalogue with Django</a></li></ul></details><details class="group" data-group="how-to"><summary>How do I…<span class="tally"></span></summary><ul><li><a href="../how-to/average-per-group.html">calculate an average per group?</a></li><li><a href="../how-to/calculate-days-between-two-dates.html">calculate the days between two dates?</a></li><li><a href="../how-to/check-if-a-file-exists.html">check if a file exists?</a></li><li><a href="../how-to/check-the-type-of-a-value.html">check the type of a value?</a></li><li><a href="../how-to/copy-a-list-or-dictionary.html">copy a list or dictionary?</a></li><li><a href="../how-to/copy-move-or-delete-a-file.html">copy, move or delete a file?</a></li><li><a href="../how-to/count-the-words-in-a-text.html">count the words in a text?</a></li><li><a href="../how-to/find-the-most-common-item.html">count things and find the most common one?</a></li><li><a href="../how-to/deal-with-missing-values.html">deal with missing values in a table?</a></li><li><a href="../how-to/do-several-things-at-once.html">do several slow things at the same time?</a></li><li><a href="../how-to/download-a-file.html">download a file from the web?</a></li><li><a href="../how-to/find-all-numbers-in-a-text.html">find all the numbers in a text?</a></li><li><a href="../how-to/find-the-largest-items.html">find the largest few items?</a></li><li><a href="../how-to/find-the-position-of-an-item.html">find the position of an item?</a></li><li><a href="../how-to/find-similar-words.html">find words that are nearly the same?</a></li><li><a href="../how-to/flatten-a-nested-list.html">flatten a list of lists?</a></li><li><a href="../how-to/install-a-package.html">install a package?</a></li><li><a href="../how-to/remember-results.html">keep a function from doing the same work twice?</a></li><li><a href="../how-to/read-a-setting-from-the-environment.html">keep a password or key out of my code?</a></li><li><a href="../how-to/ask-until-the-answer-is-valid.html">keep asking until the answer is valid?</a></li><li><a href="../how-to/filter-a-list.html">keep only some items of a list?</a></li><li><a href="../how-to/line-up-text-in-columns.html">line up text in columns?</a></li><li><a href="../how-to/list-all-files-in-a-folder.html">list all the files in a folder?</a></li><li><a href="../how-to/make-a-bar-chart.html">make a bar chart?</a></li><li><a href="../how-to/make-a-random-choice.html">make a random choice?</a></li><li><a href="../how-to/make-a-safe-password.html">make a safe password or a random code?</a></li><li><a href="../how-to/zip-and-unzip-files.html">make or open a zip file?</a></li><li><a href="../how-to/print-an-object-nicely.html">make print show something useful for my object?</a></li><li><a href="../how-to/measure-how-long-something-takes.html">measure how long something takes?</a></li><li><a href="../how-to/merge-two-dictionaries.html">merge two dictionaries?</a></li><li><a href="../how-to/print-without-a-new-line.html">print without starting a new line?</a></li><li><a href="../how-to/read-a-csv-file.html">read a CSV file?</a></li><li><a href="../how-to/read-a-file.html">read a text file?</a></li><li><a href="../how-to/read-an-excel-file.html">read an Excel file?</a></li><li><a href="../how-to/read-and-write-json.html">read and write JSON?</a></li><li><a href="../how-to/remove-an-item-from-a-list.html">remove an item from a list or a dictionary?</a></li><li><a href="../how-to/remove-duplicates-from-a-list.html">remove duplicates from a list?</a></li><li><a href="../how-to/rename-many-files.html">rename many files at once?</a></li><li><a href="../how-to/repeat-something-n-times.html">repeat something a number of times?</a></li><li><a href="../how-to/replace-text-in-a-file.html">replace text in a file?</a></li><li><a href="../how-to/reverse-a-list-or-text.html">reverse a list or a text?</a></li><li><a href="../how-to/round-a-number.html">round a number?</a></li><li><a href="../how-to/run-a-python-file.html">run a Python file?</a></li><li><a href="../how-to/save-objects-to-a-file.html">save my own objects to a file?</a></li><li><a href="../how-to/send-an-email.html">send an email?</a></li><li><a href="../how-to/send-data-to-an-api.html">send data to an API?</a></li><li><a href="../how-to/share-a-folder-on-your-network.html">share a folder on my network?</a></li><li><a href="../how-to/show-the-date-and-time.html">show today&#x27;s date and the time?</a></li><li><a href="../how-to/sort-a-dictionary-by-value.html">sort a dictionary by its values?</a></li><li><a href="../how-to/sort-a-list-of-dictionaries.html">sort a list of dictionaries?</a></li><li><a href="../how-to/sort-a-list-of-objects.html">sort a list of my own objects?</a></li><li><a href="../how-to/sort-a-list.html">sort a list?</a></li><li><a href="../how-to/split-a-list-into-chunks.html">split a list into chunks?</a></li><li><a href="../how-to/split-a-text-at-several-signs.html">split a text at several different signs?</a></li><li><a href="../how-to/run-another-program.html">start another program from Python?</a></li><li><a href="../how-to/stop-a-program.html">stop a program early?</a></li><li><a href="../how-to/swap-two-variables.html">swap two variables?</a></li><li><a href="../how-to/join-a-list-into-text.html">turn a list into text?</a></li><li><a href="../how-to/turn-text-into-a-number.html">turn text into a number?</a></li><li><a href="../how-to/write-to-a-file.html">write to a file?</a></li></ul></details><details class="group" data-group="syntax"><summary>Syntax reference<span class="tally"></span></summary><ul><li><a href="../syntax/values-and-operators.html">Values and operators</a></li><li><a href="../syntax/strings.html">Strings</a></li><li><a href="../syntax/control-flow.html">Control flow</a></li><li><a href="../syntax/functions.html">Functions</a></li><li><a href="../syntax/collections.html">Lists, tuples, dictionaries and sets</a></li><li><a href="../syntax/files-and-errors.html">Files and errors</a></li><li><a href="../syntax/classes.html">Classes</a></li><li><a href="../syntax/advanced-features.html">Advanced features</a></li></ul></details><a class="single" href="../progress.html">Your progress</a></nav>
+<main id="main" class="lesson">
+<h1>Office files and email</h1>
+<p class="lead">Let Python fill in Excel sheets, write Word documents, read PDFs and send the mail.</p>
+<p class="facts">Guide 11.4, in Specialist guides.
+ You should already know files and CSV (module 4), and installing packages (lesson 4.10).
+</p>
+<h2 id="what-it-is-and-when-to-use-it">What it is and when to use it</h2>
+<p>Each month the same report. Fifty letters that only differ in a name. A folder with a hundred PDFs, and somewhere in there is one invoice. Work like that takes you hours, and Python a second.</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">File</th><th scope="col">Package</th><th scope="col">What it’s good at</th></tr></thead><tbody><tr><td>Excel (<code class="short">.xlsx</code>)</td><td><code class="short">openpyxl</code></td><td>cells, formulas, colours, charts</td></tr><tr><td>Word (<code class="short">.docx</code>)</td><td><code class="short">python-docx</code></td><td>writing and changing documents</td></tr><tr><td>PDF</td><td><code class="short">pypdf</code></td><td>reading text, splitting, joining</td></tr><tr><td>email</td><td>in Python itself</td><td>making and sending messages</td></tr></tbody></table></div>
+<p>If you only want to <em>calculate</em> with a table from Excel, use pandas (<a href="../lessons/loading-and-selecting-data.html">lesson 9.5</a>). Use <code class="short">openpyxl</code> if it has to stay a neat Excel file, with colours and formulas.</p>
+<p>These packages don’t need Word or Excel. They read and write the files themselves, so it also works on a server.</p>
+<h2 id="set-it-up">Set it up</h2>
+<figure class="still"><figcaption>In your virtual environment</figcaption><pre class="show"><code>python -m pip install openpyxl python-docx pypdf</code></pre></figure>
+<p>Note that you install <code class="short">python-docx</code>, but write <code class="short">import docx</code>. The examples on this page run right here. The files that they make disappear afterwards, so in the examples we read them again to see what’s in them.</p>
+<h2 id="examples">Examples</h2>
+<h3 id="an-excel-sheet-with-formulas">An Excel sheet with formulas</h3>
+<figure class="code" id="code-1" data-typed=""><figcaption>A bill for each customer</figcaption><div class="editor"><div class="layers"><pre aria-hidden="true"><code>from openpyxl import Workbook, load_workbook
+from openpyxl.styles import Font, PatternFill
+
+hours = [(&quot;Ana&quot;, &quot;website&quot;, 6), (&quot;Ana&quot;, &quot;photos&quot;, 2.5), (&quot;Bo&quot;, &quot;repairs&quot;, 4)]
+RATE = 45
+
+book = Workbook()
+sheet = book.active
+sheet.title = &quot;March&quot;
+sheet.append([&quot;Customer&quot;, &quot;What&quot;, &quot;Hours&quot;, &quot;Amount&quot;])
+for row, (customer, what, amount) in enumerate(hours, start=2):
+    sheet.append([customer, what, amount, f&quot;=C{row}*{RATE}&quot;])
+last = sheet.max_row
+sheet.append([&quot;Total&quot;, None, f&quot;=SUM(C2:C{last})&quot;, f&quot;=SUM(D2:D{last})&quot;])
+
+for cell in sheet[1]:
+    cell.font = Font(bold=True, color=&quot;FFFFFF&quot;)
+    cell.fill = PatternFill(&quot;solid&quot;, start_color=&quot;0B6238&quot;)
+for cell in sheet[&quot;D&quot;][1:]:
+    cell.number_format = &quot;#,##0.00&quot;
+sheet.column_dimensions[&quot;B&quot;].width = 20
+sheet.freeze_panes = &quot;A2&quot;
+book.save(&quot;hours.xlsx&quot;)
+
+again = load_workbook(&quot;hours.xlsx&quot;)[&quot;March&quot;]
+for row in again.iter_rows(values_only=True):
+    print(row)
+print(again[&quot;B2&quot;].value, again[&quot;A1&quot;].font.b)
+</code></pre><textarea rows="28" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code: A bill for each customer" aria-describedby="editor-help">
+from openpyxl import Workbook, load_workbook
+from openpyxl.styles import Font, PatternFill
+
+hours = [(&quot;Ana&quot;, &quot;website&quot;, 6), (&quot;Ana&quot;, &quot;photos&quot;, 2.5), (&quot;Bo&quot;, &quot;repairs&quot;, 4)]
+RATE = 45
+
+book = Workbook()
+sheet = book.active
+sheet.title = &quot;March&quot;
+sheet.append([&quot;Customer&quot;, &quot;What&quot;, &quot;Hours&quot;, &quot;Amount&quot;])
+for row, (customer, what, amount) in enumerate(hours, start=2):
+    sheet.append([customer, what, amount, f&quot;=C{row}*{RATE}&quot;])
+last = sheet.max_row
+sheet.append([&quot;Total&quot;, None, f&quot;=SUM(C2:C{last})&quot;, f&quot;=SUM(D2:D{last})&quot;])
+
+for cell in sheet[1]:
+    cell.font = Font(bold=True, color=&quot;FFFFFF&quot;)
+    cell.fill = PatternFill(&quot;solid&quot;, start_color=&quot;0B6238&quot;)
+for cell in sheet[&quot;D&quot;][1:]:
+    cell.number_format = &quot;#,##0.00&quot;
+sheet.column_dimensions[&quot;B&quot;].width = 20
+sheet.freeze_panes = &quot;A2&quot;
+book.save(&quot;hours.xlsx&quot;)
+
+again = load_workbook(&quot;hours.xlsx&quot;)[&quot;March&quot;]
+for row in again.iter_rows(values_only=True):
+    print(row)
+print(again[&quot;B2&quot;].value, again[&quot;A1&quot;].font.b)</textarea></div></div><div class="actions"><button type="button" class="run">Run</button><button type="button" class="plain reset" hidden>Undo my changes</button><span class="state" role="status"></span></div><div class="paper"><p>Output</p><pre tabindex="0" aria-label="Output">(&#x27;Customer&#x27;, &#x27;What&#x27;, &#x27;Hours&#x27;, &#x27;Amount&#x27;)
+(&#x27;Ana&#x27;, &#x27;website&#x27;, 6, &#x27;=C2*45&#x27;)
+(&#x27;Ana&#x27;, &#x27;photos&#x27;, 2.5, &#x27;=C3*45&#x27;)
+(&#x27;Bo&#x27;, &#x27;repairs&#x27;, 4, &#x27;=C4*45&#x27;)
+(&#x27;Total&#x27;, None, &#x27;=SUM(C2:C4)&#x27;, &#x27;=SUM(D2:D4)&#x27;)
+website True</pre></div></figure>
+<p><code class="short">append</code> adds a row. Cells have names as in Excel (<code class="short">&quot;B2&quot;</code>), and rows begin at 1, not at 0. A formula is a text that begins with <code class="short">=</code>. <strong>Excel</strong> works it out when someone opens the file: <code class="short">openpyxl</code> doesn’t calculate.</p>
+<p>If you open a file that was saved by Excel and want the results instead of the formulas, use <code>load_workbook(&quot;hours.xlsx&quot;, data_only=True)</code>.</p>
+<h3 id="a-letter-for-everyone">A letter for everyone</h3>
+<figure class="code" id="code-2" data-typed=""><figcaption>Fill in a Word document</figcaption><div class="editor"><div class="layers"><pre aria-hidden="true"><code>from datetime import date
+
+from docx import Document
+
+people = [
+    {&quot;name&quot;: &quot;Ana Silva&quot;, &quot;event&quot;: &quot;Choir &amp; soup&quot;, &quot;day&quot;: date(2027, 4, 2)},
+    {&quot;name&quot;: &quot;Bo Berg&quot;, &quot;event&quot;: &quot;Bicycle repair&quot;, &quot;day&quot;: date(2027, 3, 6)},
+]
+
+def letter(person):
+    document = Document()
+    document.add_heading(person[&quot;event&quot;], level=1)
+    text = document.add_paragraph(f&quot;Dear {person[&#x27;name&#x27;]}, we&#x27;ll see you on &quot;)
+    text.add_run(f&quot;{person[&#x27;day&#x27;]:%A} {person[&#x27;day&#x27;].day} {person[&#x27;day&#x27;]:%B}&quot;).bold = True
+    text.add_run(&quot;.&quot;)
+    document.add_paragraph(&quot;What to bring:&quot;)
+    for thing in [&quot;good spirits&quot;, &quot;a cup&quot;]:
+        document.add_paragraph(thing, style=&quot;List Bullet&quot;)
+    return document
+
+for person in people:
+    letter(person).save(f&quot;letter {person[&#x27;name&#x27;]}.docx&quot;)
+
+document = Document(&quot;letter Bo Berg.docx&quot;)
+for paragraph in document.paragraphs:
+    print(f&quot;[{paragraph.style.name}] {paragraph.text}&quot;)
+print([run.text for run in document.paragraphs[1].runs if run.bold])
+</code></pre><textarea rows="27" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code: Fill in a Word document" aria-describedby="editor-help">
+from datetime import date
+
+from docx import Document
+
+people = [
+    {&quot;name&quot;: &quot;Ana Silva&quot;, &quot;event&quot;: &quot;Choir &amp; soup&quot;, &quot;day&quot;: date(2027, 4, 2)},
+    {&quot;name&quot;: &quot;Bo Berg&quot;, &quot;event&quot;: &quot;Bicycle repair&quot;, &quot;day&quot;: date(2027, 3, 6)},
+]
+
+def letter(person):
+    document = Document()
+    document.add_heading(person[&quot;event&quot;], level=1)
+    text = document.add_paragraph(f&quot;Dear {person[&#x27;name&#x27;]}, we&#x27;ll see you on &quot;)
+    text.add_run(f&quot;{person[&#x27;day&#x27;]:%A} {person[&#x27;day&#x27;].day} {person[&#x27;day&#x27;]:%B}&quot;).bold = True
+    text.add_run(&quot;.&quot;)
+    document.add_paragraph(&quot;What to bring:&quot;)
+    for thing in [&quot;good spirits&quot;, &quot;a cup&quot;]:
+        document.add_paragraph(thing, style=&quot;List Bullet&quot;)
+    return document
+
+for person in people:
+    letter(person).save(f&quot;letter {person[&#x27;name&#x27;]}.docx&quot;)
+
+document = Document(&quot;letter Bo Berg.docx&quot;)
+for paragraph in document.paragraphs:
+    print(f&quot;[{paragraph.style.name}] {paragraph.text}&quot;)
+print([run.text for run in document.paragraphs[1].runs if run.bold])</textarea></div></div><div class="actions"><button type="button" class="run">Run</button><button type="button" class="plain reset" hidden>Undo my changes</button><span class="state" role="status"></span></div><div class="paper"><p>Output</p><pre tabindex="0" aria-label="Output">[Heading 1] Bicycle repair
+[Normal] Dear Bo Berg, we&#x27;ll see you on Saturday 6 March.
+[Normal] What to bring:
+[List Bullet] good spirits
+[List Bullet] a cup
+[&#x27;Saturday 6 March&#x27;]</pre></div></figure>
+<p>A document consists of <strong>paragraphs</strong>, and a paragraph of <strong>runs</strong>: pieces of text that look the same. So a bold word is a run of its own. If you want to use the letterhead of your organisation, open that file with <code>Document(&quot;letterhead.docx&quot;)</code>, and add your text to it.</p>
+<h3 id="look-for-something-in-a-pdf">Look for something in a PDF</h3>
+<figure class="code" id="code-3" data-typed=""><figcaption>Which page is it on?</figcaption><div class="editor"><div class="layers"><pre aria-hidden="true"><code>from io import BytesIO
+
+from fpdf import FPDF
+from pypdf import PdfReader, PdfWriter
+
+# First we make a PDF, to have something to look in
+pdf = FPDF()
+pdf.set_font(&quot;Helvetica&quot;, size=14)
+for text in [&quot;Invoice 2041 for Ana Silva. Total 382.50&quot;, &quot;Invoice 2042 for Bo Berg. Total 180.00&quot;, &quot;Our conditions&quot;]:
+    pdf.add_page()
+    pdf.write(text=text)
+pdf.output(&quot;invoices.pdf&quot;)
+
+reader = PdfReader(&quot;invoices.pdf&quot;)
+print(len(reader.pages), &quot;pages&quot;)
+for number, page in enumerate(reader.pages, start=1):
+    if &quot;Bo Berg&quot; in page.extract_text():
+        print(&quot;found on page&quot;, number)
+        writer = PdfWriter()
+        writer.add_page(page)
+        writer.write(&quot;invoice Bo Berg.pdf&quot;)
+
+print(PdfReader(&quot;invoice Bo Berg.pdf&quot;).pages[0].extract_text())
+</code></pre><textarea rows="23" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code: Which page is it on?" aria-describedby="editor-help">
+from io import BytesIO
+
+from fpdf import FPDF
+from pypdf import PdfReader, PdfWriter
+
+# First we make a PDF, to have something to look in
+pdf = FPDF()
+pdf.set_font(&quot;Helvetica&quot;, size=14)
+for text in [&quot;Invoice 2041 for Ana Silva. Total 382.50&quot;, &quot;Invoice 2042 for Bo Berg. Total 180.00&quot;, &quot;Our conditions&quot;]:
+    pdf.add_page()
+    pdf.write(text=text)
+pdf.output(&quot;invoices.pdf&quot;)
+
+reader = PdfReader(&quot;invoices.pdf&quot;)
+print(len(reader.pages), &quot;pages&quot;)
+for number, page in enumerate(reader.pages, start=1):
+    if &quot;Bo Berg&quot; in page.extract_text():
+        print(&quot;found on page&quot;, number)
+        writer = PdfWriter()
+        writer.add_page(page)
+        writer.write(&quot;invoice Bo Berg.pdf&quot;)
+
+print(PdfReader(&quot;invoice Bo Berg.pdf&quot;).pages[0].extract_text())</textarea></div></div><div class="actions"><button type="button" class="run">Run</button><button type="button" class="plain reset" hidden>Undo my changes</button><span class="state" role="status"></span></div><div class="paper"><p>Output</p><pre tabindex="0" aria-label="Output">3 pages
+found on page 2
+Invoice 2042 for Bo Berg. Total 180.00</pre></div></figure>
+<p>A PDF is made for looking at, and not for reading by programs. Often <code class="short">extract_text</code> works well. Sometimes the words come out in a strange order. And if the PDF is a scan, there’s only a picture in it, and you get an empty text. (The package <code class="short">fpdf2</code> makes PDFs. You only need it for this example.)</p>
+<h3 id="a-realistic-one-write-emails-and-then-send-them">A realistic one: write emails, and then send them</h3>
+<figure class="code" id="code-4" data-typed=""><figcaption>First look, then send</figcaption><div class="editor"><div class="layers"><pre aria-hidden="true"><code>import smtplib
+from email.message import EmailMessage
+
+def make_message(sender, person, attachment=None):
+    message = EmailMessage()
+    message[&quot;From&quot;] = sender
+    message[&quot;To&quot;] = person[&quot;email&quot;]
+    message[&quot;Subject&quot;] = f&quot;Your invoice, {person[&#x27;name&#x27;]}&quot;
+    message.set_content(f&quot;Dear {person[&#x27;name&#x27;]},\n\nYou&#x27;ll find your invoice in the attachment.\n\nKind regards,\nthe bakery\n&quot;)
+    if attachment:
+        name, data = attachment
+        message.add_attachment(data, maintype=&quot;application&quot;, subtype=&quot;pdf&quot;, filename=name)
+    return message
+
+def send_all(messages, connect, really=False):
+    &quot;&quot;&quot;Without really=True, it only shows what it would do.&quot;&quot;&quot;
+    if not really:
+        for message in messages:
+            files = [part.get_filename() for part in message.iter_attachments()]
+            print(f&quot;to {message[&#x27;To&#x27;]}: {message[&#x27;Subject&#x27;]} {files}&quot;)
+        return 0
+    with connect() as server:
+        for message in messages:
+            server.send_message(message)
+    return len(messages)
+
+class PretendedServer:
+    &quot;&quot;&quot;For trying things out: it keeps the messages, and doesn&#x27;t send anything.&quot;&quot;&quot;
+    sent = []
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *problem):
+        return False
+
+    def send_message(self, message):
+        self.sent.append(message[&quot;To&quot;])
+
+people = [{&quot;name&quot;: &quot;Ana&quot;, &quot;email&quot;: &quot;ana@example.com&quot;}, {&quot;name&quot;: &quot;Bo&quot;, &quot;email&quot;: &quot;bo@example.com&quot;}]
+messages = [make_message(&quot;bakery@example.com&quot;, person, (f&quot;{person[&#x27;name&#x27;]}.pdf&quot;, b&quot;%PDF-...&quot;)) for person in people]
+
+send_all(messages, PretendedServer)
+print(&quot;sent:&quot;, send_all(messages, PretendedServer, really=True), PretendedServer.sent)
+</code></pre><textarea rows="44" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code: First look, then send" aria-describedby="editor-help">
+import smtplib
+from email.message import EmailMessage
+
+def make_message(sender, person, attachment=None):
+    message = EmailMessage()
+    message[&quot;From&quot;] = sender
+    message[&quot;To&quot;] = person[&quot;email&quot;]
+    message[&quot;Subject&quot;] = f&quot;Your invoice, {person[&#x27;name&#x27;]}&quot;
+    message.set_content(f&quot;Dear {person[&#x27;name&#x27;]},\n\nYou&#x27;ll find your invoice in the attachment.\n\nKind regards,\nthe bakery\n&quot;)
+    if attachment:
+        name, data = attachment
+        message.add_attachment(data, maintype=&quot;application&quot;, subtype=&quot;pdf&quot;, filename=name)
+    return message
+
+def send_all(messages, connect, really=False):
+    &quot;&quot;&quot;Without really=True, it only shows what it would do.&quot;&quot;&quot;
+    if not really:
+        for message in messages:
+            files = [part.get_filename() for part in message.iter_attachments()]
+            print(f&quot;to {message[&#x27;To&#x27;]}: {message[&#x27;Subject&#x27;]} {files}&quot;)
+        return 0
+    with connect() as server:
+        for message in messages:
+            server.send_message(message)
+    return len(messages)
+
+class PretendedServer:
+    &quot;&quot;&quot;For trying things out: it keeps the messages, and doesn&#x27;t send anything.&quot;&quot;&quot;
+    sent = []
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *problem):
+        return False
+
+    def send_message(self, message):
+        self.sent.append(message[&quot;To&quot;])
+
+people = [{&quot;name&quot;: &quot;Ana&quot;, &quot;email&quot;: &quot;ana@example.com&quot;}, {&quot;name&quot;: &quot;Bo&quot;, &quot;email&quot;: &quot;bo@example.com&quot;}]
+messages = [make_message(&quot;bakery@example.com&quot;, person, (f&quot;{person[&#x27;name&#x27;]}.pdf&quot;, b&quot;%PDF-...&quot;)) for person in people]
+
+send_all(messages, PretendedServer)
+print(&quot;sent:&quot;, send_all(messages, PretendedServer, really=True), PretendedServer.sent)</textarea></div></div><div class="actions"><button type="button" class="run">Run</button><button type="button" class="plain reset" hidden>Undo my changes</button><span class="state" role="status"></span></div><div class="paper"><p>Output</p><pre tabindex="0" aria-label="Output">to ana@example.com: Your invoice, Ana [&#x27;Ana.pdf&#x27;]
+to bo@example.com: Your invoice, Bo [&#x27;Bo.pdf&#x27;]
+sent: 2 [&#x27;ana@example.com&#x27;, &#x27;bo@example.com&#x27;]</pre></div></figure>
+<p>To really send them, you replace <code class="short">PretendedServer</code> with a function that connects to your own mail server:</p>
+<figure class="still"><figcaption>With your real mail account</figcaption><pre class="show"><code>import os
+
+def connect():
+    server = smtplib.SMTP_SSL(&quot;smtp.example.com&quot;, 465)
+    server.login(&quot;bakery@example.com&quot;, os.environ[&quot;MAIL_PASSWORD&quot;])
+    return server
+
+send_all(messages, connect, really=True)</code></pre></figure>
+<p>You’ll find the name of the server in the help pages of your email provider. With many providers, such as Gmail, your normal password doesn’t work here. You have to make an <strong>app password</strong> in the settings of your account. Keep it in an environment variable (<a href="../lessons/laying-out-a-project.html">lesson 4.11</a>), and never in your code.</p>
+<p>Before you send something to a hundred people: look at the list first, then send one to yourself, and only then all of them. An email can’t be taken back.</p>
+<h2 id="common-mistakes">Common mistakes</h2>
+<h3 id="the-file-is-open-in-excel">The file is open in Excel</h3>
+<figure class="still"><figcaption>PermissionError: [Errno 13] Permission denied: ‘hours.xlsx’</figcaption><pre class="show"><code>book.save(&quot;hours.xlsx&quot;)</code></pre></figure>
+<p>On Windows, you can’t write to a file that’s open in Excel or Word. Close it first.</p>
+<h3 id="overwriting-the-original">Overwriting the original</h3>
+<p><code class="short">save</code> with the same name replaces the file, without asking. And some things that <code class="short">openpyxl</code> doesn’t know, such as certain pictures and shapes, can get lost. So always save under a new name.</p>
+<h3 id="replacing-a-word-in-word">Replacing a word in Word</h3>
+<p>If you do <code>paragraph.text = paragraph.text.replace(...)</code>, the paragraph becomes one run, and all bold and italics are gone. Change <code class="short">run.text</code> instead. The word may be cut into two runs, though, even if you can’t see it.</p>
+<h3 id="mail-that-ends-up-as-spam">Mail that ends up as spam</h3>
+<p>Hundreds of identical messages from a normal account will be blocked. For a newsletter, use a service that’s made for it. They also take care of the link to unsubscribe, which the law requires in many countries.</p>
+<h2 id="exercises">Exercises</h2>
+<section class="exercise" id="exercise-sheet-report" data-key="sheet-report"><h3>Exercise 1: A sheet from a dictionary<span class="solved" hidden>Solved</span></h3><p>Write <code class="short">make_sheet(sales)</code>. <code class="short">sales</code> is a dictionary with a name and an amount for each product. It returns a <code class="short">Workbook</code> with one sheet, <code class="short">Sales</code>: a heading row <code class="short">Product</code>, <code class="short">Amount</code>, then the products, highest amount first, and at the end a row <code class="short">Total</code> with a formula that adds them up. The heading row and the total row are bold.</p><figure class="code" data-typed=""><div class="editor"><div class="layers"><pre aria-hidden="true"><code>from openpyxl import Workbook
+from openpyxl.styles import Font
+
+def make_sheet(sales):
+    book = Workbook()
+    return book
+
+book = make_sheet({&quot;tea&quot;: 12, &quot;pie&quot;: 30})
+print(list(book.active.values))
+</code></pre><textarea rows="9" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Your code: A sheet from a dictionary" aria-describedby="editor-help">
+from openpyxl import Workbook
+from openpyxl.styles import Font
+
+def make_sheet(sales):
+    book = Workbook()
+    return book
+
+book = make_sheet({&quot;tea&quot;: 12, &quot;pie&quot;: 30})
+print(list(book.active.values))</textarea></div></div><div class="actions"><button type="button" class="check">Check my answer</button><button type="button" class="second run">Run</button><button type="button" class="plain reset" hidden>Start again</button><span class="state" role="status"></span></div><div class="paper" hidden><p>Output</p><pre tabindex="0" aria-label="Output"></pre></div><ul class="results" aria-live="polite" hidden></ul></figure><div class="help"><button type="button" class="plain hint">Show a hint</button><ol class="hints"><li hidden><code>sorted(sales.items(), key=lambda pair: -pair[1])</code></li><li hidden>With n products, the amounts are in <code class="short">B2</code> up to <code class="short">B{n + 1}</code>.</li><li hidden><code>for cell in sheet[1]: cell.font = Font(bold=True)</code>, and the same for <code class="short">sheet[sheet.max_row]</code>.</li></ol><details><summary>Show the solution</summary><pre class="show"><code>from openpyxl import Workbook
+from openpyxl.styles import Font
+
+def make_sheet(sales):
+    book = Workbook()
+    sheet = book.active
+    sheet.title = &quot;Sales&quot;
+    sheet.append([&quot;Product&quot;, &quot;Amount&quot;])
+    for product, amount in sorted(sales.items(), key=lambda pair: -pair[1]):
+        sheet.append([product, amount])
+    sheet.append([&quot;Total&quot;, f&quot;=SUM(B2:B{len(sales) + 1})&quot;])
+    for row in (1, sheet.max_row):
+        for cell in sheet[row]:
+            cell.font = Font(bold=True)
+    return book
+
+book = make_sheet({&quot;tea&quot;: 12, &quot;pie&quot;: 30})
+print(list(book.active.values))</code></pre></details></div><script type="application/json" class="tests">"_s = make_sheet({\"tea\": 12, \"pie\": 30, \"bun\": 5}).worksheets[0]\n_v = list(_s.values)\n# The name and the heading\nassert _s.title == \"Sales\" and _v[0] == (\"Product\", \"Amount\"), f\"The sheet is called {_s.title!r}, and the first row is {_v[0] if _v else None}.\"\n# Highest first\nassert _v[1:4] == [(\"pie\", 30), (\"tea\", 12), (\"bun\", 5)], f\"The rows are {_v[1:4]}.\"\n# The total\nassert _v[4:] == [(\"Total\", \"=SUM(B2:B4)\")], f\"The last row is {_v[4:]}, and should be ('Total', '=SUM(B2:B4)').\"\n# With another number of products\nassert list(make_sheet({\"tea\": 1}).worksheets[0].values)[-1][1] == \"=SUM(B2:B2)\"\n# Bold\nassert [bool(_s.cell(_r, 1).font.b) for _r in range(1, 6)] == [True, False, False, False, True], \"Only the first and the last row should be bold.\""</script></section>
+<section class="exercise" id="exercise-mail-merge" data-key="mail-merge"><h3>Exercise 2: Fill in the gaps<span class="solved" hidden>Solved</span></h3><p>Write <code>invitations(template, people)</code>. The template is a text such as <code>Dear {name}, bring {thing}.</code>, and each person is a dictionary that also has an <code class="short">email</code>. It returns a list with an <code class="short">EmailMessage</code> for each person: <code class="short">To</code> is the address, <code class="short">Subject</code> is <code class="short">Invitation</code>, and the text is filled in. People without an email address are skipped. If a gap can’t be filled, a <code class="short">ValueError</code> says who it’s about.</p><figure class="code" data-typed=""><div class="editor"><div class="layers"><pre aria-hidden="true"><code>from email.message import EmailMessage
+
+def invitations(template, people):
+    return []
+
+for message in invitations(&quot;Dear {name}, bring {thing}.&quot;, [{&quot;name&quot;: &quot;Ana&quot;, &quot;thing&quot;: &quot;tea&quot;, &quot;email&quot;: &quot;ana@example.com&quot;}]):
+    print(message)
+</code></pre><textarea rows="7" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Your code: Fill in the gaps" aria-describedby="editor-help">
+from email.message import EmailMessage
+
+def invitations(template, people):
+    return []
+
+for message in invitations(&quot;Dear {name}, bring {thing}.&quot;, [{&quot;name&quot;: &quot;Ana&quot;, &quot;thing&quot;: &quot;tea&quot;, &quot;email&quot;: &quot;ana@example.com&quot;}]):
+    print(message)</textarea></div></div><div class="actions"><button type="button" class="check">Check my answer</button><button type="button" class="second run">Run</button><button type="button" class="plain reset" hidden>Start again</button><span class="state" role="status"></span></div><div class="paper" hidden><p>Output</p><pre tabindex="0" aria-label="Output"></pre></div><ul class="results" aria-live="polite" hidden></ul></figure><div class="help"><button type="button" class="plain hint">Show a hint</button><ol class="hints"><li hidden><code>template.format(**person)</code> fills in the gaps, and gives a <code class="short">KeyError</code> if something is missing.</li><li hidden><code class="short">person.get(&quot;email&quot;)</code> is <code class="short">None</code> if it isn’t there.</li></ol><details><summary>Show the solution</summary><pre class="show"><code>from email.message import EmailMessage
+
+def invitations(template, people):
+    messages = []
+    for person in people:
+        if not person.get(&quot;email&quot;):
+            continue
+        try:
+            text = template.format(**person)
+        except KeyError as missing:
+            raise ValueError(f&quot;no {missing} for {person.get(&#x27;name&#x27;, person[&#x27;email&#x27;])}&quot;) from None
+        message = EmailMessage()
+        message[&quot;To&quot;] = person[&quot;email&quot;]
+        message[&quot;Subject&quot;] = &quot;Invitation&quot;
+        message.set_content(text)
+        messages.append(message)
+    return messages
+
+for message in invitations(&quot;Dear {name}, bring {thing}.&quot;, [{&quot;name&quot;: &quot;Ana&quot;, &quot;thing&quot;: &quot;tea&quot;, &quot;email&quot;: &quot;ana@example.com&quot;}]):
+    print(message)</code></pre></details></div><script type="application/json" class="tests">"_t = \"Dear {name}, bring {thing}.\"\n_p = [{\"name\": \"Ana\", \"thing\": \"tea\", \"email\": \"ana@example.com\"}, {\"name\": \"Cleo\", \"thing\": \"pie\"}, {\"name\": \"Bo\", \"thing\": \"cake\", \"email\": \"bo@example.com\"}, {\"name\": \"Dan\", \"thing\": \"jam\", \"email\": \"\"}]\n_m = invitations(_t, _p)\n# Only people with an address\nassert [_x[\"To\"] for _x in _m] == [\"ana@example.com\", \"bo@example.com\"], f\"The messages go to {[_x['To'] for _x in _m]}.\"\n# The subject and the text\nassert all(_x[\"Subject\"] == \"Invitation\" for _x in _m)\nassert [_x.get_content().strip() for _x in _m] == [\"Dear Ana, bring tea.\", \"Dear Bo, bring cake.\"], f\"The texts are {[_x.get_content() for _x in _m]}.\"\n# Something is missing\ntry:\n    invitations(_t, [{\"name\": \"Eva\", \"email\": \"eva@example.com\"}])\nexcept ValueError as _problem:\n    assert \"Eva\" in str(_problem), f\"The message should say who it's about: {_problem}\"\nelse:\n    raise AssertionError(\"If there's no thing for Eva, there should be a ValueError.\")"</script></section>
+<h2 id="where-to-go-next">Where to go next</h2>
+<ul><li>Let your report run each morning: with Task Scheduler on Windows, or <code class="short">cron</code> on Mac and Linux.</li><li>Read mail with <code class="short">imaplib</code> and the package <code class="short">email</code>, both in Python.</li><li><a href="https://openpyxl.readthedocs.io/">openpyxl</a>, <a href="https://python-docx.readthedocs.io/">python-docx</a> and <a href="https://pypdf.readthedocs.io/">pypdf</a> have good documentation.</li><li>For Google Sheets, there’s <code class="short">gspread</code>. Sheets has its own address on the internet, and a file with a key.</li></ul>
+<h2 id="related">Related pages</h2><ul class="entry">
+<li><a href="../lessons/reading-and-writing-text-files.html">Reading and writing text files</a><span>Keep data after the program stops, and work with files that others made.</span></li>
+<li><a href="../lessons/csv-files.html">CSV files</a><span>Read and write tables that also open in Excel or Google Sheets.</span></li>
+<li><a href="../lessons/virtual-environments.html">Virtual environments and installing packages</a><span>Use code that others wrote, and give every project its own set.</span></li>
+<li><a href="../lessons/loading-and-selecting-data.html">Loading and selecting data</a><span>Read a file into a table, and pick exactly the rows and columns you need.</span></li>
+<li><a href="../lessons/putting-a-site-online.html">Putting a site online</a><span>From your own computer to the whole world: settings, secrets, servers and a checklist.</span></li>
+</ul>
+<h2 id="sources">Sources</h2><p>The explanations, examples and exercises here were written for this site. These are the books and pages they draw on, and all are free to read online.</p><ul>
+<li><a href="https://automatetheboringstuff.com/3e/chapter17.html">Automate the Boring Stuff with Python, 3rd Edition</a> by Al Sweigart: Chapter 14: Excel Spreadsheets, chapter 17: PDF and Word Documents, and chapter 20: Sending Email, Texts, and Push Notifications</li>
+</ul>
+<div class="ending"><p id="finished" role="status"></p><button type="button" id="finish">Mark this guide as finished</button>
+<nav class="pager" aria-label="Lessons"><a href="../lessons/kivy.html">Previous: Touch and mobile apps with Kivy</a><a href="../lessons/images.html">Next: Working with images</a></nav></div>
+</main>
+</div>
+<p id="editor-help" hidden>Press Control and Enter to run. To leave the code box, press Escape and then Tab.</p>
+<dialog id="search" aria-label="Search">
+<form><label for="search-field">Search the site<input id="search-field" type="search" autocomplete="off"></label><button type="button" class="plain" id="search-close">Close</button></form>
+<p id="search-note" role="status"></p><ul id="search-results"></ul>
+</dialog>
+</body>
+</html>

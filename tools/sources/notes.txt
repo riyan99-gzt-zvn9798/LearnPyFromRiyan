@@ -1,0 +1,190 @@
+# id | author override (blank = from list) | Python version | licence | topics | status | modules led | reason
+GE001||3.13|CC BY-NC-SA 4.0 (code MIT)|syntax, strings, functions, containers, files, regex|S||Good for concise syntax notes
+GE002||3 (undated)|not stated|lesser-known stdlib and PyPI libraries|S||O'Reilly report on one page; library picks are dated
+GE003||mixed 2 and 3|CC BY-SA 4.0|first programs, loops, functions, classes, files|S||Short and uneven; ideas only
+GE004|Swaroop C H|3|CC BY-SA 4.0|full beginner course|S||Good plain-English order
+GE005||2.7|CC BY-NC-SA 3.0|special (dunder) methods|S||Ideas only: written for Python 2, converted where used
+GE006||3|CC BY-NC-SA 3.0|basics, strings, files, tkinter, maths|S|11|Many good exercise ideas. The start of the chapter on Tkinter read for guide 11.1
+GE007||3.5|CC0|fast tour for people who can already program|S||Useful for the syntax reference
+GE008|David L. Poole, Alan K. Mackworth|3.9+|CC BY-NC-SA 4.0|search, planning, learning algorithms|S||PDF contents and samples; too specialised for the core course
+GE009||3|© authors and Springer, free PDF|statistics, regression, classification, trees, clustering|S|9|Official PDF opened; contents skimmed. For module 9: short parts of 2.2, 3.1, 4.4-4.5, 5.1
+GE010||3|CC BY-NC-ND|domain modelling, repository, service layer, events|S|5, 7, 12|For the design lessons and the large project. The part on value objects in ch. 1 read for lesson 5.10, and the part on abstract classes and duck typing in ch. 2 for lesson 5.13. For module 12: the starts of ch. 2 (Repository) and ch. 4 (Service Layer)
+GE011||3.13|CC BY-NC-SA (per the list)|basics, then files, CSV, Excel, web, email, scheduling|R|1, 2, 4, 7, 11|Ch. 1, 2 and 8 read in full for module 1. Ch. 6, the section on references, read for lesson 3.6. Ch. 7, the section on nested dictionaries and lists, for lesson 3.8. Ch. 3 read in full for module 2, and ch. 4: functions, return values, call stack and scope. For module 4: the parts of ch. 5 (raising, assertions), 10 (paths), 11 (shutil, deleting), 12 (start) and 18 (CSV). For module 7: parts of ch. 5 (logging, debugger), 9 (greedy matching), 13 (requests) and 16 (SQLite). For guides 11.4 and 11.5: large parts of ch. 17, 20 and 21. For module 12, parts of ch. 12, 16 and 18
+GE012||3|CC BY-NC-ND 3.0|gentle basics, REPL, assignment behaviour|S||Clear on assignment and references
+GE013||3|© author, free to read online|gotchas, clean code, Big O, OOP|R|3, 5, 7|Ch. 8 (gotchas) read in full for lesson 3.6. For module 3: the parts of ch. 6 on loops and dictionaries, and of ch. 10 on function size and arguments; part of ch. 13 (Big O) read closely. For module 5: most of ch. 15 and 16, the properties part of ch. 17, type hints in ch. 11. For module 7: ch. 5 (duplicate code, magic numbers) and the timeit part of ch. 13
+GE014|Biopython contributors|3|Biopython / BSD 3-Clause|DNA and protein sequences, file formats|S|11|Current tutorial opened from the documentation page. The Quick Start read for guide 11.11
+GE015|thewhitetulip|3.6|GPL-3.0|basics by building small tools|S||Last updated 2020; exercise ideas only
+GE016|Monte Carlo (company)|-|-|-|U||Address no longer exists (domain does not resolve)
+GE017||3.7|CC BY-NC-ND|object design through casino simulations, testing|S|5|Newest edition of this title. The survey of classes for Roulette and the first example of a data class read for lessons 5.7 and 5.10
+GE018||2.6|CC BY-NC-ND 3.0|object design|K||Older edition; replaced by V4
+GE019||3.1 edition of the book, Python 2 code|CC BY-NC-ND 3.0|object design|K||Opened from the archive; older edition, replaced by V4
+GE020||2.6|CC BY-NC-ND|full language course|S||Python 2: ideas only
+GE021||3|not stated, free PDF|layers, use cases, repositories, testing|S|7|About a third of ch. 1 read closely. Ch. 1 (first half) read for lesson 7.13
+GE022||2|CC BY-SA|idiomatic style|S||Python 2 slides: ideas only
+GE023|John DeNero|3|CC BY-NC-SA 4.0|functions, abstraction, recursion, laziness, OOP|R|2, 3, 6|Has moved to a 3rd edition, which was used. 1.4 (designing functions) read in full and the first parts of 1.6 (higher-order functions); about half of 2.8 (lazy evaluation) read closely. 2.4 (local state, first part) and the part on decorators in 1.6 read for module 6
+GE024||3|CC BY-NC-ND 4.0|data thinking, sampling, tests, prediction|S||Skimmed part of the site; uses its own teaching library
+GE025||3|© author, free to read online|ciphers, strings, modular arithmetic|S|12|Project ideas. For project 12.5: the starts of ch. 18 and 19
+GE026||3|CC BY-NC-SA 4.0|10-week course: functions to OOP|S||Notes skimmed; confirms teaching errors and tests early
+GE027||2|© author|classic data structures|S||Contents page only: Python 2, and newer books cover the same ground
+GE028||3|CC BY-NC-SA 4.0|Big O, sets, hash maps, heaps, graphs, crawler|S|8|Nothing to add. For module 8: Implementing Mapping Types, Merge Sort, Priority Queues, Breadth First Search and Linked List (each for the most part)
+GE029||3.0|CC BY-SA 3.0|closures, generators, unittest, HTTP|S||The linked archive copy would not load; its working mirror was skimmed instead
+GE030||2.3|-|-|U||Site refused automated reading (403); also an old edition
+GE031||3|CC BY-SA 3.0|short topic notes from Stack Overflow|S||First 60 of about 1,100 pages collected and searched
+GE032||3.x|not stated|web stack overview, deployment|S||50 pages collected and searched; tool advice is dated
+GE033||3|not stated|functional programming|S||The page is only a short introduction to the report
+GE034||3|© author, free PDF|full first course, algorithms, graphs|S||PDF from the archive skimmed
+GE035||3|CC BY-NC-SA (per the list)|vector and raster maps, projections|S|11|For guide 11.10, the starts of ch. 1 and 3
+GE036||3|open licence (type not stated)|spatial statistics|S||More advanced than the guide needs
+GE037|Google|3|CC BY 4.0|strings, lists, files, regex, exercises|S||Now updated to Python 3 despite the list's label
+GE038|Google|3.10+|not stated|style and safe habits|S|7|Nothing to add. The parts on lint, function length and naming read for lesson 7.12
+GE039||2|not stated|HDFS, MapReduce, Spark|S||Dated and needs a cluster; not taught
+GE040||3|commercial|NLP|K||Needs a Packt account
+GE041||3.8|CC BY-NC-SA 4.0|beginner course, simple graphics, CGI|S||The site's security certificate has expired; opened over http
+GE042|Kenneth Reitz, Real Python|3.13-3.14|CC BY-NC-SA 3.0|setup, environments, packaging, tools|S|4|Now current, despite the "2.6" label; most of the virtual environments page read closely. Structuring Your Project (most) and Virtual Environments (first half) read for module 4
+GE043||3|CC BY-NC-SA 4.0|beginner course, venv, debugging|S||Needs clean-up of Python 2 asides
+GE044||3|GNU FDL|interactive beginner course|S||60 of about 260 sections collected and searched
+GE045||2|GNU FDL|beginner course|K||Older edition of the same book
+GE046||2.5|GNU FDL|beginner course|K||Older edition of the same book
+GE047||3|GNU FDL|beginner course|S||Close variant of the RLE edition below
+GE048||3|GNU FDL|beginner course, events, list algorithms|S||Nothing to add
+GE049||3|© author, free to read online|bytecode, frames, eval loop|S||Contents page only; chapters load in an interactive reader
+GE050||3|not stated|args, generators, decorators, collections|S|6|Short focused chapters. Ch. 7 (decorators) and 27 (context managers) mostly read for module 6, and the main part of ch. 3 (generators). Ch. 10 (slots) for lesson 6.9
+GE051|OpenTechSchool|3|CC BY-SA 3.0|first steps with turtle|S||Nothing to add
+GE052||2.3|not stated|first programs|S||Landing page only; the same author's book is Learn to Program Using Python
+GE053||2.7|© author|workshop notes|S||Python 2: one page, ideas only
+GE054||3|CC BY-NC-SA (list says CC BY)|full first course with checkpoints|R|1, 2|Read in full for modules 1 and 2: 1.1-1.7, 2.1-2.5, 2.7, 3.1, 3.2, 4.1 to 4.4, plus the text of 8.1-8.5 without the practice questions. Some error messages in 1.6 are from older Python versions
+GE055||3.8-3.9|© author, free PDF|NumPy, pandas, statistics|S||A newer 5th edition (2021) exists and was used instead of the linked 2020 one
+GE056||3|CC BY 4.0|formulas, loops, arrays, plotting, OOP|S||Nothing to add
+GE057||3|© author, free to read online|basics through text games|S|12|Project ideas. For module 12: ch. 3, 5, 7, 10, 14 and 16, the first pages of each
+GE058||3|CC BY-NC-SA 4.0 (code MIT)|logic through Pygame|S||Repository README and file list only
+GE059||3.9|CC BY-SA 4.0|wide community notes, data structures|S||Quality varies by contributor
+GE060||-|-|-|U||The site is an empty hosting placeholder
+GE061||3.10|not stated|whole syntax on one page|S||Useful check for the syntax reference
+GE062||3|commercial|-|K||Needs a Packt account
+GE063||-|-|-|U||The domain has been taken over by a gambling site. Do not visit or link
+GE064||-|unclear|-|K||Anonymous upload to the Internet Archive; looks unofficial
+GE065||3|not stated|beginner course in notebooks|S||Landing page and contents only
+GE066|Cody Jackson|2|CC BY-SA 3.0|basics to simple games|S||Python 2: ideas only
+GE067|Alan Gauld|3|Creative Commons (type not stated)|beginner course, databases, networking|S||The start of Network Programming read for guide 11.6
+GE068||2.7 and 3|CC BY 3.0|NumPy, SciPy, Matplotlib, SymPy|S||Some old syntax
+GE069||3.2|CC BY-NC-SA (per the list)|game loops, events, eight games|S|11|Parts of ch. 2 (game loop, events) and ch. 6 read for guide 11.2
+GE070|Akuli|3|not stated|maths for programmers|S||Nothing to add
+GE071||3|CC BY-NC-SA 4.0|simulation, differential equations|S|11|For guide 11.8, the first half of ch. 11 and the start of ch. 4
+GE072||2|© author|computational creativity|S||Python 2 thesis: ideas only
+GE073|Towards AI|3|-|NLP|U||Site refused automated reading (403)
+GE074|Steven Bird, Ewan Klein, Edward Loper|3|CC BY-NC-ND 3.0|tokenising, tagging, classifying text|S|9|Nothing to add. Short parts of ch. 3 and 6 read for lesson 9.16. For project 12.14: the part on naive Bayes in ch. 6
+GE075||3|CC BY-SA 4.0|very gentle basics|S||Nothing to add
+GE076||2.6|CC BY-SA 4.0|very gentle basics|K||Older version; the Python 3 one is above
+GE077||2 and 3|not stated|2 versus 3 decision|S||Out of date: the choice no longer exists
+GE078|Lennart Regebro|2 to 3|© author|porting old code|S||Only useful for reading old code
+GE079||2|GNU FDL|school course|S||Python 2: ideas only
+GE080||3|-|-|U||404: the site and its repository are both gone
+GE081||3|CC BY-NC-SA 4.0 (code MIT)|CLI, data cleaning, GUI and quiz projects|S|11, 12|For guide 11.1 and module 12: Tkinter introduction, Multiple choice questions, Python CLI application, Data cleansing, Markdown input and Square Tic Tac Toe AI, the first part of each
+GE082||2 and 3|commercial|-|K||Commercial Apress book in a third-party upload; looks unofficial
+GE083||3|CC BY-NC-SA 4.0|Big O, stacks, recursion, sorting, trees, graphs|S|8|Contents, plus 70 of about 145 sections collected and searched. For module 8: 2.3 (Big O), the start of 2.6 (lists) and of 3.7 (balanced symbols). For project 12.12: the first half of Exploring a Maze
+GE084|Paul Vincent Craven|3|© author|Pygame|S||Introduction and contents only
+GE085||3|CC BY-SA / CC BY-NC-SA (site states both)|drills on conditions and loops|S||Exercise ideas
+GE086|Jan Erik Solem|2|CC BY-NC-ND 3.0 US (draft)|image processing, features|S||Python 2: ideas only
+GE087||2.6|CC BY-NC-ND 3.0|very gentle basics|S||Python 2: ideas only
+GE088||3.12-3.14|CC BY-NC-SA 4.0|modern basics with typing, testing and git|S|2, 5, 6|Very current (updated December 2026); skimmed. The part on Mypy and names in ch. 4 for lesson 6.8
+GE089||3|CC BY-NC-SA 4.0|signals, filters, radio|S|11|For guide 11.9, the start of Filters and the part on the FFT
+GE090||3|-|-|U||Address no longer exists (domain does not resolve)
+GE091|Python Software Foundation|2.7|PSF|-|K||Python 2 documentation; Python 2 ended in 2020
+GE092||2.7|not stated|quick reference|K||Opened from the archive; a Python 2 reference, replaced by the official documentation
+GE093|Python Software Foundation|3.15|PSF|everything|S|all|The authority when books disagree; tutorial, topic guides and language reference collected. The copy module page, data model 3.1 and parts of the programming FAQ read for lesson 3.6. For module 1: setup pages for Windows, macOS and Linux; tutorial parts on the prompt, numbers, text, formatting, errors and floating point; the string methods, format mini-language, truth testing and comparisons; print, input, int, float and round. For module 2: tutorial 4.2 to 4.9, the reference pages on while and match (overview and guards), the random module's main functions, and seven functions of the math module. For module 3: tutorial ch. 5, the sorting guide, and the entries of the list, dict, set and Counter methods that the pages use. For modules 4 to 6: tutorial ch. 8 and 12 and sections 6.2-6.4, 7.2, 9.3.5-9.5, the Unicode guide (string type, files), the start of the argparse, enum, functional programming and descriptor guides, and the entries of pathlib, json, csv, dataclasses, abc and Protocol that the pages use. The start of How asyncio works, and the entries of asyncio, concurrent.futures and functools that lessons 6.6 and 6.12-6.14 use. For module 7: parts of the regular expression guide, and the entries of datetime, collections, decimal, statistics, sqlite3 and logging that the pages use
+GE094||3 (older)|CC BY-SA 3.0|patterns, metaprogramming, concurrency|S||Code needs modernising
+GE095|Akuli|3.6+|zlib|friendly beginner tutorial|S||Nothing to add
+GE096||3|CC BY-SA 3.0|four-part course|S||Opening chapters skimmed
+GE097||3|CC BY-NC-ND (code MIT)|NumPy, pandas, Matplotlib, scikit-learn|S|9|Library versions are old. For module 9: Simple Line Plots, Introducing Scikit-Learn and Hyperparameters and Model Validation (first parts). For project 12.14: the start of In Depth: Naive Bayes Classification
+GE098||3|© authors|science basics|S||Nothing to add
+GE099||3.10|© author, free to read online|pandas, cleaning, grouping, time series|S|9|Opening of ch. 5 read closely. Predates pandas 3. For module 9: 5.1, 7.1, 9.1 and 10.1 (first parts)
+GE100||3|CC BY 4.0|basics, files, regex, web, SQL|S|4|All 16 chapters collected and searched. Ch. 7 (files) mostly read for lesson 4.3
+GE101||2.7|CC BY 4.0|same as above|K||Older edition; replaced by Python for Everybody
+GE102||3.7|not stated|automating network devices, regex, SSH|S||60 of about 250 pages collected and searched
+GE103|Kushal Das|3.10|not stated|basics, typing, testing, projects|S||The "latest" address is now the Python 3 edition, despite the "2.7.3" label
+GE104|Kushal Das|3|not stated|basics|K||Older branch of the entry above
+GE105|Safe Hammad|2 and 3|not stated|idioms|S||26 slides, skimmed
+GE106||-|not stated|teaching Python|S||An essay, not a course
+GE107||2|GNU FDL|arrays, statistics, plotting|S||Python 2: ideas only
+GE108|Greg Malcolm|3|MIT|learning by fixing failing tests|S||README and file list only; good model for the checked exercises
+GE109||3.6-3.8|not stated|essentials, NumPy, OOP|R|3|"Variables & Assignment" read in full for lesson 3.6. For module 3: "Generators & Comprehensions" and "Sets & the Collections Module" in full, and most of "Dictionaries"
+GE110||3|commercial|-|K||Needs a Packt account
+GE111|Doug Hellmann|3.7|CC BY-NC-SA 4.0|standard library by example|S|6, 7|70 of about 170 pages collected and searched. functools (caching), contextlib (generator to context manager) and itertools (merging) read for module 6. threading (locks) for lesson 6.13. The part on pattern syntax in re for lesson 7.1
+GE112|Doug Hellmann|2.7|CC BY-NC-SA 3.0|standard library by example|K||Python 2 edition; replaced by the entry above
+GE113||2 and 3|CC BY-SA|very wide topic notes|S||PDF skimmed; used for checking gaps. The part on sockets read for guide 11.6
+GE114|Anand Chitipothu|3|CC BY-NC 4.0|short chapters with problems|S||Exercise ideas
+GE115||mixed 2 and 3|CC BY-SA 4.0|full reference|S||45 pages collected and searched; uneven
+GE116||2.6|CC BY-SA 3.0|full reference|K||Old PDF of the entry above
+GE117||3.7|© authors (code MIT)|numerical methods|S|11|70 pages collected and searched
+GE118||3|CC BY-NC-SA 4.0|42 graded exercises|S|12|Exercise ideas. For project 12.2: exercises 33 and 37
+GE119||3.11|© publisher|broad tutorial|S||45 pages collected and searched; only for checking gaps
+GE120||3.7+|CC BY 4.0|command line, git, testing, packaging|S|4, 7|The listed address is gone; opened on co-author Greg Wilson's site. First fifth of ch. 11 (testing) read closely. Ch. 12.1-12.2, 5.2-5.4 and 14.1 read for module 4. For module 7: ch. 11.2-11.3 and 11.5, parts of ch. 6 and 7 (Git)
+GE121||3|CC BY-NC-SA 4.0|Matplotlib in depth|S|9|Nothing to add. The start of Ten simple rules read for lesson 9.11
+GE122|Scientific Python community|3|CC BY 4.0|NumPy, SciPy, Matplotlib|S|11|Skimmed at its new address. For guide 11.7, the first half of the SymPy page and the part of the SciPy page on optimisation
+GE123|John DeNero|3.2|-|-|K||The link now asks for a Berkeley login; Composing Programs is its successor
+GE124||3.7|CC BY-NC-ND 4.0|beginner course|S||Contents page only
+GE125||3|CC BY-NC 4.0|building small versions of real tools|S|8, 12|For module 12: the starts of Objects and Classes, Parsing Text, An Interpreter, Functions and Closures, A Template Expander and A Database
+GE126|Lennart Regebro|2 to 3|© author|porting old code|K||Same link as Porting to Python 3
+GE127||3.14|site CC BY-NC-SA 3.0; book CC BY-NC-ND|Django with tests first, deployment|S|10|Now a 3rd edition. The first half of Making Our App Production-Ready read for lesson 10.15
+GE128||2.3|© author, code public domain|text processing, regex, parsers|S||Python 2: ideas only
+GE129||3|© author, free to read online|81 small programs|S|12|Project ideas. For module 12: the pages of Guess the Number, Hangman, Maze Runner 2D and Tic-Tac-Toe
+GE130||3|CC BY-NC 3.0|full beginner course with many exercises|R|1|Ch. 2, 3 and 4 read in full for module 1, plus 6.1 and ch. 10 up to 10.6; the rest skimmed. Version 1.1.1 (2024)
+GE131||2.5|CC BY-SA 3.0|Python on the Java platform|S||Python 2 only; not taught
+GE132||3.13-3.14|CC BY-NC-SA 3.0|-|K||Same site as Hitchhiker's Guide to Python!
+GE133|QuantifiedCode|2 and 3|CC NC (type not stated)|common mistakes and fixes|S|7|Feeds the "common mistakes" sections
+GE134||3|CC BY 4.0 (varies by lesson)|text and web data for the humanities|S||The link is an old notice; 45 lessons on the current site collected and searched
+GE135||3|© author|friendly full course|S||35 pages collected and searched
+GE136|PyGObject community|3|not stated|desktop apps with GTK|S|11|GTK 3 is the older version. Skimmed only. The guide on GTK wasn't written: it can't be tested on Windows
+GE137||3|email sign-up|-|K||Asks for an email address
+GE138||3|CC BY-NC-SA 3.0 US|recursion, call stack, memoisation|R|2, 8|Ch. 1 read in full for lessons 2.10 and 2.12. For module 8: parts of ch. 4, 5, 6, 7 and 11
+GE139||2|© author|old standard library|S||Contents page only: Python 2, replaced by Python Module of the Week
+GE140||3|CC BY-NC-SA 4.0|graphs, cellular automata, agents|S|11|For guide 11.8, the starts of ch. 6 and ch. 9
+GE141||3|CC BY-NC (site 3.0, book 4.0)|sound and signals|S|11|For guide 11.9, the starts of ch. 1 and 2 (first edition, HTML)
+GE142||3|CC BY-NC-SA 4.0 (code MIT)|full beginner course|R|1, 2, 3, 5|Ch. 1 and 2 read in full for module 1, plus the string sections of ch. 8. Ch. 3, 5, 6 (to 6.9) and 7 read for module 2, and ch. 10 and 11 in full for module 3. Ch. 4 from 4.5 on for lesson 2.11. Ch. 9 (lists) read in full for lesson 3.6, and a third of ch. 17 (inheritance) read closely. For module 5: ch. 15 from 15.5, ch. 17 from 17.8
+GE143||3|CC BY-NC 3.0|full beginner course|K||Older edition
+GE144||2|CC BY-NC 3.0|full beginner course|K||Older edition
+GE145||3.6|CC BY-NC-ND 4.0|compact syntax notes|S||Check for the syntax reference
+GE146||3|commercial (Manning)|22 small projects|U||The PDF link now leads to a sales page; no free text
+GE147|Massimo Di Pierro|2.7 (partly 3)|CC BY-NC-ND 3.0|web2py framework|S||Framework is little used today
+DJ001|Raymond Penners and contributors|3|not stated|sign-up and social login|S||30 pages collected and searched
+DJ002|django-autocomplete-light contributors|3|not stated|autocomplete form fields|S||Too narrow for a lesson
+DJ003|django-filter contributors|3|not stated|filtering lists|S||Nothing to add
+DJ004|Django Girls|3.10-3.14|CC BY-SA 4.0|first blog in Django|S|10|Now current, despite the "1.11" label. How the Internet works read in full, and the starts of the chapters on the first project and on URLs, for module 10
+DJ005|Django Software Foundation|2.6|BSD|-|K||Django 1.5: old edition
+DJ006|Django Software Foundation|2.7|BSD|-|K||Django 1.7: old edition
+DJ007|Django Software Foundation|2.7-3.5|BSD|-|K||Django 1.9: old edition
+DJ008|Django Software Foundation|2.7-3.5|BSD|-|K||Django 1.10: old edition
+DJ009|Django Software Foundation|3.5+|BSD|-|K||Django 2.2: old edition
+DJ010|Django Software Foundation|3.6+|BSD|-|K||Django 3.1: old edition
+DJ011|Django Software Foundation|3.6+|BSD|-|K||Django 3.2: old edition
+DJ012|Django Software Foundation|3.8+|BSD|full framework|S|10|Newest version in the list, but the official site is now at 6.1, which the lessons will follow; first third of its tutorial part 2 read closely. For module 10, parts 1 to 5 of the tutorial read, some of them for the most part
+DJ013|Django Software Foundation|3.8+|BSD|-|K||Django 4.0: old edition
+DJ014||3|CC BY-SA|REST APIs|S||40-page PDF skimmed; dated
+DJ015||3|commercial|-|K||Needs a Packt account
+DJ016|django-storages contributors|3|not stated|file storage on cloud services|S||Too narrow for a lesson
+DJ017|Joost Cassee, Aljosa Mohorovic|3|MIT|rich-text form field|S||Too narrow for a lesson
+DJ018||3.12-3.14|Creative Commons (MDN terms)|full Django project, server basics|S|10|Client-server overview, Website security, and the parts on models, users, forms and deployment read for the most part, for module 10
+DJ019|Agiliq|2|© Agiliq 2010|sample Django apps|S||Very old Django: project ideas only
+DJ020|Nathan Yergler|2|© author|Django 1.5 course|S||Contents page only: far too old
+DJ021|Leif Azzopardi, David Maxwell|2.7|© authors|full Django project|S||Django 1.7 edition: ideas only
+DJ022|Python Social Auth contributors|3|not stated|social login|S||30 pages collected and searched
+DJ023|Harry J.W. Percival|3.14|see GE127|-|K||Same link as the Testing Goat entry in the general list
+FA001||3|CC BY 4.0|FastAPI notes|S||One page, skimmed
+FA002||3.10+|MIT|APIs, validation, async, security|S|5, 6, 10|Under half of the async page read closely. Python Types Intro (most) read for lesson 5.9; Concurrency and async (first half) for lesson 6.14. For module 10: first steps, path and query parameters, request body, response model, errors, dependencies and security, mostly the first half of each page
+FA003||3.10+|MIT|production project template|S|10|README and backend code listing skimmed. Its layout is used in lesson 10.9 and project 12.18
+FA004||3.11+|© TestDriven Labs|FastAPI with databases, auth, tests|S||20 articles sampled
+FL001||3 (older)|public domain (mostly)|structuring Flask projects|S||Dated in places
+FL002||3.9+|BSD 3-Clause|full framework|S|10|First quarter of the Quickstart read closely. For module 10: the pages on routing, templates, the factory, blueprints, the database, SQLAlchemy, testing and deployment read in part
+FL003||2.7|© publisher|Flask basics|S||Python 2 era: ideas only
+FL004||3.12|© author|full Flask project|S|10|Now current, despite the "0.9" label. For module 10: the main parts of II (templates), III (forms), IV (database), V (users) and XV (structure)
+KI001|Kivy team|3|not stated|touch and desktop apps|S|11|The start of Kv language, and of Events and Properties, read for guide 11.3
+NU001||3.6|CC BY-NC-SA 4.0 (code BSD)|vectorising real problems|S|9|Nothing to add
+NU002||2|not stated|early NumPy manual|K||From 2006; replaced by the NumPy user guide
+NU003||3|BSD 3-Clause (per project)|arrays, broadcasting, indexing|S|9|About half of the broadcasting page read closely. For module 9: parts of the absolute basics, Broadcasting and Copies and views
+PA001||3|not stated|pandas by example|S||One page, skimmed
+PA002||3|-|-|U||410: Bitbucket has deleted the repository
+PA003||3|BSD 3-Clause (per project)|full library|S|9|User guide skimmed; pandas 3 is current
+CL001||2|© author|GPU basics|S||Python 2 lecture notes: ideas only
+CL002||3|MIT|OpenCL from Python|S|11|The welcome page with its example read for guide 11.12
+PR001|Pylons Project|3.10+|not stated|Pyramid step by step|S|11|Steps 1 and 11 read for guide 11.13
+TO001||3|-|-|U||410: Bitbucket has deleted the repository

@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Machine learning: predicting categories | LearnFromRiyan</title>
+<meta name="description" content="Spam or not, which flower, ill or healthy: teach a model to choose, and see what it gets wrong.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%230b6238'/%3E%3Cpath d='M9 8h14M9 16h14M9 24h9' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fontsource/marcellus@5.3.1/files/marcellus-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>@view-transition { navigation: auto; }</style>
+<script>(function (page) {
+  function saved(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+  function prefers(what) { return matchMedia("(prefers-" + what + ")").matches; }
+  var themes = { emerald: "dark", gold: "dark", frost: "light" }, look = saved("pylearner-theme");
+  look = { dark: "emerald", light: "frost" }[look] || look;
+  if (!themes.hasOwnProperty(look)) look = prefers("color-scheme: dark") ? "emerald" : "frost";
+  page.look = look; page.theme = themes[look];
+  if (saved("pylearner-menu") === "closed") page.menu = "closed";
+  try {
+    var seen = +localStorage.getItem("pylearner-seen");
+    localStorage.setItem("pylearner-seen", Date.now());
+    if (Date.now() - seen > 1800000 && !prefers("reduced-motion: reduce")) page.splash = "on";
+  } catch (e) { /* without a memory it would play on every page */ }
+})(document.documentElement.dataset);</script>
+<link rel="stylesheet" href="../style.css">
+<script src="../app.js" defer></script><script src="../python.js" defer></script><script src="../code.js" defer></script><script src="../motion.js" defer></script>
+</head>
+<body data-root="../" data-kind="lesson" data-key="9.14" data-url="lessons/machine-learning-predicting-categories.html" data-exercises="3" data-questions="3" data-word="lesson">
+<a class="skip" href="#main">Skip to the page</a>
+<div class="splash" aria-hidden="true"><div class="half"><b><span>LearnFromRiyan</span><i style="--n:0;top:0.0%"></i><i style="--n:1;top:16.6%"></i><i style="--n:2;top:33.2%"></i></b></div><div class="half"><b><span>LearnFromRiyan</span><i style="--n:3;top:49.8%"></i><i style="--n:4;top:66.4%"></i><i style="--n:5;top:83.0%"></i></b></div></div>
+<div class="glow" aria-hidden="true"><i></i><i></i><i></i></div>
+<header class="top">
+<button type="button" id="menu" aria-expanded="false" aria-controls="side"><span class="bars" aria-hidden="true"></span><span class="word">Menu</span></button>
+<a class="brand" href="../index.html">LearnFromRiyan</a>
+<button type="button" class="open-search">Search</button>
+<div class="themes"><button type="button" id="theme" aria-expanded="false" aria-controls="theme-list">Theme</button>
+<div id="theme-list" role="group" aria-label="Theme" hidden><button type="button" data-look="emerald" aria-pressed="false"><i class="swatch" aria-hidden="true"></i>Emerald</button><button type="button" data-look="gold" aria-pressed="false"><i class="swatch" aria-hidden="true"></i>Black and gold</button><button type="button" data-look="frost" aria-pressed="false"><i class="swatch" aria-hidden="true"></i>Frosted glass</button></div></div>
+</header>
+<div class="shell">
+<nav id="side" aria-label="Course"><details class="group" data-group="module-1"><summary>1. Basics<span class="tally"></span></summary><ul><li><a href="../lessons/setting-up-and-running-python.html" data-lesson="1.1">1.1 Setting up and running Python</a></li><li><a href="../lessons/your-first-program.html" data-lesson="1.2">1.2 Your first program</a></li><li><a href="../lessons/reading-error-messages.html" data-lesson="1.3">1.3 Reading error messages</a></li><li><a href="../lessons/variables.html" data-lesson="1.4">1.4 Variables</a></li><li><a href="../lessons/numbers-and-arithmetic.html" data-lesson="1.5">1.5 Numbers and arithmetic</a></li><li><a href="../lessons/strings.html" data-lesson="1.6">1.6 Strings</a></li><li><a href="../lessons/indexing-and-slicing.html" data-lesson="1.7">1.7 Indexing and slicing</a></li><li><a href="../lessons/string-methods.html" data-lesson="1.8">1.8 String methods</a></li><li><a href="../lessons/f-strings.html" data-lesson="1.9">1.9 Formatting with f-strings</a></li><li><a href="../lessons/input-and-converting-types.html" data-lesson="1.10">1.10 Input and converting types</a></li><li><a href="../lessons/true-false-and-comparisons.html" data-lesson="1.11">1.11 True, False and comparisons</a></li></ul></details><details class="group" data-group="module-2"><summary>2. Control flow and functions<span class="tally"></span></summary><ul><li><a href="../lessons/making-decisions-with-if.html" data-lesson="2.1">2.1 Making decisions with if</a></li><li><a href="../lessons/repeating-with-while.html" data-lesson="2.2">2.2 Repeating with while</a></li><li><a href="../lessons/repeating-with-for.html" data-lesson="2.3">2.3 Repeating with for</a></li><li><a href="../lessons/controlling-loops.html" data-lesson="2.4">2.4 Controlling loops</a></li><li><a href="../lessons/choosing-with-match.html" data-lesson="2.5">2.5 Choosing with match</a></li><li><a href="../lessons/using-ready-made-code.html" data-lesson="2.6">2.6 Using ready-made code</a></li><li><a href="../lessons/writing-functions.html" data-lesson="2.7">2.7 Writing functions</a></li><li><a href="../lessons/return-values.html" data-lesson="2.8">2.8 Return values</a></li><li><a href="../lessons/default-and-keyword-arguments.html" data-lesson="2.9">2.9 Default and keyword arguments</a></li><li><a href="../lessons/scope-and-the-call-stack.html" data-lesson="2.10">2.10 Scope and the call stack</a></li><li><a href="../lessons/breaking-a-problem-into-functions.html" data-lesson="2.11">2.11 Breaking a problem into functions</a></li><li><a href="../lessons/recursion-a-first-look.html" data-lesson="2.12">2.12 Recursion, a first look</a></li></ul></details><details class="group" data-group="module-3"><summary>3. Data structures and comprehensions<span class="tally"></span></summary><ul><li><a href="../lessons/lists.html" data-lesson="3.1">3.1 Lists</a></li><li><a href="../lessons/list-methods.html" data-lesson="3.2">3.2 List methods</a></li><li><a href="../lessons/looping-over-collections.html" data-lesson="3.3">3.3 Looping over collections</a></li><li><a href="../lessons/tuples-and-unpacking.html" data-lesson="3.4">3.4 Tuples and unpacking</a></li><li><a href="../lessons/dictionaries.html" data-lesson="3.5">3.5 Dictionaries</a></li><li><a href="../lessons/references-and-copying.html" data-lesson="3.6">3.6 References and copying</a></li><li><a href="../lessons/sets.html" data-lesson="3.7">3.7 Sets</a></li><li><a href="../lessons/nested-data.html" data-lesson="3.8">3.8 Nested data</a></li><li><a href="../lessons/comprehensions.html" data-lesson="3.9">3.9 Comprehensions</a></li><li><a href="../lessons/functions-as-values.html" data-lesson="3.10">3.10 Functions as values</a></li><li><a href="../lessons/flexible-arguments.html" data-lesson="3.11">3.11 Flexible arguments</a></li><li><a href="../lessons/matching-the-shape-of-data.html" data-lesson="3.12">3.12 Matching the shape of data</a></li></ul></details><details class="group" data-group="module-4"><summary>4. Files, errors, modules and packages<span class="tally"></span></summary><ul><li><a href="../lessons/handling-exceptions.html" data-lesson="4.1">4.1 Handling exceptions</a></li><li><a href="../lessons/raising-exceptions.html" data-lesson="4.2">4.2 Raising exceptions</a></li><li><a href="../lessons/reading-and-writing-text-files.html" data-lesson="4.3">4.3 Reading and writing text files</a></li><li><a href="../lessons/paths-and-folders.html" data-lesson="4.4">4.4 Paths and folders</a></li><li><a href="../lessons/text-unicode-and-bytes.html" data-lesson="4.5">4.5 Text, Unicode and bytes</a></li><li><a href="../lessons/csv-files.html" data-lesson="4.6">4.6 CSV files</a></li><li><a href="../lessons/json-data.html" data-lesson="4.7">4.7 JSON data</a></li><li><a href="../lessons/writing-your-own-modules.html" data-lesson="4.8">4.8 Writing your own modules</a></li><li><a href="../lessons/packages.html" data-lesson="4.9">4.9 Packages</a></li><li><a href="../lessons/virtual-environments.html" data-lesson="4.10">4.10 Virtual environments and installing packages</a></li><li><a href="../lessons/laying-out-a-project.html" data-lesson="4.11">4.11 Laying out a project</a></li><li><a href="../lessons/command-line-programs.html" data-lesson="4.12">4.12 Command-line programs</a></li></ul></details><details class="group" data-group="module-5"><summary>5. Object-oriented Python<span class="tally"></span></summary><ul><li><a href="../lessons/classes-and-objects.html" data-lesson="5.1">5.1 Classes and objects</a></li><li><a href="../lessons/methods-and-attributes.html" data-lesson="5.2">5.2 Methods and attributes</a></li><li><a href="../lessons/printing-and-comparing-objects.html" data-lesson="5.3">5.3 Printing and comparing objects</a></li><li><a href="../lessons/properties.html" data-lesson="5.4">5.4 Properties</a></li><li><a href="../lessons/class-methods-and-static-methods.html" data-lesson="5.5">5.5 Class methods and static methods</a></li><li><a href="../lessons/inheritance.html" data-lesson="5.6">5.6 Inheritance</a></li><li><a href="../lessons/composition.html" data-lesson="5.7">5.7 Composition</a></li><li><a href="../lessons/making-objects-feel-built-in.html" data-lesson="5.8">5.8 Making objects feel built in</a></li><li><a href="../lessons/type-hints-the-basics.html" data-lesson="5.9">5.9 Type hints, the basics</a></li><li><a href="../lessons/data-classes.html" data-lesson="5.10">5.10 Data classes</a></li><li><a href="../lessons/enumerations.html" data-lesson="5.11">5.11 Enumerations</a></li><li><a href="../lessons/your-own-exceptions.html" data-lesson="5.12">5.12 Your own exceptions</a></li><li><a href="../lessons/interfaces.html" data-lesson="5.13">5.13 Interfaces</a></li></ul></details><details class="group" data-group="module-6"><summary>6. Advanced Python<span class="tally"></span></summary><ul><li><a href="../lessons/iterators.html" data-lesson="6.1">6.1 Iterators</a></li><li><a href="../lessons/generators.html" data-lesson="6.2">6.2 Generators</a></li><li><a href="../lessons/generator-expressions-and-itertools.html" data-lesson="6.3">6.3 Generator expressions and itertools</a></li><li><a href="../lessons/closures.html" data-lesson="6.4">6.4 Closures</a></li><li><a href="../lessons/decorators.html" data-lesson="6.5">6.5 Decorators</a></li><li><a href="../lessons/decorators-with-arguments-and-functools.html" data-lesson="6.6">6.6 Decorators with arguments, and functools</a></li><li><a href="../lessons/context-managers.html" data-lesson="6.7">6.7 Context managers</a></li><li><a href="../lessons/type-hints-in-depth.html" data-lesson="6.8">6.8 Type hints in depth</a></li><li><a href="../lessons/attribute-lookup-and-descriptors.html" data-lesson="6.9">6.9 Attribute lookup and descriptors</a></li><li><a href="../lessons/metaclasses-and-class-creation.html" data-lesson="6.10">6.10 Metaclasses and how classes are made</a></li><li><a href="../lessons/how-python-runs-your-code.html" data-lesson="6.11">6.11 How Python runs your code</a></li><li><a href="../lessons/concurrency-choosing-a-tool.html" data-lesson="6.12">6.12 Doing several things at once: choosing a tool</a></li><li><a href="../lessons/threads-and-processes.html" data-lesson="6.13">6.13 Threads and processes</a></li><li><a href="../lessons/async-programming.html" data-lesson="6.14">6.14 Async programming</a></li></ul></details><details class="group" data-group="module-7"><summary>7. Standard library, testing and clean code<span class="tally"></span></summary><ul><li><a href="../lessons/regular-expressions.html" data-lesson="7.1">7.1 Regular expressions</a></li><li><a href="../lessons/dates-and-times.html" data-lesson="7.2">7.2 Dates and times</a></li><li><a href="../lessons/the-collections-module.html" data-lesson="7.3">7.3 The collections module</a></li><li><a href="../lessons/numbers-done-right.html" data-lesson="7.4">7.4 Numbers done right</a></li><li><a href="../lessons/databases-with-sqlite.html" data-lesson="7.5">7.5 Databases with SQLite</a></li><li><a href="../lessons/getting-data-from-the-web.html" data-lesson="7.6">7.6 Getting data from the web</a></li><li><a href="../lessons/logging.html" data-lesson="7.7">7.7 Logging</a></li><li><a href="../lessons/debugging.html" data-lesson="7.8">7.8 Debugging</a></li><li><a href="../lessons/testing-with-pytest.html" data-lesson="7.9">7.9 Testing with pytest</a></li><li><a href="../lessons/better-tests.html" data-lesson="7.10">7.10 Better tests</a></li><li><a href="../lessons/measuring-and-improving-speed.html" data-lesson="7.11">7.11 Measuring and improving speed</a></li><li><a href="../lessons/clean-code.html" data-lesson="7.12">7.12 Clean code</a></li><li><a href="../lessons/designing-larger-programs.html" data-lesson="7.13">7.13 Designing larger programs</a></li><li><a href="../lessons/version-control-with-git.html" data-lesson="7.14">7.14 Version control with Git</a></li></ul></details><details class="group" data-group="module-8"><summary>8. Algorithms and data structures<span class="tally"></span></summary><ul><li><a href="../lessons/big-o.html" data-lesson="8.1">8.1 Big O</a></li><li><a href="../lessons/searching.html" data-lesson="8.2">8.2 Searching</a></li><li><a href="../lessons/simple-sorts.html" data-lesson="8.3">8.3 Simple sorts</a></li><li><a href="../lessons/fast-sorts.html" data-lesson="8.4">8.4 Fast sorts</a></li><li><a href="../lessons/stacks-and-queues.html" data-lesson="8.5">8.5 Stacks and queues</a></li><li><a href="../lessons/linked-lists.html" data-lesson="8.6">8.6 Linked lists</a></li><li><a href="../lessons/hash-tables.html" data-lesson="8.7">8.7 Hash tables</a></li><li><a href="../lessons/recursion-in-depth.html" data-lesson="8.8">8.8 Recursion in depth and backtracking</a></li><li><a href="../lessons/trees.html" data-lesson="8.9">8.9 Trees</a></li><li><a href="../lessons/heaps-and-priority-queues.html" data-lesson="8.10">8.10 Heaps and priority queues</a></li><li><a href="../lessons/graphs.html" data-lesson="8.11">8.11 Graphs</a></li><li><a href="../lessons/shortest-paths.html" data-lesson="8.12">8.12 Shortest paths</a></li><li><a href="../lessons/dynamic-programming.html" data-lesson="8.13">8.13 Dynamic programming</a></li></ul></details><details class="group" data-group="module-9" open><summary>9. Data, charts, machine learning and language<span class="tally"></span></summary><ul><li><a href="../lessons/numpy-arrays.html" data-lesson="9.1">9.1 NumPy arrays</a></li><li><a href="../lessons/selecting-from-arrays.html" data-lesson="9.2">9.2 Selecting from arrays</a></li><li><a href="../lessons/array-maths-and-broadcasting.html" data-lesson="9.3">9.3 Array maths and broadcasting</a></li><li><a href="../lessons/series-and-dataframes.html" data-lesson="9.4">9.4 Series and DataFrames</a></li><li><a href="../lessons/loading-and-selecting-data.html" data-lesson="9.5">9.5 Loading and selecting data</a></li><li><a href="../lessons/cleaning-data.html" data-lesson="9.6">9.6 Cleaning data</a></li><li><a href="../lessons/grouping-and-summarising.html" data-lesson="9.7">9.7 Grouping and summarising</a></li><li><a href="../lessons/joining-and-reshaping.html" data-lesson="9.8">9.8 Joining and reshaping</a></li><li><a href="../lessons/dates-in-pandas.html" data-lesson="9.9">9.9 Dates in pandas</a></li><li><a href="../lessons/charts-with-matplotlib.html" data-lesson="9.10">9.10 Charts with Matplotlib</a></li><li><a href="../lessons/charts-that-explain.html" data-lesson="9.11">9.11 Charts that explain</a></li><li><a href="../lessons/statistics-for-data-work.html" data-lesson="9.12">9.12 Statistics for data work</a></li><li><a href="../lessons/machine-learning-predicting-numbers.html" data-lesson="9.13">9.13 Machine learning: predicting numbers</a></li><li><a href="../lessons/machine-learning-predicting-categories.html" data-lesson="9.14" aria-current=page>9.14 Machine learning: predicting categories</a><ul><li><a href="#what-it-is-and-when-to-use-it">What it is and when to use it</a></li><li><a href="#the-syntax">The syntax</a></li><li><a href="#examples">Examples</a></li><li><a href="#common-mistakes">Common mistakes</a></li><li><a href="#exercises">Exercises</a></li><li><a href="#quiz">Quiz</a></li></ul></li><li><a href="../lessons/machine-learning-a-full-workflow.html" data-lesson="9.15">9.15 Machine learning: a full workflow</a></li><li><a href="../lessons/working-with-language.html" data-lesson="9.16">9.16 Working with language</a></li></ul></details><details class="group" data-group="module-10"><summary>10. Web development<span class="tally"></span></summary><ul><li><a href="../lessons/how-the-web-works.html" data-lesson="10.1">10.1 How the web works</a></li><li><a href="../lessons/flask-your-first-app.html" data-lesson="10.2">10.2 Flask: your first app</a></li><li><a href="../lessons/flask-templates-and-forms.html" data-lesson="10.3">10.3 Flask: templates and forms</a></li><li><a href="../lessons/flask-storing-data.html" data-lesson="10.4">10.4 Flask: storing data</a></li><li><a href="../lessons/flask-users-and-security.html" data-lesson="10.5">10.5 Flask: users and security</a></li><li><a href="../lessons/flask-structure-and-tests.html" data-lesson="10.6">10.6 Flask: structure and tests</a></li><li><a href="../lessons/fastapi-your-first-api.html" data-lesson="10.7">10.7 FastAPI: your first API</a></li><li><a href="../lessons/fastapi-validating-data.html" data-lesson="10.8">10.8 FastAPI: validating data</a></li><li><a href="../lessons/fastapi-dependencies-and-databases.html" data-lesson="10.9">10.9 FastAPI: dependencies and databases</a></li><li><a href="../lessons/fastapi-security-and-tests.html" data-lesson="10.10">10.10 FastAPI: security and tests</a></li><li><a href="../lessons/django-your-first-project.html" data-lesson="10.11">10.11 Django: your first project</a></li><li><a href="../lessons/django-models-and-admin.html" data-lesson="10.12">10.12 Django: models and admin</a></li><li><a href="../lessons/django-templates-and-forms.html" data-lesson="10.13">10.13 Django: templates and forms</a></li><li><a href="../lessons/django-users-and-tests.html" data-lesson="10.14">10.14 Django: users and tests</a></li><li><a href="../lessons/putting-a-site-online.html" data-lesson="10.15">10.15 Putting a site online</a></li></ul></details><details class="group" data-group="module-11"><summary>11. Specialist guides<span class="tally"></span></summary><ul><li><a href="../lessons/tkinter.html" data-lesson="11.1">11.1 Desktop apps with Tkinter</a></li><li><a href="../lessons/pygame.html" data-lesson="11.2">11.2 Games with Pygame</a></li><li><a href="../lessons/kivy.html" data-lesson="11.3">11.3 Touch and mobile apps with Kivy</a></li><li><a href="../lessons/office-files-and-email.html" data-lesson="11.4">11.4 Office files and email</a></li><li><a href="../lessons/images.html" data-lesson="11.5">11.5 Working with images</a></li><li><a href="../lessons/sockets.html" data-lesson="11.6">11.6 Network programming with sockets</a></li><li><a href="../lessons/scipy-and-sympy.html" data-lesson="11.7">11.7 Science maths with SciPy and SymPy</a></li><li><a href="../lessons/simulation.html" data-lesson="11.8">11.8 Simulation and complex systems</a></li><li><a href="../lessons/sound-and-signals.html" data-lesson="11.9">11.9 Sound and signals</a></li><li><a href="../lessons/maps.html" data-lesson="11.10">11.10 Maps and geographic data</a></li><li><a href="../lessons/biology.html" data-lesson="11.11">11.11 Biology with Biopython</a></li><li><a href="../lessons/gpu-computing.html" data-lesson="11.12">11.12 GPU computing with PyOpenCL</a></li><li><a href="../lessons/pyramid-and-tornado.html" data-lesson="11.13">11.13 Other web frameworks: Pyramid and Tornado</a></li></ul></details><details class="group" data-group="module-12"><summary>12. Projects<span class="tally"></span></summary><ul><li><a href="../lessons/number-guessing-game.html" data-lesson="12.1">12.1 Number guessing game</a></li><li><a href="../lessons/tip-and-bill-splitter.html" data-lesson="12.2">12.2 Tip and bill splitter</a></li><li><a href="../lessons/hangman.html" data-lesson="12.3">12.3 Hangman</a></li><li><a href="../lessons/quiz-game.html" data-lesson="12.4">12.4 Quiz game</a></li><li><a href="../lessons/secret-messages.html" data-lesson="12.5">12.5 Secret messages</a></li><li><a href="../lessons/expense-tracker.html" data-lesson="12.6">12.6 Expense tracker</a></li><li><a href="../lessons/to-do-command-line.html" data-lesson="12.7">12.7 To-do list for the command line</a></li><li><a href="../lessons/text-adventure.html" data-lesson="12.8">12.8 Text adventure</a></li><li><a href="../lessons/contact-book.html" data-lesson="12.9">12.9 Contact book with a database</a></li><li><a href="../lessons/log-analyser.html" data-lesson="12.10">12.10 Log file analyser</a></li><li><a href="../lessons/unbeatable-tic-tac-toe.html" data-lesson="12.11">12.11 Unbeatable tic-tac-toe</a></li><li><a href="../lessons/maze-maker.html" data-lesson="12.12">12.12 Maze maker and solver</a></li><li><a href="../lessons/sales-report.html" data-lesson="12.13">12.13 Sales data report</a></li><li><a href="../lessons/spam-filter.html" data-lesson="12.14">12.14 Spam filter</a></li><li><a href="../lessons/small-language.html" data-lesson="12.15">12.15 A small programming language</a></li><li><a href="../lessons/static-site-generator.html" data-lesson="12.16">12.16 Static site generator</a></li><li><a href="../lessons/blog-with-flask.html" data-lesson="12.17">12.17 A blog with Flask</a></li><li><a href="../lessons/task-api-with-fastapi.html" data-lesson="12.18">12.18 A task API with FastAPI</a></li><li><a href="../lessons/library-with-django.html" data-lesson="12.19">12.19 Library catalogue with Django</a></li></ul></details><details class="group" data-group="how-to"><summary>How do I…<span class="tally"></span></summary><ul><li><a href="../how-to/average-per-group.html">calculate an average per group?</a></li><li><a href="../how-to/calculate-days-between-two-dates.html">calculate the days between two dates?</a></li><li><a href="../how-to/check-if-a-file-exists.html">check if a file exists?</a></li><li><a href="../how-to/check-the-type-of-a-value.html">check the type of a value?</a></li><li><a href="../how-to/copy-a-list-or-dictionary.html">copy a list or dictionary?</a></li><li><a href="../how-to/copy-move-or-delete-a-file.html">copy, move or delete a file?</a></li><li><a href="../how-to/count-the-words-in-a-text.html">count the words in a text?</a></li><li><a href="../how-to/find-the-most-common-item.html">count things and find the most common one?</a></li><li><a href="../how-to/deal-with-missing-values.html">deal with missing values in a table?</a></li><li><a href="../how-to/do-several-things-at-once.html">do several slow things at the same time?</a></li><li><a href="../how-to/download-a-file.html">download a file from the web?</a></li><li><a href="../how-to/find-all-numbers-in-a-text.html">find all the numbers in a text?</a></li><li><a href="../how-to/find-the-largest-items.html">find the largest few items?</a></li><li><a href="../how-to/find-the-position-of-an-item.html">find the position of an item?</a></li><li><a href="../how-to/find-similar-words.html">find words that are nearly the same?</a></li><li><a href="../how-to/flatten-a-nested-list.html">flatten a list of lists?</a></li><li><a href="../how-to/install-a-package.html">install a package?</a></li><li><a href="../how-to/remember-results.html">keep a function from doing the same work twice?</a></li><li><a href="../how-to/read-a-setting-from-the-environment.html">keep a password or key out of my code?</a></li><li><a href="../how-to/ask-until-the-answer-is-valid.html">keep asking until the answer is valid?</a></li><li><a href="../how-to/filter-a-list.html">keep only some items of a list?</a></li><li><a href="../how-to/line-up-text-in-columns.html">line up text in columns?</a></li><li><a href="../how-to/list-all-files-in-a-folder.html">list all the files in a folder?</a></li><li><a href="../how-to/make-a-bar-chart.html">make a bar chart?</a></li><li><a href="../how-to/make-a-random-choice.html">make a random choice?</a></li><li><a href="../how-to/make-a-safe-password.html">make a safe password or a random code?</a></li><li><a href="../how-to/zip-and-unzip-files.html">make or open a zip file?</a></li><li><a href="../how-to/print-an-object-nicely.html">make print show something useful for my object?</a></li><li><a href="../how-to/measure-how-long-something-takes.html">measure how long something takes?</a></li><li><a href="../how-to/merge-two-dictionaries.html">merge two dictionaries?</a></li><li><a href="../how-to/print-without-a-new-line.html">print without starting a new line?</a></li><li><a href="../how-to/read-a-csv-file.html">read a CSV file?</a></li><li><a href="../how-to/read-a-file.html">read a text file?</a></li><li><a href="../how-to/read-an-excel-file.html">read an Excel file?</a></li><li><a href="../how-to/read-and-write-json.html">read and write JSON?</a></li><li><a href="../how-to/remove-an-item-from-a-list.html">remove an item from a list or a dictionary?</a></li><li><a href="../how-to/remove-duplicates-from-a-list.html">remove duplicates from a list?</a></li><li><a href="../how-to/rename-many-files.html">rename many files at once?</a></li><li><a href="../how-to/repeat-something-n-times.html">repeat something a number of times?</a></li><li><a href="../how-to/replace-text-in-a-file.html">replace text in a file?</a></li><li><a href="../how-to/reverse-a-list-or-text.html">reverse a list or a text?</a></li><li><a href="../how-to/round-a-number.html">round a number?</a></li><li><a href="../how-to/run-a-python-file.html">run a Python file?</a></li><li><a href="../how-to/save-objects-to-a-file.html">save my own objects to a file?</a></li><li><a href="../how-to/send-an-email.html">send an email?</a></li><li><a href="../how-to/send-data-to-an-api.html">send data to an API?</a></li><li><a href="../how-to/share-a-folder-on-your-network.html">share a folder on my network?</a></li><li><a href="../how-to/show-the-date-and-time.html">show today&#x27;s date and the time?</a></li><li><a href="../how-to/sort-a-dictionary-by-value.html">sort a dictionary by its values?</a></li><li><a href="../how-to/sort-a-list-of-dictionaries.html">sort a list of dictionaries?</a></li><li><a href="../how-to/sort-a-list-of-objects.html">sort a list of my own objects?</a></li><li><a href="../how-to/sort-a-list.html">sort a list?</a></li><li><a href="../how-to/split-a-list-into-chunks.html">split a list into chunks?</a></li><li><a href="../how-to/split-a-text-at-several-signs.html">split a text at several different signs?</a></li><li><a href="../how-to/run-another-program.html">start another program from Python?</a></li><li><a href="../how-to/stop-a-program.html">stop a program early?</a></li><li><a href="../how-to/swap-two-variables.html">swap two variables?</a></li><li><a href="../how-to/join-a-list-into-text.html">turn a list into text?</a></li><li><a href="../how-to/turn-text-into-a-number.html">turn text into a number?</a></li><li><a href="../how-to/write-to-a-file.html">write to a file?</a></li></ul></details><details class="group" data-group="syntax"><summary>Syntax reference<span class="tally"></span></summary><ul><li><a href="../syntax/values-and-operators.html">Values and operators</a></li><li><a href="../syntax/strings.html">Strings</a></li><li><a href="../syntax/control-flow.html">Control flow</a></li><li><a href="../syntax/functions.html">Functions</a></li><li><a href="../syntax/collections.html">Lists, tuples, dictionaries and sets</a></li><li><a href="../syntax/files-and-errors.html">Files and errors</a></li><li><a href="../syntax/classes.html">Classes</a></li><li><a href="../syntax/advanced-features.html">Advanced features</a></li></ul></details><a class="single" href="../progress.html">Your progress</a></nav>
+<main id="main" class="lesson">
+<h1>Machine learning: predicting categories</h1>
+<p class="lead">Spam or not, which flower, ill or healthy: teach a model to choose, and see what it gets wrong.</p>
+<p class="facts">Lesson 9.14, in Data, charts, machine learning and language.
+ You should already know predicting numbers (lesson 9.13).
+</p>
+<h2 id="what-it-is-and-when-to-use-it">What it is and when to use it</h2>
+<p>Will this customer leave? Is this mail spam? Which flower is this? The answer isn’t a number, but one of a few <strong>classes</strong>. Predicting that is called <strong>classification</strong>.</p>
+<p>You work in the same way as in <a href="../lessons/machine-learning-predicting-numbers.html">the previous lesson</a>: features, a target, split, <code class="short">fit</code>, <code class="short">predict</code>. What’s different is how you measure success. “95 percent right” sounds great. But if only 5 in 100 people have the illness, a “model” that always says <em>healthy</em> is also 95 percent right, and it never finds anyone. So you have to look at <em>which</em> mistakes it makes.</p>
+<h2 id="the-syntax">The syntax</h2>
+<div class="syntax"><pre class="show"><code>from sklearn.metrics import classification_report, confusion_matrix
+from sklearn.neighbors import KNeighborsClassifier
+
+model = KNeighborsClassifier(n_neighbors=5)
+model.fit(X_train, y_train)
+model.score(X_test, y_test)
+model.predict_proba(X_test)
+confusion_matrix(y_test, model.predict(X_test))</code></pre><dl><div><dt><code>KNeighborsClassifier(n_neighbors=5)</code></dt><dd>Looks at the 5 examples that are most alike, and lets them vote.</dd></div><div><dt><code>model.score(X_test, y_test)</code></dt><dd>The part that’s right: the <strong>accuracy</strong>.</dd></div><div><dt><code>model.predict_proba(X_test)</code></dt><dd>How sure it is: a probability for each class.</dd></div><div><dt><code>confusion_matrix(</code></dt><dd>A table: what it really was (rows) against what the model said (columns).</dd></div></dl></div>
+<h3 id="four-well-known-models">Four well-known models</h3>
+<ul><li><code class="short">LogisticRegression</code> gives each feature a weight. It’s simple and quick, and a good start.</li><li><code class="short">KNeighborsClassifier</code> asks: who looks most like this? Bring the features to the same scale first.</li><li><code class="short">DecisionTreeClassifier</code> asks a series of questions. You can read it, but it overfits easily.</li><li><code class="short">RandomForestClassifier</code> lets a hundred trees vote. It’s strong, without much tuning.</li></ul>
+<h3 id="two-kinds-of-mistakes">Two kinds of mistakes</h3>
+<p>For a yes-or-no question, such as “is it spam?”:</p>
+<ul><li><strong>Precision</strong>: when it says spam, how often is that right?</li><li><strong>Recall</strong>: of all the spam, how much does it find?</li></ul>
+<p>You can’t have both at 100 percent. A strict filter lets some spam through. A keen one throws away good mail. Which mistake is worse? That depends on what it’s for, and you decide that, not the computer.</p>
+<h2 id="examples">Examples</h2>
+<h3 id="which-flower-is-it">Which flower is it?</h3>
+<figure class="code" id="code-1" data-typed=""><figcaption>150 irises</figcaption><div class="editor"><div class="layers"><pre aria-hidden="true"><code>from sklearn.datasets import load_iris
+from sklearn.metrics import confusion_matrix
+from sklearn.model_selection import train_test_split
+from sklearn.neighbors import KNeighborsClassifier
+
+iris = load_iris()
+print(iris.feature_names)
+print(iris.target_names, iris.data.shape)
+
+X_train, X_test, y_train, y_test = train_test_split(
+    iris.data, iris.target, test_size=0.3, random_state=4, stratify=iris.target)
+
+model = KNeighborsClassifier(n_neighbors=5).fit(X_train, y_train)
+print(&quot;right:&quot;, f&quot;{model.score(X_test, y_test):.0%}&quot;)
+print(confusion_matrix(y_test, model.predict(X_test)))
+
+flower = [[5.9, 3.0, 4.9, 1.7]]
+print(iris.target_names[model.predict(flower)], model.predict_proba(flower))
+</code></pre><textarea rows="18" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code: 150 irises" aria-describedby="editor-help">
+from sklearn.datasets import load_iris
+from sklearn.metrics import confusion_matrix
+from sklearn.model_selection import train_test_split
+from sklearn.neighbors import KNeighborsClassifier
+
+iris = load_iris()
+print(iris.feature_names)
+print(iris.target_names, iris.data.shape)
+
+X_train, X_test, y_train, y_test = train_test_split(
+    iris.data, iris.target, test_size=0.3, random_state=4, stratify=iris.target)
+
+model = KNeighborsClassifier(n_neighbors=5).fit(X_train, y_train)
+print(&quot;right:&quot;, f&quot;{model.score(X_test, y_test):.0%}&quot;)
+print(confusion_matrix(y_test, model.predict(X_test)))
+
+flower = [[5.9, 3.0, 4.9, 1.7]]
+print(iris.target_names[model.predict(flower)], model.predict_proba(flower))</textarea></div></div><div class="actions"><button type="button" class="run">Run</button><button type="button" class="plain reset" hidden>Undo my changes</button><span class="state" role="status"></span></div><div class="paper"><p>Output</p><pre tabindex="0" aria-label="Output">[&#x27;sepal length (cm)&#x27;, &#x27;sepal width (cm)&#x27;, &#x27;petal length (cm)&#x27;, &#x27;petal width (cm)&#x27;]
+[&#x27;setosa&#x27; &#x27;versicolor&#x27; &#x27;virginica&#x27;] (150, 4)
+right: 98%
+[[15  0  0]
+ [ 0 14  1]
+ [ 0  0 15]]
+[&#x27;virginica&#x27;] [[0.  0.4 0.6]]</pre></div></figure>
+<p>This famous little dataset comes with scikit-learn. In the table, each row is a real kind, and each column what the model said. On the diagonal, it was right. One versicolor was taken for a virginica.</p>
+<p><code class="short">stratify</code> makes sure that each kind is equally present in both parts.</p>
+<h3 id="97-percent-right-and-useless">97 percent right, and useless</h3>
+<figure class="code" id="code-2" data-typed=""><figcaption>A rare illness</figcaption><div class="editor"><div class="layers"><pre aria-hidden="true"><code>import numpy as np
+from sklearn.dummy import DummyClassifier
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import precision_score, recall_score
+from sklearn.model_selection import train_test_split
+
+rng = np.random.default_rng(2)
+ill = rng.random(5000) &lt; 0.03
+X = np.column_stack([rng.normal(0, 1, 5000) + 2.0 * ill, rng.normal(0, 1, 5000) + 1.2 * ill])
+X_train, X_test, y_train, y_test = train_test_split(X, ill, random_state=1, stratify=ill)
+
+models = {
+    &quot;always says healthy&quot;: DummyClassifier(strategy=&quot;most_frequent&quot;),
+    &quot;ordinary model&quot;: LogisticRegression(),
+    &quot;takes illness seriously&quot;: LogisticRegression(class_weight=&quot;balanced&quot;),
+}
+for name, model in models.items():
+    said = model.fit(X_train, y_train).predict(X_test)
+    print(f&quot;{name:24} right {(said == y_test).mean():.0%}, &quot;
+          f&quot;finds {recall_score(y_test, said):.0%} of the ill, &quot;
+          f&quot;right about {precision_score(y_test, said, zero_division=0):.0%} of those&quot;)
+</code></pre><textarea rows="21" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code: A rare illness" aria-describedby="editor-help">
+import numpy as np
+from sklearn.dummy import DummyClassifier
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import precision_score, recall_score
+from sklearn.model_selection import train_test_split
+
+rng = np.random.default_rng(2)
+ill = rng.random(5000) &lt; 0.03
+X = np.column_stack([rng.normal(0, 1, 5000) + 2.0 * ill, rng.normal(0, 1, 5000) + 1.2 * ill])
+X_train, X_test, y_train, y_test = train_test_split(X, ill, random_state=1, stratify=ill)
+
+models = {
+    &quot;always says healthy&quot;: DummyClassifier(strategy=&quot;most_frequent&quot;),
+    &quot;ordinary model&quot;: LogisticRegression(),
+    &quot;takes illness seriously&quot;: LogisticRegression(class_weight=&quot;balanced&quot;),
+}
+for name, model in models.items():
+    said = model.fit(X_train, y_train).predict(X_test)
+    print(f&quot;{name:24} right {(said == y_test).mean():.0%}, &quot;
+          f&quot;finds {recall_score(y_test, said):.0%} of the ill, &quot;
+          f&quot;right about {precision_score(y_test, said, zero_division=0):.0%} of those&quot;)</textarea></div></div><div class="actions"><button type="button" class="run">Run</button><button type="button" class="plain reset" hidden>Undo my changes</button><span class="state" role="status"></span></div><div class="paper"><p>Output</p><pre tabindex="0" aria-label="Output">always says healthy      right 97%, finds 0% of the ill, right about 0% of those
+ordinary model           right 98%, finds 26% of the ill, right about 69% of those
+takes illness seriously  right 87%, finds 88% of the ill, right about 15% of those</pre></div></figure>
+<p>Look only at “right”, and the first model is nearly as good as the second, though it never finds anyone. With <code>class_weight=&quot;balanced&quot;</code>, a missed patient counts as heavily as a false alarm. It finds most of them, and in return it worries many healthy people: only one in seven alarms is right. For a first test, followed by a better one, that may be just what you want.</p>
+<h3 id="a-tree-that-you-can-read">A tree that you can read</h3>
+<figure class="code" id="code-3" data-typed=""><figcaption>Questions and answers</figcaption><div class="editor"><div class="layers"><pre aria-hidden="true"><code>import pandas as pd
+from sklearn.tree import DecisionTreeClassifier, export_text
+
+visits = pd.DataFrame({
+    &quot;pages&quot;:   [1, 2, 9, 12, 3, 15, 8, 1, 11, 2, 7, 14],
+    &quot;minutes&quot;: [1, 1, 6, 2, 9, 12, 7, 2, 8, 1, 2, 9],
+    &quot;member&quot;:  [0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 0],
+    &quot;buys&quot;:    [&quot;no&quot;, &quot;no&quot;, &quot;yes&quot;, &quot;no&quot;, &quot;yes&quot;, &quot;yes&quot;, &quot;yes&quot;, &quot;no&quot;, &quot;yes&quot;, &quot;no&quot;, &quot;no&quot;, &quot;yes&quot;],
+})
+X = visits[[&quot;pages&quot;, &quot;minutes&quot;, &quot;member&quot;]]
+tree = DecisionTreeClassifier(max_depth=2, random_state=0).fit(X, visits[&quot;buys&quot;])
+
+print(export_text(tree, feature_names=list(X.columns)))
+print(tree.predict(pd.DataFrame({&quot;pages&quot;: [2], &quot;minutes&quot;: [5], &quot;member&quot;: [0]})))
+</code></pre><textarea rows="14" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code: Questions and answers" aria-describedby="editor-help">
+import pandas as pd
+from sklearn.tree import DecisionTreeClassifier, export_text
+
+visits = pd.DataFrame({
+    &quot;pages&quot;:   [1, 2, 9, 12, 3, 15, 8, 1, 11, 2, 7, 14],
+    &quot;minutes&quot;: [1, 1, 6, 2, 9, 12, 7, 2, 8, 1, 2, 9],
+    &quot;member&quot;:  [0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 0],
+    &quot;buys&quot;:    [&quot;no&quot;, &quot;no&quot;, &quot;yes&quot;, &quot;no&quot;, &quot;yes&quot;, &quot;yes&quot;, &quot;yes&quot;, &quot;no&quot;, &quot;yes&quot;, &quot;no&quot;, &quot;no&quot;, &quot;yes&quot;],
+})
+X = visits[[&quot;pages&quot;, &quot;minutes&quot;, &quot;member&quot;]]
+tree = DecisionTreeClassifier(max_depth=2, random_state=0).fit(X, visits[&quot;buys&quot;])
+
+print(export_text(tree, feature_names=list(X.columns)))
+print(tree.predict(pd.DataFrame({&quot;pages&quot;: [2], &quot;minutes&quot;: [5], &quot;member&quot;: [0]})))</textarea></div></div><div class="actions"><button type="button" class="run">Run</button><button type="button" class="plain reset" hidden>Undo my changes</button><span class="state" role="status"></span></div><div class="paper"><p>Output</p><pre tabindex="0" aria-label="Output">|--- minutes &lt;= 4.00
+|   |--- class: no
+|--- minutes &gt;  4.00
+|   |--- class: yes
+
+[&#x27;yes&#x27;]</pre></div></figure>
+<p>The model has found that one question is enough: do they stay longer than 4 minutes? Models like this are popular where you have to explain a decision. (Twelve visits are far too few for a real conclusion, of course.)</p>
+<h3 id="a-realistic-one-how-strict-should-the-model-be">A realistic one: how strict should the model be?</h3>
+<figure class="code" id="code-4" data-typed=""><figcaption>Simple or complicated, strict or keen</figcaption><div class="editor"><div class="layers"><pre aria-hidden="true"><code>import numpy as np
+from sklearn.datasets import load_breast_cancer
+from sklearn.model_selection import train_test_split
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+
+data = load_breast_cancer()
+X_train, X_test, y_train, y_test = train_test_split(data.data, data.target, random_state=0, stratify=data.target)
+
+for k in [1, 5, 15, 150]:
+    model = make_pipeline(StandardScaler(), KNeighborsClassifier(k)).fit(X_train, y_train)
+    print(f&quot;{k:&gt;3} neighbours: training {model.score(X_train, y_train):.0%}, test {model.score(X_test, y_test):.0%}&quot;)
+
+model = make_pipeline(StandardScaler(), KNeighborsClassifier(15)).fit(X_train, y_train)
+sure = model.predict_proba(X_test)[:, 0]              # how sure is it that the tumour is malignant?
+malignant = y_test == 0
+for border in [0.5, 0.2]:
+    alarm = sure &gt;= border
+    print(f&quot;alarm from {border:.0%}: missed {(malignant &amp; ~alarm).sum()} of {malignant.sum()}, &quot;
+          f&quot;false alarms {(~malignant &amp; alarm).sum()} of {(~malignant).sum()}&quot;)
+</code></pre><textarea rows="21" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code: Simple or complicated, strict or keen" aria-describedby="editor-help">
+import numpy as np
+from sklearn.datasets import load_breast_cancer
+from sklearn.model_selection import train_test_split
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+
+data = load_breast_cancer()
+X_train, X_test, y_train, y_test = train_test_split(data.data, data.target, random_state=0, stratify=data.target)
+
+for k in [1, 5, 15, 150]:
+    model = make_pipeline(StandardScaler(), KNeighborsClassifier(k)).fit(X_train, y_train)
+    print(f&quot;{k:&gt;3} neighbours: training {model.score(X_train, y_train):.0%}, test {model.score(X_test, y_test):.0%}&quot;)
+
+model = make_pipeline(StandardScaler(), KNeighborsClassifier(15)).fit(X_train, y_train)
+sure = model.predict_proba(X_test)[:, 0]              # how sure is it that the tumour is malignant?
+malignant = y_test == 0
+for border in [0.5, 0.2]:
+    alarm = sure &gt;= border
+    print(f&quot;alarm from {border:.0%}: missed {(malignant &amp; ~alarm).sum()} of {malignant.sum()}, &quot;
+          f&quot;false alarms {(~malignant &amp; alarm).sum()} of {(~malignant).sum()}&quot;)</textarea></div></div><div class="actions"><button type="button" class="run">Run</button><button type="button" class="plain reset" hidden>Undo my changes</button><span class="state" role="status"></span></div><div class="paper"><p>Output</p><pre tabindex="0" aria-label="Output">  1 neighbours: training 100%, test 95%
+  5 neighbours: training 98%, test 95%
+ 15 neighbours: training 98%, test 95%
+150 neighbours: training 91%, test 90%
+alarm from 50%: missed 6 of 53, false alarms 1 of 90
+alarm from 20%: missed 2 of 53, false alarms 13 of 90</pre></div></figure>
+<p>With 1 neighbour, the model knows the training part by heart: 100 percent. That says nothing, because for new cases it does no better than with 5 or 15. With 150, it’s too coarse.</p>
+<p>And then: from which probability do you sound the alarm? At 50 percent, some sick people are missed. At 20 percent, fewer are missed, and there are more false alarms. That choice belongs to a doctor, not to the default setting of a package. (This is an exercise with a well-known dataset. A real medical test needs a great deal more.)</p>
+<p class="try"><strong>Try this:</strong> at which border does it miss nobody? How many false alarms does that cost?</p>
+<h2 id="common-mistakes">Common mistakes</h2>
+<h3 id="only-looking-at-the-accuracy">Only looking at the accuracy</h3>
+<p>If one class is much larger than the other, a high accuracy means nothing. Always look at the confusion matrix, and compare with a <code class="short">DummyClassifier</code>.</p>
+<h3 id="features-on-different-scales">Features on different scales</h3>
+<figure class="code" id="code-5" data-typed=""><figcaption>Income shouts, age whispers<span class="mark wrong">Has a bug</span></figcaption><div class="editor"><div class="layers"><pre aria-hidden="true"><code>import numpy as np
+from sklearn.neighbors import KNeighborsClassifier
+
+X = np.array([[20, 30000], [22, 60000], [61, 31000], [65, 59000]])       # age and income
+y = [&quot;young&quot;, &quot;young&quot;, &quot;old&quot;, &quot;old&quot;]
+model = KNeighborsClassifier(1).fit(X, y)
+print(model.predict([[21, 58900]]))
+</code></pre><textarea rows="7" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code: Income shouts, age whispers" aria-describedby="editor-help">
+import numpy as np
+from sklearn.neighbors import KNeighborsClassifier
+
+X = np.array([[20, 30000], [22, 60000], [61, 31000], [65, 59000]])       # age and income
+y = [&quot;young&quot;, &quot;young&quot;, &quot;old&quot;, &quot;old&quot;]
+model = KNeighborsClassifier(1).fit(X, y)
+print(model.predict([[21, 58900]]))</textarea></div></div><div class="actions"><button type="button" class="run">Run</button><button type="button" class="plain reset" hidden>Undo my changes</button><span class="state" role="status"></span></div><div class="paper"><p>Output</p><pre tabindex="0" aria-label="Output">[&#x27;old&#x27;]</pre></div></figure>
+<p>Someone of 21 is “old”? For the distance, 100 euros difference in income counts far more than 44 years. Bring the columns to the same scale, with <code class="short">StandardScaler</code> in a pipeline:</p>
+<figure class="code" id="code-6" data-typed=""><figcaption>Both count equally<span class="mark fixed">Fixed</span></figcaption><div class="editor"><div class="layers"><pre aria-hidden="true"><code>import numpy as np
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+
+X = np.array([[20, 30000], [22, 60000], [61, 31000], [65, 59000]])
+y = [&quot;young&quot;, &quot;young&quot;, &quot;old&quot;, &quot;old&quot;]
+model = make_pipeline(StandardScaler(), KNeighborsClassifier(1)).fit(X, y)
+print(model.predict([[21, 58900]]))
+</code></pre><textarea rows="9" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code: Both count equally" aria-describedby="editor-help">
+import numpy as np
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+
+X = np.array([[20, 30000], [22, 60000], [61, 31000], [65, 59000]])
+y = [&quot;young&quot;, &quot;young&quot;, &quot;old&quot;, &quot;old&quot;]
+model = make_pipeline(StandardScaler(), KNeighborsClassifier(1)).fit(X, y)
+print(model.predict([[21, 58900]]))</textarea></div></div><div class="actions"><button type="button" class="run">Run</button><button type="button" class="plain reset" hidden>Undo my changes</button><span class="state" role="status"></span></div><div class="paper"><p>Output</p><pre tabindex="0" aria-label="Output">[&#x27;young&#x27;]</pre></div></figure>
+<h3 id="the-past-in-your-data">The past in your data</h3>
+<p>A model that learns from old decisions learns the old prejudices too. If a company hired mostly men, a model trained on that will prefer men, even if you leave out the column “sex”: it finds hobbies and schools that go with it. If a model decides about people, check how it does for different groups, and let a person have the last word.</p>
+<h3 id="different-categories-in-training-and-use">Different categories in training and use</h3>
+<p>If a class never occurs in the training data, the model will never predict it. It can’t say “I’ve never seen anything like this”. It always chooses one of the classes it knows.</p>
+<h2 id="exercises">Exercises</h2>
+<section class="exercise" id="exercise-own-confusion" data-key="own-confusion"><h3>Exercise 1: Count the mistakes<span class="solved" hidden>Solved</span></h3><p>Write <code class="short">counts(real, said)</code> for a yes-or-no question. Both are lists of <code class="short">True</code> and <code class="short">False</code>. Return a dictionary with <code class="short">&quot;hits&quot;</code> (really true, and said so), <code class="short">&quot;missed&quot;</code>, <code class="short">&quot;false alarms&quot;</code> and <code class="short">&quot;correct no&quot;</code>.</p><figure class="code" data-typed=""><div class="editor"><div class="layers"><pre aria-hidden="true"><code>def counts(real, said):
+    return {&quot;hits&quot;: 0, &quot;missed&quot;: 0, &quot;false alarms&quot;: 0, &quot;correct no&quot;: 0}
+
+print(counts([True, True, False, False], [True, False, True, False]))
+</code></pre><textarea rows="4" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Your code: Count the mistakes" aria-describedby="editor-help">
+def counts(real, said):
+    return {&quot;hits&quot;: 0, &quot;missed&quot;: 0, &quot;false alarms&quot;: 0, &quot;correct no&quot;: 0}
+
+print(counts([True, True, False, False], [True, False, True, False]))</textarea></div></div><div class="actions"><button type="button" class="check">Check my answer</button><button type="button" class="second run">Run</button><button type="button" class="plain reset" hidden>Start again</button><span class="state" role="status"></span></div><div class="paper" hidden><p>Output</p><pre tabindex="0" aria-label="Output"></pre></div><ul class="results" aria-live="polite" hidden></ul></figure><div class="help"><button type="button" class="plain hint">Show a hint</button><ol class="hints"><li hidden><code class="short">zip(real, said)</code>, and four cases.</li></ol><details><summary>Show the solution</summary><pre class="show"><code>def counts(real, said):
+    names = {(True, True): &quot;hits&quot;, (True, False): &quot;missed&quot;, (False, True): &quot;false alarms&quot;, (False, False): &quot;correct no&quot;}
+    result = {name: 0 for name in names.values()}
+    for pair in zip(real, said):
+        result[names[pair]] += 1
+    return result
+
+print(counts([True, True, False, False], [True, False, True, False]))</code></pre></details></div><script type="application/json" class="tests">"# One of each\nassert counts([True, True, False, False], [True, False, True, False]) == {\"hits\": 1, \"missed\": 1, \"false alarms\": 1, \"correct no\": 1}\n# Missed and false alarms aren't the same\n_got = counts([True, True, True, False], [False, False, True, False])\nassert _got == {\"hits\": 1, \"missed\": 2, \"false alarms\": 0, \"correct no\": 1}, f\"I got {_got}.\"\n# Nothing\nassert counts([], []) == {\"hits\": 0, \"missed\": 0, \"false alarms\": 0, \"correct no\": 0}"</script></section>
+<section class="exercise" id="exercise-precision-recall" data-key="precision-recall"><h3>Exercise 2: Precision and recall<span class="solved" hidden>Solved</span></h3><p>Write <code class="short">quality(real, said)</code>, which returns <code class="short">(precision, recall)</code>. If the model never says “yes”, the precision is 0. If there was nothing to find, the recall is 0.</p><figure class="code" data-typed=""><div class="editor"><div class="layers"><pre aria-hidden="true"><code>def quality(real, said):
+    return 1.0, 1.0
+
+print(quality([1, 1, 1, 0, 0], [1, 1, 0, 1, 0]))
+</code></pre><textarea rows="4" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Your code: Precision and recall" aria-describedby="editor-help">
+def quality(real, said):
+    return 1.0, 1.0
+
+print(quality([1, 1, 1, 0, 0], [1, 1, 0, 1, 0]))</textarea></div></div><div class="actions"><button type="button" class="check">Check my answer</button><button type="button" class="second run">Run</button><button type="button" class="plain reset" hidden>Start again</button><span class="state" role="status"></span></div><div class="paper" hidden><p>Output</p><pre tabindex="0" aria-label="Output"></pre></div><ul class="results" aria-live="polite" hidden></ul></figure><div class="help"><button type="button" class="plain hint">Show a hint</button><ol class="hints"><li hidden>Precision: hits divided by everything that it said yes to.</li><li hidden>Recall: hits divided by everything that was really yes.</li></ol><details><summary>Show the solution</summary><pre class="show"><code>def quality(real, said):
+    hits = sum(1 for r, s in zip(real, said) if r and s)
+    alarms, there = sum(map(bool, said)), sum(map(bool, real))
+    return (hits / alarms if alarms else 0), (hits / there if there else 0)
+
+print(quality([1, 1, 1, 0, 0], [1, 1, 0, 1, 0]))</code></pre></details></div><script type="application/json" class="tests">"# Two of the three\n_p, _r = quality([1, 1, 1, 0, 0], [1, 1, 0, 1, 0])\nassert abs(_p - 2 / 3) \u003c 1e-9 and abs(_r - 2 / 3) \u003c 1e-9, f\"I got {(_p, _r)}.\"\n# They're different things\n_p, _r = quality([1, 1, 1, 1, 0], [1, 0, 0, 0, 0])\nassert (_p, _r) == (1, 0.25), f\"It's careful but misses a lot: that should give (1, 0.25), and I got {(_p, _r)}.\"\n# Never a yes, and nothing to find\nassert tuple(quality([1, 0], [0, 0])) == (0, 0) and tuple(quality([0, 0], [1, 0])) == (0, 0)"</script></section>
+<section class="exercise" id="exercise-best-k" data-key="best-k"><h3>Exercise 3: Find the best number of neighbours<span class="solved" hidden>Solved</span></h3><p>Write <code>best_k(X_train, y_train, X_check, y_check, options)</code>. Train a <code class="short">KNeighborsClassifier</code> for each number in <code class="short">options</code>, and return the one with the highest score on the <strong>check</strong> part. If two are equally good, take the first.</p><figure class="code" data-typed=""><div class="editor"><div class="layers"><pre aria-hidden="true"><code>from sklearn.neighbors import KNeighborsClassifier
+
+def best_k(X_train, y_train, X_check, y_check, options):
+    return options[0]
+</code></pre><textarea rows="4" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Your code: Find the best number of neighbours" aria-describedby="editor-help">
+from sklearn.neighbors import KNeighborsClassifier
+
+def best_k(X_train, y_train, X_check, y_check, options):
+    return options[0]</textarea></div></div><div class="actions"><button type="button" class="check">Check my answer</button><button type="button" class="second run">Run</button><button type="button" class="plain reset" hidden>Start again</button><span class="state" role="status"></span></div><div class="paper" hidden><p>Output</p><pre tabindex="0" aria-label="Output"></pre></div><ul class="results" aria-live="polite" hidden></ul></figure><div class="help"><button type="button" class="plain hint">Show a hint</button><ol class="hints"><li hidden><code class="short">max(options, key=...)</code> returns the first of the best ones.</li></ol><details><summary>Show the solution</summary><pre class="show"><code>from sklearn.neighbors import KNeighborsClassifier
+
+def best_k(X_train, y_train, X_check, y_check, options):
+    def score(k):
+        return KNeighborsClassifier(k).fit(X_train, y_train).score(X_check, y_check)
+    return max(options, key=score)</code></pre><p>The part that you use for choosing isn’t an honest test any more: you’ve picked what works best for it. So you need three parts: to train, to choose, and for the final test. Or cross-validation, in <a href="../lessons/machine-learning-a-full-workflow.html">the next lesson</a>.</p></details></div><script type="application/json" class="tests">"import numpy as np\n_r = np.random.default_rng(4)\n_X = _r.normal(0, 1, (300, 2))\n_y = (_X[:, 0] + _r.normal(0, 0.9, 300) > 0).astype(int)\n_a, _b, _c, _d = _X[:150], _y[:150], _X[150:], _y[150:]\n_scores = {k: KNeighborsClassifier(k).fit(_a, _b).score(_c, _d) for k in (1, 5, 25, 149)}\n_want = max(_scores, key=_scores.get)\n# The best one on the check part\nassert best_k(_a, _b, _c, _d, [1, 5, 25, 149]) == _want, f\"I got {best_k(_a, _b, _c, _d, [1, 5, 25, 149])}, and the scores are {_scores}.\"\n# Not on the training part, where 1 always wins\nassert best_k(_a, _b, _c, _d, [1, 25]) == 25, \"With 1 neighbour, the training part is always perfect. Look at the check part.\"\n# Equally good: the first\nassert best_k([[0], [9]], [0, 1], [[1], [8]], [0, 1], [1, 1]) == 1"</script></section>
+<h2 id="quiz">Quiz</h2>
+<div class="quiz"><ol><li class="question"><p>One in a thousand transactions is fraud. A model is 99.9 percent right. Is it good?</p><ul class="answers"><li><button type="button" class="answer">Yes, that’s nearly perfect</button><p class="why" hidden>Always saying “no fraud” is just as right.</p></li><li><button type="button" class="answer" data-right>You can’t tell</button><p class="why" hidden>Ask how much of the fraud it finds.</p></li><li><button type="button" class="answer">No, it should be 100 percent</button><p class="why" hidden>No model gets that.</p></li></ul></li><li class="question"><p>A spam filter: which one is more annoying if it’s low?</p><ul class="answers"><li><button type="button" class="answer">Recall: some spam comes through</button><p class="why" hidden>Annoying, but you delete it.</p></li><li><button type="button" class="answer" data-right>Precision: good mail ends up in the spam folder</button><p class="why" hidden>You may miss something important, and never know it.</p></li><li><button type="button" class="answer">Neither, only the accuracy counts</button><p class="why" hidden>The accuracy hides which mistakes are made.</p></li></ul></li><li class="question"><p>Why do you scale features for <code class="short">KNeighborsClassifier</code>?</p><ul class="answers"><li><button type="button" class="answer">It makes the numbers easier to read</button><p class="why" hidden>It’s about the distances.</p></li><li><button type="button" class="answer" data-right>Otherwise a column with large numbers decides everything</button><p class="why" hidden>A distance adds up all the columns.</p></li><li><button type="button" class="answer">Every model requires it</button><p class="why" hidden>A decision tree doesn’t care.</p></li></ul></li></ol><p class="score" role="status"></p></div>
+<h2 id="related">Related pages</h2><ul class="entry">
+<li><a href="../lessons/statistics-for-data-work.html">Statistics for data work</a><span>How sure are you? Spread, samples, correlation, and what chance can do.</span></li>
+<li><a href="../lessons/machine-learning-predicting-numbers.html">Machine learning: predicting numbers</a><span>Let the computer find a rule in examples, and check honestly how good it is.</span></li>
+<li><a href="../lessons/machine-learning-a-full-workflow.html">Machine learning: a full workflow</a><span>From a messy table to a model that you can trust and save.</span></li>
+<li><a href="../lessons/working-with-language.html">Working with language</a><span>Turn text into numbers, find the words that matter, and sort messages by subject.</span></li>
+</ul>
+<h2 id="sources">Sources</h2><p>The explanations, examples and exercises here were written for this site. These are the books and pages they draw on, and all are free to read online.</p><ul>
+<li><a href="https://www.statlearning.com">An Introduction to Statistical Learning with Applications in Python</a> by Gareth James, Daniela Witten, Trevor Hastie, Robert Tibshirani and Jonathan Taylor: chapter 4, Classification</li>
+<li><a href="https://jakevdp.github.io/PythonDataScienceHandbook/05.03-hyperparameters-and-model-validation.html">Python Data Science Handbook</a> by Jake VanderPlas: Introducing Scikit-Learn, and Hyperparameters and Model Validation</li>
+</ul>
+<div class="ending"><p id="finished" role="status"></p><button type="button" id="finish">Mark this lesson as finished</button>
+<nav class="pager" aria-label="Lessons"><a href="../lessons/machine-learning-predicting-numbers.html">Previous: Machine learning: predicting numbers</a><a href="../lessons/machine-learning-a-full-workflow.html">Next: Machine learning: a full workflow</a></nav></div>
+</main>
+</div>
+<p id="editor-help" hidden>Press Control and Enter to run. To leave the code box, press Escape and then Tab.</p>
+<dialog id="search" aria-label="Search">
+<form><label for="search-field">Search the site<input id="search-field" type="search" autocomplete="off"></label><button type="button" class="plain" id="search-close">Close</button></form>
+<p id="search-note" role="status"></p><ul id="search-results"></ul>
+</dialog>
+</body>
+</html>

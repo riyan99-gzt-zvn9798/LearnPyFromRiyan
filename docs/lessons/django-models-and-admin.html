@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Django: models and admin | LearnFromRiyan</title>
+<meta name="description" content="Describe your data in classes, and get a database and management pages for it.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%230b6238'/%3E%3Cpath d='M9 8h14M9 16h14M9 24h9' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fontsource/marcellus@5.3.1/files/marcellus-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>@view-transition { navigation: auto; }</style>
+<script>(function (page) {
+  function saved(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+  function prefers(what) { return matchMedia("(prefers-" + what + ")").matches; }
+  var themes = { emerald: "dark", gold: "dark", frost: "light" }, look = saved("pylearner-theme");
+  look = { dark: "emerald", light: "frost" }[look] || look;
+  if (!themes.hasOwnProperty(look)) look = prefers("color-scheme: dark") ? "emerald" : "frost";
+  page.look = look; page.theme = themes[look];
+  if (saved("pylearner-menu") === "closed") page.menu = "closed";
+  try {
+    var seen = +localStorage.getItem("pylearner-seen");
+    localStorage.setItem("pylearner-seen", Date.now());
+    if (Date.now() - seen > 1800000 && !prefers("reduced-motion: reduce")) page.splash = "on";
+  } catch (e) { /* without a memory it would play on every page */ }
+})(document.documentElement.dataset);</script>
+<link rel="stylesheet" href="../style.css">
+<script src="../app.js" defer></script><script src="../python.js" defer></script><script src="../code.js" defer></script><script src="../motion.js" defer></script>
+</head>
+<body data-root="../" data-kind="lesson" data-key="10.12" data-url="lessons/django-models-and-admin.html" data-exercises="3" data-questions="3" data-word="lesson">
+<a class="skip" href="#main">Skip to the page</a>
+<div class="splash" aria-hidden="true"><div class="half"><b><span>LearnFromRiyan</span><i style="--n:0;top:0.0%"></i><i style="--n:1;top:16.6%"></i><i style="--n:2;top:33.2%"></i></b></div><div class="half"><b><span>LearnFromRiyan</span><i style="--n:3;top:49.8%"></i><i style="--n:4;top:66.4%"></i><i style="--n:5;top:83.0%"></i></b></div></div>
+<div class="glow" aria-hidden="true"><i></i><i></i><i></i></div>
+<header class="top">
+<button type="button" id="menu" aria-expanded="false" aria-controls="side"><span class="bars" aria-hidden="true"></span><span class="word">Menu</span></button>
+<a class="brand" href="../index.html">LearnFromRiyan</a>
+<button type="button" class="open-search">Search</button>
+<div class="themes"><button type="button" id="theme" aria-expanded="false" aria-controls="theme-list">Theme</button>
+<div id="theme-list" role="group" aria-label="Theme" hidden><button type="button" data-look="emerald" aria-pressed="false"><i class="swatch" aria-hidden="true"></i>Emerald</button><button type="button" data-look="gold" aria-pressed="false"><i class="swatch" aria-hidden="true"></i>Black and gold</button><button type="button" data-look="frost" aria-pressed="false"><i class="swatch" aria-hidden="true"></i>Frosted glass</button></div></div>
+</header>
+<div class="shell">
+<nav id="side" aria-label="Course"><details class="group" data-group="module-1"><summary>1. Basics<span class="tally"></span></summary><ul><li><a href="../lessons/setting-up-and-running-python.html" data-lesson="1.1">1.1 Setting up and running Python</a></li><li><a href="../lessons/your-first-program.html" data-lesson="1.2">1.2 Your first program</a></li><li><a href="../lessons/reading-error-messages.html" data-lesson="1.3">1.3 Reading error messages</a></li><li><a href="../lessons/variables.html" data-lesson="1.4">1.4 Variables</a></li><li><a href="../lessons/numbers-and-arithmetic.html" data-lesson="1.5">1.5 Numbers and arithmetic</a></li><li><a href="../lessons/strings.html" data-lesson="1.6">1.6 Strings</a></li><li><a href="../lessons/indexing-and-slicing.html" data-lesson="1.7">1.7 Indexing and slicing</a></li><li><a href="../lessons/string-methods.html" data-lesson="1.8">1.8 String methods</a></li><li><a href="../lessons/f-strings.html" data-lesson="1.9">1.9 Formatting with f-strings</a></li><li><a href="../lessons/input-and-converting-types.html" data-lesson="1.10">1.10 Input and converting types</a></li><li><a href="../lessons/true-false-and-comparisons.html" data-lesson="1.11">1.11 True, False and comparisons</a></li></ul></details><details class="group" data-group="module-2"><summary>2. Control flow and functions<span class="tally"></span></summary><ul><li><a href="../lessons/making-decisions-with-if.html" data-lesson="2.1">2.1 Making decisions with if</a></li><li><a href="../lessons/repeating-with-while.html" data-lesson="2.2">2.2 Repeating with while</a></li><li><a href="../lessons/repeating-with-for.html" data-lesson="2.3">2.3 Repeating with for</a></li><li><a href="../lessons/controlling-loops.html" data-lesson="2.4">2.4 Controlling loops</a></li><li><a href="../lessons/choosing-with-match.html" data-lesson="2.5">2.5 Choosing with match</a></li><li><a href="../lessons/using-ready-made-code.html" data-lesson="2.6">2.6 Using ready-made code</a></li><li><a href="../lessons/writing-functions.html" data-lesson="2.7">2.7 Writing functions</a></li><li><a href="../lessons/return-values.html" data-lesson="2.8">2.8 Return values</a></li><li><a href="../lessons/default-and-keyword-arguments.html" data-lesson="2.9">2.9 Default and keyword arguments</a></li><li><a href="../lessons/scope-and-the-call-stack.html" data-lesson="2.10">2.10 Scope and the call stack</a></li><li><a href="../lessons/breaking-a-problem-into-functions.html" data-lesson="2.11">2.11 Breaking a problem into functions</a></li><li><a href="../lessons/recursion-a-first-look.html" data-lesson="2.12">2.12 Recursion, a first look</a></li></ul></details><details class="group" data-group="module-3"><summary>3. Data structures and comprehensions<span class="tally"></span></summary><ul><li><a href="../lessons/lists.html" data-lesson="3.1">3.1 Lists</a></li><li><a href="../lessons/list-methods.html" data-lesson="3.2">3.2 List methods</a></li><li><a href="../lessons/looping-over-collections.html" data-lesson="3.3">3.3 Looping over collections</a></li><li><a href="../lessons/tuples-and-unpacking.html" data-lesson="3.4">3.4 Tuples and unpacking</a></li><li><a href="../lessons/dictionaries.html" data-lesson="3.5">3.5 Dictionaries</a></li><li><a href="../lessons/references-and-copying.html" data-lesson="3.6">3.6 References and copying</a></li><li><a href="../lessons/sets.html" data-lesson="3.7">3.7 Sets</a></li><li><a href="../lessons/nested-data.html" data-lesson="3.8">3.8 Nested data</a></li><li><a href="../lessons/comprehensions.html" data-lesson="3.9">3.9 Comprehensions</a></li><li><a href="../lessons/functions-as-values.html" data-lesson="3.10">3.10 Functions as values</a></li><li><a href="../lessons/flexible-arguments.html" data-lesson="3.11">3.11 Flexible arguments</a></li><li><a href="../lessons/matching-the-shape-of-data.html" data-lesson="3.12">3.12 Matching the shape of data</a></li></ul></details><details class="group" data-group="module-4"><summary>4. Files, errors, modules and packages<span class="tally"></span></summary><ul><li><a href="../lessons/handling-exceptions.html" data-lesson="4.1">4.1 Handling exceptions</a></li><li><a href="../lessons/raising-exceptions.html" data-lesson="4.2">4.2 Raising exceptions</a></li><li><a href="../lessons/reading-and-writing-text-files.html" data-lesson="4.3">4.3 Reading and writing text files</a></li><li><a href="../lessons/paths-and-folders.html" data-lesson="4.4">4.4 Paths and folders</a></li><li><a href="../lessons/text-unicode-and-bytes.html" data-lesson="4.5">4.5 Text, Unicode and bytes</a></li><li><a href="../lessons/csv-files.html" data-lesson="4.6">4.6 CSV files</a></li><li><a href="../lessons/json-data.html" data-lesson="4.7">4.7 JSON data</a></li><li><a href="../lessons/writing-your-own-modules.html" data-lesson="4.8">4.8 Writing your own modules</a></li><li><a href="../lessons/packages.html" data-lesson="4.9">4.9 Packages</a></li><li><a href="../lessons/virtual-environments.html" data-lesson="4.10">4.10 Virtual environments and installing packages</a></li><li><a href="../lessons/laying-out-a-project.html" data-lesson="4.11">4.11 Laying out a project</a></li><li><a href="../lessons/command-line-programs.html" data-lesson="4.12">4.12 Command-line programs</a></li></ul></details><details class="group" data-group="module-5"><summary>5. Object-oriented Python<span class="tally"></span></summary><ul><li><a href="../lessons/classes-and-objects.html" data-lesson="5.1">5.1 Classes and objects</a></li><li><a href="../lessons/methods-and-attributes.html" data-lesson="5.2">5.2 Methods and attributes</a></li><li><a href="../lessons/printing-and-comparing-objects.html" data-lesson="5.3">5.3 Printing and comparing objects</a></li><li><a href="../lessons/properties.html" data-lesson="5.4">5.4 Properties</a></li><li><a href="../lessons/class-methods-and-static-methods.html" data-lesson="5.5">5.5 Class methods and static methods</a></li><li><a href="../lessons/inheritance.html" data-lesson="5.6">5.6 Inheritance</a></li><li><a href="../lessons/composition.html" data-lesson="5.7">5.7 Composition</a></li><li><a href="../lessons/making-objects-feel-built-in.html" data-lesson="5.8">5.8 Making objects feel built in</a></li><li><a href="../lessons/type-hints-the-basics.html" data-lesson="5.9">5.9 Type hints, the basics</a></li><li><a href="../lessons/data-classes.html" data-lesson="5.10">5.10 Data classes</a></li><li><a href="../lessons/enumerations.html" data-lesson="5.11">5.11 Enumerations</a></li><li><a href="../lessons/your-own-exceptions.html" data-lesson="5.12">5.12 Your own exceptions</a></li><li><a href="../lessons/interfaces.html" data-lesson="5.13">5.13 Interfaces</a></li></ul></details><details class="group" data-group="module-6"><summary>6. Advanced Python<span class="tally"></span></summary><ul><li><a href="../lessons/iterators.html" data-lesson="6.1">6.1 Iterators</a></li><li><a href="../lessons/generators.html" data-lesson="6.2">6.2 Generators</a></li><li><a href="../lessons/generator-expressions-and-itertools.html" data-lesson="6.3">6.3 Generator expressions and itertools</a></li><li><a href="../lessons/closures.html" data-lesson="6.4">6.4 Closures</a></li><li><a href="../lessons/decorators.html" data-lesson="6.5">6.5 Decorators</a></li><li><a href="../lessons/decorators-with-arguments-and-functools.html" data-lesson="6.6">6.6 Decorators with arguments, and functools</a></li><li><a href="../lessons/context-managers.html" data-lesson="6.7">6.7 Context managers</a></li><li><a href="../lessons/type-hints-in-depth.html" data-lesson="6.8">6.8 Type hints in depth</a></li><li><a href="../lessons/attribute-lookup-and-descriptors.html" data-lesson="6.9">6.9 Attribute lookup and descriptors</a></li><li><a href="../lessons/metaclasses-and-class-creation.html" data-lesson="6.10">6.10 Metaclasses and how classes are made</a></li><li><a href="../lessons/how-python-runs-your-code.html" data-lesson="6.11">6.11 How Python runs your code</a></li><li><a href="../lessons/concurrency-choosing-a-tool.html" data-lesson="6.12">6.12 Doing several things at once: choosing a tool</a></li><li><a href="../lessons/threads-and-processes.html" data-lesson="6.13">6.13 Threads and processes</a></li><li><a href="../lessons/async-programming.html" data-lesson="6.14">6.14 Async programming</a></li></ul></details><details class="group" data-group="module-7"><summary>7. Standard library, testing and clean code<span class="tally"></span></summary><ul><li><a href="../lessons/regular-expressions.html" data-lesson="7.1">7.1 Regular expressions</a></li><li><a href="../lessons/dates-and-times.html" data-lesson="7.2">7.2 Dates and times</a></li><li><a href="../lessons/the-collections-module.html" data-lesson="7.3">7.3 The collections module</a></li><li><a href="../lessons/numbers-done-right.html" data-lesson="7.4">7.4 Numbers done right</a></li><li><a href="../lessons/databases-with-sqlite.html" data-lesson="7.5">7.5 Databases with SQLite</a></li><li><a href="../lessons/getting-data-from-the-web.html" data-lesson="7.6">7.6 Getting data from the web</a></li><li><a href="../lessons/logging.html" data-lesson="7.7">7.7 Logging</a></li><li><a href="../lessons/debugging.html" data-lesson="7.8">7.8 Debugging</a></li><li><a href="../lessons/testing-with-pytest.html" data-lesson="7.9">7.9 Testing with pytest</a></li><li><a href="../lessons/better-tests.html" data-lesson="7.10">7.10 Better tests</a></li><li><a href="../lessons/measuring-and-improving-speed.html" data-lesson="7.11">7.11 Measuring and improving speed</a></li><li><a href="../lessons/clean-code.html" data-lesson="7.12">7.12 Clean code</a></li><li><a href="../lessons/designing-larger-programs.html" data-lesson="7.13">7.13 Designing larger programs</a></li><li><a href="../lessons/version-control-with-git.html" data-lesson="7.14">7.14 Version control with Git</a></li></ul></details><details class="group" data-group="module-8"><summary>8. Algorithms and data structures<span class="tally"></span></summary><ul><li><a href="../lessons/big-o.html" data-lesson="8.1">8.1 Big O</a></li><li><a href="../lessons/searching.html" data-lesson="8.2">8.2 Searching</a></li><li><a href="../lessons/simple-sorts.html" data-lesson="8.3">8.3 Simple sorts</a></li><li><a href="../lessons/fast-sorts.html" data-lesson="8.4">8.4 Fast sorts</a></li><li><a href="../lessons/stacks-and-queues.html" data-lesson="8.5">8.5 Stacks and queues</a></li><li><a href="../lessons/linked-lists.html" data-lesson="8.6">8.6 Linked lists</a></li><li><a href="../lessons/hash-tables.html" data-lesson="8.7">8.7 Hash tables</a></li><li><a href="../lessons/recursion-in-depth.html" data-lesson="8.8">8.8 Recursion in depth and backtracking</a></li><li><a href="../lessons/trees.html" data-lesson="8.9">8.9 Trees</a></li><li><a href="../lessons/heaps-and-priority-queues.html" data-lesson="8.10">8.10 Heaps and priority queues</a></li><li><a href="../lessons/graphs.html" data-lesson="8.11">8.11 Graphs</a></li><li><a href="../lessons/shortest-paths.html" data-lesson="8.12">8.12 Shortest paths</a></li><li><a href="../lessons/dynamic-programming.html" data-lesson="8.13">8.13 Dynamic programming</a></li></ul></details><details class="group" data-group="module-9"><summary>9. Data, charts, machine learning and language<span class="tally"></span></summary><ul><li><a href="../lessons/numpy-arrays.html" data-lesson="9.1">9.1 NumPy arrays</a></li><li><a href="../lessons/selecting-from-arrays.html" data-lesson="9.2">9.2 Selecting from arrays</a></li><li><a href="../lessons/array-maths-and-broadcasting.html" data-lesson="9.3">9.3 Array maths and broadcasting</a></li><li><a href="../lessons/series-and-dataframes.html" data-lesson="9.4">9.4 Series and DataFrames</a></li><li><a href="../lessons/loading-and-selecting-data.html" data-lesson="9.5">9.5 Loading and selecting data</a></li><li><a href="../lessons/cleaning-data.html" data-lesson="9.6">9.6 Cleaning data</a></li><li><a href="../lessons/grouping-and-summarising.html" data-lesson="9.7">9.7 Grouping and summarising</a></li><li><a href="../lessons/joining-and-reshaping.html" data-lesson="9.8">9.8 Joining and reshaping</a></li><li><a href="../lessons/dates-in-pandas.html" data-lesson="9.9">9.9 Dates in pandas</a></li><li><a href="../lessons/charts-with-matplotlib.html" data-lesson="9.10">9.10 Charts with Matplotlib</a></li><li><a href="../lessons/charts-that-explain.html" data-lesson="9.11">9.11 Charts that explain</a></li><li><a href="../lessons/statistics-for-data-work.html" data-lesson="9.12">9.12 Statistics for data work</a></li><li><a href="../lessons/machine-learning-predicting-numbers.html" data-lesson="9.13">9.13 Machine learning: predicting numbers</a></li><li><a href="../lessons/machine-learning-predicting-categories.html" data-lesson="9.14">9.14 Machine learning: predicting categories</a></li><li><a href="../lessons/machine-learning-a-full-workflow.html" data-lesson="9.15">9.15 Machine learning: a full workflow</a></li><li><a href="../lessons/working-with-language.html" data-lesson="9.16">9.16 Working with language</a></li></ul></details><details class="group" data-group="module-10" open><summary>10. Web development<span class="tally"></span></summary><ul><li><a href="../lessons/how-the-web-works.html" data-lesson="10.1">10.1 How the web works</a></li><li><a href="../lessons/flask-your-first-app.html" data-lesson="10.2">10.2 Flask: your first app</a></li><li><a href="../lessons/flask-templates-and-forms.html" data-lesson="10.3">10.3 Flask: templates and forms</a></li><li><a href="../lessons/flask-storing-data.html" data-lesson="10.4">10.4 Flask: storing data</a></li><li><a href="../lessons/flask-users-and-security.html" data-lesson="10.5">10.5 Flask: users and security</a></li><li><a href="../lessons/flask-structure-and-tests.html" data-lesson="10.6">10.6 Flask: structure and tests</a></li><li><a href="../lessons/fastapi-your-first-api.html" data-lesson="10.7">10.7 FastAPI: your first API</a></li><li><a href="../lessons/fastapi-validating-data.html" data-lesson="10.8">10.8 FastAPI: validating data</a></li><li><a href="../lessons/fastapi-dependencies-and-databases.html" data-lesson="10.9">10.9 FastAPI: dependencies and databases</a></li><li><a href="../lessons/fastapi-security-and-tests.html" data-lesson="10.10">10.10 FastAPI: security and tests</a></li><li><a href="../lessons/django-your-first-project.html" data-lesson="10.11">10.11 Django: your first project</a></li><li><a href="../lessons/django-models-and-admin.html" data-lesson="10.12" aria-current=page>10.12 Django: models and admin</a><ul><li><a href="#what-it-is-and-when-to-use-it">What it is and when to use it</a></li><li><a href="#the-syntax">The syntax</a></li><li><a href="#go-on-with-the-project">Go on with the project</a></li><li><a href="#examples">Examples</a></li><li><a href="#common-mistakes">Common mistakes</a></li><li><a href="#exercises">Exercises</a></li><li><a href="#quiz">Quiz</a></li></ul></li><li><a href="../lessons/django-templates-and-forms.html" data-lesson="10.13">10.13 Django: templates and forms</a></li><li><a href="../lessons/django-users-and-tests.html" data-lesson="10.14">10.14 Django: users and tests</a></li><li><a href="../lessons/putting-a-site-online.html" data-lesson="10.15">10.15 Putting a site online</a></li></ul></details><details class="group" data-group="module-11"><summary>11. Specialist guides<span class="tally"></span></summary><ul><li><a href="../lessons/tkinter.html" data-lesson="11.1">11.1 Desktop apps with Tkinter</a></li><li><a href="../lessons/pygame.html" data-lesson="11.2">11.2 Games with Pygame</a></li><li><a href="../lessons/kivy.html" data-lesson="11.3">11.3 Touch and mobile apps with Kivy</a></li><li><a href="../lessons/office-files-and-email.html" data-lesson="11.4">11.4 Office files and email</a></li><li><a href="../lessons/images.html" data-lesson="11.5">11.5 Working with images</a></li><li><a href="../lessons/sockets.html" data-lesson="11.6">11.6 Network programming with sockets</a></li><li><a href="../lessons/scipy-and-sympy.html" data-lesson="11.7">11.7 Science maths with SciPy and SymPy</a></li><li><a href="../lessons/simulation.html" data-lesson="11.8">11.8 Simulation and complex systems</a></li><li><a href="../lessons/sound-and-signals.html" data-lesson="11.9">11.9 Sound and signals</a></li><li><a href="../lessons/maps.html" data-lesson="11.10">11.10 Maps and geographic data</a></li><li><a href="../lessons/biology.html" data-lesson="11.11">11.11 Biology with Biopython</a></li><li><a href="../lessons/gpu-computing.html" data-lesson="11.12">11.12 GPU computing with PyOpenCL</a></li><li><a href="../lessons/pyramid-and-tornado.html" data-lesson="11.13">11.13 Other web frameworks: Pyramid and Tornado</a></li></ul></details><details class="group" data-group="module-12"><summary>12. Projects<span class="tally"></span></summary><ul><li><a href="../lessons/number-guessing-game.html" data-lesson="12.1">12.1 Number guessing game</a></li><li><a href="../lessons/tip-and-bill-splitter.html" data-lesson="12.2">12.2 Tip and bill splitter</a></li><li><a href="../lessons/hangman.html" data-lesson="12.3">12.3 Hangman</a></li><li><a href="../lessons/quiz-game.html" data-lesson="12.4">12.4 Quiz game</a></li><li><a href="../lessons/secret-messages.html" data-lesson="12.5">12.5 Secret messages</a></li><li><a href="../lessons/expense-tracker.html" data-lesson="12.6">12.6 Expense tracker</a></li><li><a href="../lessons/to-do-command-line.html" data-lesson="12.7">12.7 To-do list for the command line</a></li><li><a href="../lessons/text-adventure.html" data-lesson="12.8">12.8 Text adventure</a></li><li><a href="../lessons/contact-book.html" data-lesson="12.9">12.9 Contact book with a database</a></li><li><a href="../lessons/log-analyser.html" data-lesson="12.10">12.10 Log file analyser</a></li><li><a href="../lessons/unbeatable-tic-tac-toe.html" data-lesson="12.11">12.11 Unbeatable tic-tac-toe</a></li><li><a href="../lessons/maze-maker.html" data-lesson="12.12">12.12 Maze maker and solver</a></li><li><a href="../lessons/sales-report.html" data-lesson="12.13">12.13 Sales data report</a></li><li><a href="../lessons/spam-filter.html" data-lesson="12.14">12.14 Spam filter</a></li><li><a href="../lessons/small-language.html" data-lesson="12.15">12.15 A small programming language</a></li><li><a href="../lessons/static-site-generator.html" data-lesson="12.16">12.16 Static site generator</a></li><li><a href="../lessons/blog-with-flask.html" data-lesson="12.17">12.17 A blog with Flask</a></li><li><a href="../lessons/task-api-with-fastapi.html" data-lesson="12.18">12.18 A task API with FastAPI</a></li><li><a href="../lessons/library-with-django.html" data-lesson="12.19">12.19 Library catalogue with Django</a></li></ul></details><details class="group" data-group="how-to"><summary>How do I…<span class="tally"></span></summary><ul><li><a href="../how-to/average-per-group.html">calculate an average per group?</a></li><li><a href="../how-to/calculate-days-between-two-dates.html">calculate the days between two dates?</a></li><li><a href="../how-to/check-if-a-file-exists.html">check if a file exists?</a></li><li><a href="../how-to/check-the-type-of-a-value.html">check the type of a value?</a></li><li><a href="../how-to/copy-a-list-or-dictionary.html">copy a list or dictionary?</a></li><li><a href="../how-to/copy-move-or-delete-a-file.html">copy, move or delete a file?</a></li><li><a href="../how-to/count-the-words-in-a-text.html">count the words in a text?</a></li><li><a href="../how-to/find-the-most-common-item.html">count things and find the most common one?</a></li><li><a href="../how-to/deal-with-missing-values.html">deal with missing values in a table?</a></li><li><a href="../how-to/do-several-things-at-once.html">do several slow things at the same time?</a></li><li><a href="../how-to/download-a-file.html">download a file from the web?</a></li><li><a href="../how-to/find-all-numbers-in-a-text.html">find all the numbers in a text?</a></li><li><a href="../how-to/find-the-largest-items.html">find the largest few items?</a></li><li><a href="../how-to/find-the-position-of-an-item.html">find the position of an item?</a></li><li><a href="../how-to/find-similar-words.html">find words that are nearly the same?</a></li><li><a href="../how-to/flatten-a-nested-list.html">flatten a list of lists?</a></li><li><a href="../how-to/install-a-package.html">install a package?</a></li><li><a href="../how-to/remember-results.html">keep a function from doing the same work twice?</a></li><li><a href="../how-to/read-a-setting-from-the-environment.html">keep a password or key out of my code?</a></li><li><a href="../how-to/ask-until-the-answer-is-valid.html">keep asking until the answer is valid?</a></li><li><a href="../how-to/filter-a-list.html">keep only some items of a list?</a></li><li><a href="../how-to/line-up-text-in-columns.html">line up text in columns?</a></li><li><a href="../how-to/list-all-files-in-a-folder.html">list all the files in a folder?</a></li><li><a href="../how-to/make-a-bar-chart.html">make a bar chart?</a></li><li><a href="../how-to/make-a-random-choice.html">make a random choice?</a></li><li><a href="../how-to/make-a-safe-password.html">make a safe password or a random code?</a></li><li><a href="../how-to/zip-and-unzip-files.html">make or open a zip file?</a></li><li><a href="../how-to/print-an-object-nicely.html">make print show something useful for my object?</a></li><li><a href="../how-to/measure-how-long-something-takes.html">measure how long something takes?</a></li><li><a href="../how-to/merge-two-dictionaries.html">merge two dictionaries?</a></li><li><a href="../how-to/print-without-a-new-line.html">print without starting a new line?</a></li><li><a href="../how-to/read-a-csv-file.html">read a CSV file?</a></li><li><a href="../how-to/read-a-file.html">read a text file?</a></li><li><a href="../how-to/read-an-excel-file.html">read an Excel file?</a></li><li><a href="../how-to/read-and-write-json.html">read and write JSON?</a></li><li><a href="../how-to/remove-an-item-from-a-list.html">remove an item from a list or a dictionary?</a></li><li><a href="../how-to/remove-duplicates-from-a-list.html">remove duplicates from a list?</a></li><li><a href="../how-to/rename-many-files.html">rename many files at once?</a></li><li><a href="../how-to/repeat-something-n-times.html">repeat something a number of times?</a></li><li><a href="../how-to/replace-text-in-a-file.html">replace text in a file?</a></li><li><a href="../how-to/reverse-a-list-or-text.html">reverse a list or a text?</a></li><li><a href="../how-to/round-a-number.html">round a number?</a></li><li><a href="../how-to/run-a-python-file.html">run a Python file?</a></li><li><a href="../how-to/save-objects-to-a-file.html">save my own objects to a file?</a></li><li><a href="../how-to/send-an-email.html">send an email?</a></li><li><a href="../how-to/send-data-to-an-api.html">send data to an API?</a></li><li><a href="../how-to/share-a-folder-on-your-network.html">share a folder on my network?</a></li><li><a href="../how-to/show-the-date-and-time.html">show today&#x27;s date and the time?</a></li><li><a href="../how-to/sort-a-dictionary-by-value.html">sort a dictionary by its values?</a></li><li><a href="../how-to/sort-a-list-of-dictionaries.html">sort a list of dictionaries?</a></li><li><a href="../how-to/sort-a-list-of-objects.html">sort a list of my own objects?</a></li><li><a href="../how-to/sort-a-list.html">sort a list?</a></li><li><a href="../how-to/split-a-list-into-chunks.html">split a list into chunks?</a></li><li><a href="../how-to/split-a-text-at-several-signs.html">split a text at several different signs?</a></li><li><a href="../how-to/run-another-program.html">start another program from Python?</a></li><li><a href="../how-to/stop-a-program.html">stop a program early?</a></li><li><a href="../how-to/swap-two-variables.html">swap two variables?</a></li><li><a href="../how-to/join-a-list-into-text.html">turn a list into text?</a></li><li><a href="../how-to/turn-text-into-a-number.html">turn text into a number?</a></li><li><a href="../how-to/write-to-a-file.html">write to a file?</a></li></ul></details><details class="group" data-group="syntax"><summary>Syntax reference<span class="tally"></span></summary><ul><li><a href="../syntax/values-and-operators.html">Values and operators</a></li><li><a href="../syntax/strings.html">Strings</a></li><li><a href="../syntax/control-flow.html">Control flow</a></li><li><a href="../syntax/functions.html">Functions</a></li><li><a href="../syntax/collections.html">Lists, tuples, dictionaries and sets</a></li><li><a href="../syntax/files-and-errors.html">Files and errors</a></li><li><a href="../syntax/classes.html">Classes</a></li><li><a href="../syntax/advanced-features.html">Advanced features</a></li></ul></details><a class="single" href="../progress.html">Your progress</a></nav>
+<main id="main" class="lesson">
+<h1>Django: models and admin</h1>
+<p class="lead">Describe your data in classes, and get a database and management pages for it.</p>
+<p class="facts">Lesson 10.12, in Web development.
+ You should already know your first Django project (lesson 10.11), databases (lesson 7.5) and classes (module 5).
+</p>
+<h2 id="what-it-is-and-when-to-use-it">What it is and when to use it</h2>
+<p>A <strong>model</strong> is a class that describes one kind of thing in your site: an event, a customer, an order. From that one class, Django makes:</p>
+<ul><li>the table in the database</li><li>the queries, so you hardly ever write SQL</li><li>pages on which you add, change and delete things: the <strong>admin</strong></li><li>forms, which come in the <a href="../lessons/django-templates-and-forms.html">next lesson</a></li></ul>
+<p>If you know SQLAlchemy from <a href="../lessons/flask-storing-data.html">lesson 10.4</a>, you’ll recognise the idea. In Django it’s built in, and with it come <strong>migrations</strong>: when you change a model, Django writes a small program that changes the table in the same way, without losing data.</p>
+<h2 id="the-syntax">The syntax</h2>
+<h3 id="a-model">A model</h3>
+<div class="syntax"><pre class="show"><code>from django.db import models
+
+class Event(models.Model):
+    title = models.CharField(max_length=100)
+    day = models.DateField()
+    about = models.TextField(blank=True)
+    room = models.ForeignKey(&quot;Room&quot;, on_delete=models.CASCADE, related_name=&quot;events&quot;)
+
+    class Meta:
+        ordering = [&quot;day&quot;]
+
+    def __str__(self):
+        return self.title</code></pre><dl><div><dt><code>class Event(models.Model):</code></dt><dd>One class for each table. The column <code class="short">id</code> comes by itself.</dd></div><div><dt><code>title = models.CharField(max_length=100)</code></dt><dd>A short text. Other fields: <code class="short">TextField</code>, <code class="short">IntegerField</code>, <code class="short">DecimalField</code>, <code class="short">BooleanField</code>, <code class="short">DateField</code>, <code class="short">EmailField</code>.</dd></div><div><dt><code>models.TextField(blank=True)</code></dt><dd>May be left empty in forms.</dd></div><div><dt><code>models.ForeignKey(&quot;Room&quot;, on_delete=models.CASCADE, related_name=&quot;events&quot;)</code></dt><dd>Belongs to a room. If the room goes, so do its events. And <code class="short">room.events</code> gives all of its events.</dd></div><div><dt><code>ordering = [&quot;day&quot;]</code></dt><dd>The normal order. <code class="short">&quot;-day&quot;</code> is the other way round.</dd></div><div><dt><code>def __str__(self):</code></dt><dd>What you see in the admin and in the shell.</dd></div></dl></div>
+<h3 id="ask-for-things">Ask for things</h3>
+<p>These come behind <code class="short">Event.objects</code>:</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Code</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code class="short">.create(title=&quot;Tea&quot;)</code></td><td>makes one, and saves it</td></tr><tr><td><code class="short">.all()</code></td><td>everything</td></tr><tr><td><code class="short">.get(pk=3)</code></td><td>one, or the error <code class="short">DoesNotExist</code></td></tr><tr><td><code class="short">.filter(places__gt=5)</code></td><td>only those that fit</td></tr><tr><td><code class="short">.exclude(title=&quot;Tea&quot;)</code></td><td>all but those</td></tr><tr><td><code class="short">.order_by(&quot;-day&quot;)</code></td><td>another order</td></tr><tr><td><code class="short">.count()</code></td><td>how many there are</td></tr><tr><td><code class="short">.exists()</code></td><td>is there one at all?</td></tr><tr><td><code class="short">.first()</code></td><td>the first one, or <code class="short">None</code></td></tr></tbody></table></div>
+<p>You save a change with <code class="short">event.save()</code>, and <code class="short">event.delete()</code> deletes.</p>
+<p>In <code class="short">places__gt</code>, there are two underscores. More of those: <code class="short">lt</code>, <code class="short">gte</code>, <code class="short">lte</code>, <code class="short">in</code>, <code class="short">contains</code>, <code class="short">icontains</code> (capitals don’t matter), <code class="short">startswith</code>, <code class="short">isnull</code>, and for dates <code class="short">year</code> and <code class="short">month</code>. You also use two underscores to go to another table: <code>Signup.objects.filter(event__title=&quot;Choir&quot;)</code>.</p>
+<h2 id="go-on-with-the-project">Go on with the project</h2>
+<p class="download"><a href="../files/10-11-django-your-first-project.zip" download>Download the project as it was after lesson 10.11</a> (zip file, 4 KB). You need it only if you don’t have your own.</p>
+<p>A club has events, and people who sign up for them:</p>
+<figure class="file"><figcaption>Two models<span class="mark name">events/models.py</span></figcaption><pre class="show"><code>from django.db import models
+
+
+class Event(models.Model):
+    title = models.CharField(max_length=100)
+    day = models.DateField()
+    places = models.PositiveSmallIntegerField(default=10)
+    about = models.TextField(blank=True)
+
+    class Meta:
+        ordering = [&quot;day&quot;, &quot;title&quot;]
+
+    def __str__(self):
+        return self.title
+
+    def places_left(self):
+        return self.places - self.signups.count()
+
+
+class Signup(models.Model):
+    event = models.ForeignKey(Event, on_delete=models.CASCADE, related_name=&quot;signups&quot;)
+    name = models.CharField(max_length=80)
+    email = models.EmailField()
+    made = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=[&quot;event&quot;, &quot;email&quot;], name=&quot;one_signup_per_email&quot;)]
+
+    def __str__(self):
+        return f&quot;{self.name} for {self.event}&quot;</code></pre><div class="actions"><button type="button" class="second copy">Copy the code</button><span class="state" role="status"></span></div></figure>
+<p>After each change of your models, there are always the same two commands. The first writes the migration, and the second carries it out:</p>
+<figure class="terminal"><figcaption>Make the tables</figcaption><pre tabindex="0" aria-label="Make the tables"><span class="prompt">$ </span><kbd>python manage.py makemigrations</kbd>
+<samp>Migrations for &#x27;events&#x27;:</samp>
+<samp>  events/migrations/0001_initial.py</samp>
+<samp>    + Create model Event</samp>
+<samp>    + Create model Signup</samp>
+<span class="prompt">$ </span><kbd>python manage.py migrate</kbd>
+<samp>Operations to perform:</samp>
+<span class="prompt">... </span><kbd class=py></kbd>
+<samp>  Applying events.0001_initial... OK</samp>
+<span class="prompt">... </span><kbd class=py></kbd></pre></figure>
+<p>The first time, <code class="short">migrate</code> also makes the tables for users and sessions. The database is the file <code class="short">db.sqlite3</code>. Later, you can choose another one, such as PostgreSQL, in <code class="short">settings.py</code>.</p>
+<p><code class="short">python manage.py shell</code> starts Python with your models already imported. Try them out there:</p>
+<figure class="terminal"><figcaption>Python, with your models</figcaption><pre tabindex="0" aria-label="Python, with your models"><span class="prompt">$ </span><kbd>python manage.py shell</kbd>
+<span class="prompt">&gt;&gt;&gt; </span><kbd class=py>from datetime import date</kbd>
+<span class="prompt">&gt;&gt;&gt; </span><kbd class=py>Event.objects.create(title=&quot;Bread baking&quot;, day=date(2027, 3, 13), places=8, about=&quot;Bring an apron.&quot;)</kbd>
+<samp>&lt;Event: Bread baking&gt;</samp>
+<span class="prompt">&gt;&gt;&gt; </span><kbd class=py>Event.objects.create(title=&quot;Bicycle repair&quot;, day=date(2027, 3, 6), places=2)</kbd>
+<samp>&lt;Event: Bicycle repair&gt;</samp>
+<span class="prompt">&gt;&gt;&gt; </span><kbd class=py>choir = Event.objects.create(title=&quot;Choir &amp; soup&quot;, day=date(2027, 4, 2))</kbd>
+<span class="prompt">&gt;&gt;&gt; </span><kbd class=py>choir.signups.create(name=&quot;Ana&quot;, email=&quot;ana@example.com&quot;)</kbd>
+<samp>&lt;Signup: Ana for Choir &amp; soup&gt;</samp>
+<span class="prompt">&gt;&gt;&gt; </span><kbd class=py>choir.places_left()</kbd>
+<samp>9</samp>
+<span class="prompt">&gt;&gt;&gt; </span><kbd class=py>Event.objects.filter(day__month=3)</kbd>
+<samp>&lt;QuerySet [&lt;Event: Bicycle repair&gt;, &lt;Event: Bread baking&gt;]&gt;</samp>
+<span class="prompt">&gt;&gt;&gt; </span><kbd class=py>Signup.objects.filter(event__title__startswith=&quot;Choir&quot;).count()</kbd>
+<samp>1</samp>
+<span class="prompt">&gt;&gt;&gt; </span><kbd class=py>choir.signups.create(name=&quot;Ana&quot;, email=&quot;ana@example.com&quot;)</kbd>
+<samp>Traceback (most recent call last):</samp>
+<span class="prompt">... </span><kbd class=py></kbd>
+<samp>django.db.utils.IntegrityError: UNIQUE constraint failed: events_signup.event_id, events_signup.email</samp></pre></figure>
+<p>The last one is refused by the database itself, because of the <code class="short">UniqueConstraint</code>. So even two requests at exactly the same moment can’t get around it.</p>
+<h3 id="the-admin">The admin</h3>
+<figure class="file"><figcaption>Which models, and how<span class="mark name">events/admin.py</span></figcaption><pre class="show"><code>from django.contrib import admin
+
+from .models import Event, Signup
+
+
+class SignupInline(admin.TabularInline):
+    model = Signup
+    extra = 0
+
+
+@admin.register(Event)
+class EventAdmin(admin.ModelAdmin):
+    list_display = [&quot;title&quot;, &quot;day&quot;, &quot;places&quot;, &quot;places_left&quot;]
+    list_filter = [&quot;day&quot;]
+    search_fields = [&quot;title&quot;, &quot;about&quot;]
+    inlines = [SignupInline]</code></pre><div class="actions"><button type="button" class="second copy">Copy the code</button><span class="state" role="status"></span></div></figure>
+<p>Make a user who may do everything. It asks for a name, an email address and a password:</p>
+<figure class="still"><figcaption>Your own account</figcaption><pre class="show"><code>python manage.py createsuperuser</code></pre></figure>
+<p>Start the server, and open <code>http://127.0.0.1:8000/admin/</code>. After you’ve signed in, you see this:</p>
+<figure class="photo"><img src="../images/django-admin.png" width="1000" height="560" alt="The admin page of Django with a table of three events. The columns are title, day, places and places left. Above the table there is a search box, and on the right there are filters for the day." loading="lazy"><figcaption>The admin, with the events</figcaption></figure>
+<p>You can add and change events here, and see who signed up. You got all that for ten lines of code. The admin is meant for the people who run the site, not for visitors.</p>
+<h3 id="show-the-data-on-the-pages">Show the data on the pages</h3>
+<figure class="file"><figcaption>From the database<span class="mark name">events/views.py</span></figcaption><pre class="show"><code>from django.http import HttpResponse
+from django.shortcuts import get_object_or_404
+from django.urls import reverse
+from django.utils.html import format_html, format_html_join
+
+from .models import Event
+
+
+def index(request):
+    links = format_html_join(&quot;&quot;, &#x27;&lt;li&gt;{}: &lt;a href=&quot;{}&quot;&gt;{}&lt;/a&gt;&lt;/li&gt;&#x27;, ((e.day, reverse(&quot;events:detail&quot;, args=[e.pk]), e.title) for e in Event.objects.all()))
+    return HttpResponse(format_html(&quot;&lt;h1&gt;Our events&lt;/h1&gt;&lt;ul&gt;{}&lt;/ul&gt;&quot;, links))
+
+
+def detail(request, number):
+    event = get_object_or_404(Event, pk=number)
+    return HttpResponse(format_html(&quot;&lt;h1&gt;{}&lt;/h1&gt;&lt;p&gt;{} places left&lt;/p&gt;&lt;p&gt;{}&lt;/p&gt;&quot;, event.title, event.places_left(), event.about))</code></pre><div class="actions"><button type="button" class="second copy">Copy the code</button><span class="state" role="status"></span></div></figure>
+<p><code class="short">get_object_or_404</code> gives you the event, or the page “not found”. <code class="short">pk</code> is short for <em>primary key</em>: here that’s the <code class="short">id</code>.</p>
+<figure class="terminal"><figcaption>Nothing forgotten?</figcaption><pre tabindex="0" aria-label="Nothing forgotten?"><span class="prompt">$ </span><kbd>python manage.py makemigrations --check</kbd>
+<samp>No changes detected</samp></pre></figure>
+<p class="download"><a href="../files/10-12-django-models-and-admin.zip" download>The project at the end of this lesson</a> (zip file, 11 KB). The database with the three events is in it, but no account. Make one with <code>python manage.py createsuperuser</code>.</p>
+<h2 id="examples">Examples</h2>
+<p>The code boxes have a database in memory. <code class="short">make_tables</code> does the work of the two migration commands.</p>
+<details class="given"><summary>The settings for the code boxes. You don’t have to read this. <span class="mark name">playground.py</span></summary><pre class="show"><code>&quot;&quot;&quot;A Django project in memory, so that you can try things in a single file.
+
+In a real project, settings.py and manage.py do this work.
+&quot;&quot;&quot;
+import django
+from django.apps import AppConfig
+from django.conf import settings
+
+templates = {}                      # name of a template: its text
+
+
+class Club(AppConfig):
+    name, label, path = &quot;__main__&quot;, &quot;club&quot;, &quot;.&quot;
+
+
+settings.configure(
+    DEBUG=True,
+    SECRET_KEY=&quot;only for trying things&quot;,
+    ALLOWED_HOSTS=[&quot;*&quot;],
+    ROOT_URLCONF=&quot;__main__&quot;,        # urlpatterns are in your own program
+    LOGIN_URL=&quot;/login/&quot;,
+    INSTALLED_APPS=[&quot;django.contrib.auth&quot;, &quot;django.contrib.contenttypes&quot;, &quot;django.contrib.sessions&quot;, &quot;django.contrib.messages&quot;, &quot;playground.Club&quot;],
+    MIDDLEWARE=[
+        &quot;django.contrib.sessions.middleware.SessionMiddleware&quot;,
+        &quot;django.middleware.common.CommonMiddleware&quot;,
+        &quot;django.middleware.csrf.CsrfViewMiddleware&quot;,
+        &quot;django.contrib.auth.middleware.AuthenticationMiddleware&quot;,
+        &quot;django.contrib.messages.middleware.MessageMiddleware&quot;,
+    ],
+    DATABASES={&quot;default&quot;: {&quot;ENGINE&quot;: &quot;django.db.backends.sqlite3&quot;, &quot;NAME&quot;: &quot;:memory:&quot;}},
+    PASSWORD_HASHERS=[&quot;django.contrib.auth.hashers.MD5PasswordHasher&quot;],      # quick, but not safe: only here
+    LOGGING={&quot;version&quot;: 1, &quot;disable_existing_loggers&quot;: False, &quot;loggers&quot;: {&quot;django&quot;: {&quot;level&quot;: &quot;CRITICAL&quot;}}},
+    TEMPLATES=[{
+        &quot;BACKEND&quot;: &quot;django.template.backends.django.DjangoTemplates&quot;,
+        &quot;OPTIONS&quot;: {
+            &quot;loaders&quot;: [(&quot;django.template.loaders.locmem.Loader&quot;, templates)],
+            &quot;context_processors&quot;: [
+                &quot;django.template.context_processors.request&quot;,
+                &quot;django.contrib.auth.context_processors.auth&quot;,
+                &quot;django.contrib.messages.context_processors.messages&quot;,
+            ],
+        },
+    }],
+)
+django.setup()
+
+from django.core.management import call_command
+from django.db import connection
+from django.test import Client
+
+
+def make_tables(*models):
+    &quot;&quot;&quot;What makemigrations and migrate do in a real project.&quot;&quot;&quot;
+    call_command(&quot;migrate&quot;, verbosity=0)
+    with connection.schema_editor() as editor:
+        for model in models:
+            editor.create_model(model)</code></pre></details>
+<h3 id="save-find-change-delete">Save, find, change, delete</h3>
+<figure class="code" id="code-1" data-typed=""><figcaption>The four things you do with data</figcaption><div class="editor"><div class="layers"><pre aria-hidden="true"><code>from playground import make_tables
+from django.db import models
+
+class Tea(models.Model):
+    name = models.CharField(max_length=40)
+    price = models.DecimalField(max_digits=5, decimal_places=2)
+    bio = models.BooleanField(default=False)
+
+    def __str__(self):
+        return self.name
+
+make_tables(Tea)
+
+Tea.objects.create(name=&quot;Green&quot;, price=&quot;2.50&quot;, bio=True)
+Tea.objects.create(name=&quot;Mint&quot;, price=&quot;3.00&quot;)
+Tea(name=&quot;Black&quot;, price=&quot;2.20&quot;).save()
+
+print(Tea.objects.filter(bio=False).order_by(&quot;price&quot;))
+mint = Tea.objects.get(name=&quot;Mint&quot;)
+mint.price += 1
+mint.save()
+print(Tea.objects.get(pk=mint.pk).price)
+print(Tea.objects.filter(price__lt=3).delete())
+print(list(Tea.objects.values_list(&quot;name&quot;, flat=True)))
+</code></pre><textarea rows="24" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code: The four things you do with data" aria-describedby="editor-help">
+from playground import make_tables
+from django.db import models
+
+class Tea(models.Model):
+    name = models.CharField(max_length=40)
+    price = models.DecimalField(max_digits=5, decimal_places=2)
+    bio = models.BooleanField(default=False)
+
+    def __str__(self):
+        return self.name
+
+make_tables(Tea)
+
+Tea.objects.create(name=&quot;Green&quot;, price=&quot;2.50&quot;, bio=True)
+Tea.objects.create(name=&quot;Mint&quot;, price=&quot;3.00&quot;)
+Tea(name=&quot;Black&quot;, price=&quot;2.20&quot;).save()
+
+print(Tea.objects.filter(bio=False).order_by(&quot;price&quot;))
+mint = Tea.objects.get(name=&quot;Mint&quot;)
+mint.price += 1
+mint.save()
+print(Tea.objects.get(pk=mint.pk).price)
+print(Tea.objects.filter(price__lt=3).delete())
+print(list(Tea.objects.values_list(&quot;name&quot;, flat=True)))</textarea></div></div><div class="actions"><button type="button" class="run">Run</button><button type="button" class="plain reset" hidden>Undo my changes</button><span class="state" role="status"></span></div><div class="paper"><p>Output</p><pre tabindex="0" aria-label="Output">&lt;QuerySet [&lt;Tea: Black&gt;, &lt;Tea: Mint&gt;]&gt;
+4.00
+(2, {&#x27;club.Tea&#x27;: 2})
+[&#x27;Mint&#x27;]</pre></div></figure>
+<p><code class="short">Tea(...)</code> alone doesn’t save anything yet. <code class="short">create</code> does both.</p>
+<h3 id="queries-are-lazy">Queries are lazy</h3>
+<figure class="code" id="code-2" data-typed=""><figcaption>When does it ask the database?</figcaption><div class="editor"><div class="layers"><pre aria-hidden="true"><code>from playground import make_tables
+from django.db import connection, models
+
+class Tea(models.Model):
+    name = models.CharField(max_length=40)
+    price = models.IntegerField()
+
+make_tables(Tea)
+Tea.objects.bulk_create([Tea(name=n, price=p) for n, p in [(&quot;Green&quot;, 3), (&quot;Mint&quot;, 4), (&quot;Chai&quot;, 5), (&quot;Rooibos&quot;, 4)]])
+
+start = len(connection.queries)
+teas = Tea.objects.filter(price__gte=4)
+teas = teas.exclude(name=&quot;Chai&quot;).order_by(&quot;name&quot;)
+print(&quot;queries so far:&quot;, len(connection.queries) - start)
+print([tea.name for tea in teas])
+print(&quot;queries now:&quot;, len(connection.queries) - start)
+print(teas.query)
+</code></pre><textarea rows="17" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code: When does it ask the database?" aria-describedby="editor-help">
+from playground import make_tables
+from django.db import connection, models
+
+class Tea(models.Model):
+    name = models.CharField(max_length=40)
+    price = models.IntegerField()
+
+make_tables(Tea)
+Tea.objects.bulk_create([Tea(name=n, price=p) for n, p in [(&quot;Green&quot;, 3), (&quot;Mint&quot;, 4), (&quot;Chai&quot;, 5), (&quot;Rooibos&quot;, 4)]])
+
+start = len(connection.queries)
+teas = Tea.objects.filter(price__gte=4)
+teas = teas.exclude(name=&quot;Chai&quot;).order_by(&quot;name&quot;)
+print(&quot;queries so far:&quot;, len(connection.queries) - start)
+print([tea.name for tea in teas])
+print(&quot;queries now:&quot;, len(connection.queries) - start)
+print(teas.query)</textarea></div></div><div class="actions"><button type="button" class="run">Run</button><button type="button" class="plain reset" hidden>Undo my changes</button><span class="state" role="status"></span></div><div class="paper"><p>Output</p><pre tabindex="0" aria-label="Output">queries so far: 0
+[&#x27;Mint&#x27;, &#x27;Rooibos&#x27;]
+queries now: 1
+SELECT &quot;club_tea&quot;.&quot;id&quot;, &quot;club_tea&quot;.&quot;name&quot;, &quot;club_tea&quot;.&quot;price&quot; FROM &quot;club_tea&quot; WHERE (&quot;club_tea&quot;.&quot;price&quot; &gt;= 4 AND NOT (&quot;club_tea&quot;.&quot;name&quot; = Chai)) ORDER BY &quot;club_tea&quot;.&quot;name&quot; ASC</pre></div></figure>
+<p>You can build up a query in steps. Only when you go through the results, or ask for the first one, does Django go to the database. Once.</p>
+<h3 id="count-and-add-up">Count and add up</h3>
+<figure class="code" id="code-3" data-typed=""><figcaption>Let the database do it</figcaption><div class="editor"><div class="layers"><pre aria-hidden="true"><code>from playground import make_tables
+from django.db import models
+from django.db.models import Avg, Count, F, Q, Sum
+
+class Customer(models.Model):
+    name = models.CharField(max_length=40)
+
+class Order(models.Model):
+    customer = models.ForeignKey(Customer, on_delete=models.CASCADE, related_name=&quot;orders&quot;)
+    product = models.CharField(max_length=40)
+    amount = models.IntegerField()
+    price = models.IntegerField()
+
+make_tables(Customer, Order)
+ana, bo, cleo = (Customer.objects.create(name=n) for n in [&quot;Ana&quot;, &quot;Bo&quot;, &quot;Cleo&quot;])
+for customer, product, amount, price in [(ana, &quot;tea&quot;, 2, 3), (ana, &quot;pie&quot;, 1, 9), (bo, &quot;tea&quot;, 4, 3)]:
+    Order.objects.create(customer=customer, product=product, amount=amount, price=price)
+
+print(Order.objects.aggregate(total=Sum(F(&quot;amount&quot;) * F(&quot;price&quot;)), average=Avg(&quot;amount&quot;)))
+for customer in Customer.objects.annotate(orders_made=Count(&quot;orders&quot;), spent=Sum(F(&quot;orders__amount&quot;) * F(&quot;orders__price&quot;), default=0)).order_by(&quot;-spent&quot;):
+    print(f&quot;{customer.name:5} {customer.orders_made} orders, {customer.spent:&gt;3}&quot;)
+
+Order.objects.filter(product=&quot;tea&quot;).update(price=F(&quot;price&quot;) + 1)
+print(Order.objects.filter(Q(amount__gte=4) | Q(product=&quot;pie&quot;)).values(&quot;customer__name&quot;, &quot;price&quot;))
+</code></pre><textarea rows="24" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code: Let the database do it" aria-describedby="editor-help">
+from playground import make_tables
+from django.db import models
+from django.db.models import Avg, Count, F, Q, Sum
+
+class Customer(models.Model):
+    name = models.CharField(max_length=40)
+
+class Order(models.Model):
+    customer = models.ForeignKey(Customer, on_delete=models.CASCADE, related_name=&quot;orders&quot;)
+    product = models.CharField(max_length=40)
+    amount = models.IntegerField()
+    price = models.IntegerField()
+
+make_tables(Customer, Order)
+ana, bo, cleo = (Customer.objects.create(name=n) for n in [&quot;Ana&quot;, &quot;Bo&quot;, &quot;Cleo&quot;])
+for customer, product, amount, price in [(ana, &quot;tea&quot;, 2, 3), (ana, &quot;pie&quot;, 1, 9), (bo, &quot;tea&quot;, 4, 3)]:
+    Order.objects.create(customer=customer, product=product, amount=amount, price=price)
+
+print(Order.objects.aggregate(total=Sum(F(&quot;amount&quot;) * F(&quot;price&quot;)), average=Avg(&quot;amount&quot;)))
+for customer in Customer.objects.annotate(orders_made=Count(&quot;orders&quot;), spent=Sum(F(&quot;orders__amount&quot;) * F(&quot;orders__price&quot;), default=0)).order_by(&quot;-spent&quot;):
+    print(f&quot;{customer.name:5} {customer.orders_made} orders, {customer.spent:&gt;3}&quot;)
+
+Order.objects.filter(product=&quot;tea&quot;).update(price=F(&quot;price&quot;) + 1)
+print(Order.objects.filter(Q(amount__gte=4) | Q(product=&quot;pie&quot;)).values(&quot;customer__name&quot;, &quot;price&quot;))</textarea></div></div><div class="actions"><button type="button" class="run">Run</button><button type="button" class="plain reset" hidden>Undo my changes</button><span class="state" role="status"></span></div><div class="paper"><p>Output</p><pre tabindex="0" aria-label="Output">{&#x27;total&#x27;: 27, &#x27;average&#x27;: 2.3333333333333335}
+Ana   2 orders,  15
+Bo    1 orders,  12
+Cleo  0 orders,   0
+&lt;QuerySet [{&#x27;customer__name&#x27;: &#x27;Ana&#x27;, &#x27;price&#x27;: 9}, {&#x27;customer__name&#x27;: &#x27;Bo&#x27;, &#x27;price&#x27;: 4}]&gt;</pre></div></figure>
+<ul><li><code class="short">aggregate</code> gives one answer for everything, and <code class="short">annotate</code> puts a result on each row.</li><li><code class="short">F(&quot;price&quot;)</code> is the value in the database, so the adding up happens there. If two people buy something at the same time, the count is still right.</li><li>With <code class="short">Q</code> you make an <em>or</em>. Between two conditions in one <code class="short">filter</code>, it’s always <em>and</em>.</li></ul>
+<h3 id="a-realistic-one-too-many-queries">A realistic one: too many queries</h3>
+<figure class="code" id="code-4" data-typed=""><figcaption>select_related and prefetch_related</figcaption><div class="editor"><div class="layers"><pre aria-hidden="true"><code>from playground import make_tables
+from django.db import connection, models
+
+class Event(models.Model):
+    title = models.CharField(max_length=40)
+
+class Signup(models.Model):
+    event = models.ForeignKey(Event, on_delete=models.CASCADE, related_name=&quot;signups&quot;)
+    name = models.CharField(max_length=40)
+
+make_tables(Event, Signup)
+for n in range(20):
+    event = Event.objects.create(title=f&quot;Event {n}&quot;)
+    Signup.objects.bulk_create([Signup(event=event, name=f&quot;Person {p}&quot;) for p in range(3)])
+
+def queries(work):
+    before = len(connection.queries)
+    work()
+    return len(connection.queries) - before
+
+print(&quot;the event of each signup:&quot;)
+print(&quot;  plain:&quot;, queries(lambda: [s.event.title for s in Signup.objects.all()]))
+print(&quot;  with select_related:&quot;, queries(lambda: [s.event.title for s in Signup.objects.select_related(&quot;event&quot;)]))
+print(&quot;the signups of each event:&quot;)
+print(&quot;  plain:&quot;, queries(lambda: [len(e.signups.all()) for e in Event.objects.all()]))
+print(&quot;  with prefetch_related:&quot;, queries(lambda: [len(e.signups.all()) for e in Event.objects.prefetch_related(&quot;signups&quot;)]))
+</code></pre><textarea rows="26" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code: select_related and prefetch_related" aria-describedby="editor-help">
+from playground import make_tables
+from django.db import connection, models
+
+class Event(models.Model):
+    title = models.CharField(max_length=40)
+
+class Signup(models.Model):
+    event = models.ForeignKey(Event, on_delete=models.CASCADE, related_name=&quot;signups&quot;)
+    name = models.CharField(max_length=40)
+
+make_tables(Event, Signup)
+for n in range(20):
+    event = Event.objects.create(title=f&quot;Event {n}&quot;)
+    Signup.objects.bulk_create([Signup(event=event, name=f&quot;Person {p}&quot;) for p in range(3)])
+
+def queries(work):
+    before = len(connection.queries)
+    work()
+    return len(connection.queries) - before
+
+print(&quot;the event of each signup:&quot;)
+print(&quot;  plain:&quot;, queries(lambda: [s.event.title for s in Signup.objects.all()]))
+print(&quot;  with select_related:&quot;, queries(lambda: [s.event.title for s in Signup.objects.select_related(&quot;event&quot;)]))
+print(&quot;the signups of each event:&quot;)
+print(&quot;  plain:&quot;, queries(lambda: [len(e.signups.all()) for e in Event.objects.all()]))
+print(&quot;  with prefetch_related:&quot;, queries(lambda: [len(e.signups.all()) for e in Event.objects.prefetch_related(&quot;signups&quot;)]))</textarea></div></div><div class="actions"><button type="button" class="run">Run</button><button type="button" class="plain reset" hidden>Undo my changes</button><span class="state" role="status"></span></div><div class="paper"><p>Output</p><pre tabindex="0" aria-label="Output">the event of each signup:
+  plain: 61
+  with select_related: 1
+the signups of each event:
+  plain: 21
+  with prefetch_related: 2</pre></div></figure>
+<p>One query for the list, and then one more for each of the 60 signups: that’s the N+1 problem from <a href="../lessons/flask-storing-data.html">lesson 10.4</a>. <code class="short">select_related</code> is for a <code class="short">ForeignKey</code> (one other object), and <code class="short">prefetch_related</code> for a whole list.</p>
+<p class="try"><strong>Try this:</strong> does <code>annotate(Count(&quot;signups&quot;))</code> solve the second one as well? How many queries does it take?</p>
+<h2 id="common-mistakes">Common mistakes</h2>
+<h3 id="forgetting-the-migration">Forgetting the migration</h3>
+<figure class="still"><figcaption>no such column: events_event.about</figcaption><pre class="show"><code>python manage.py makemigrations
+python manage.py migrate</code></pre></figure>
+<p>If you see “no such column” or “no such table”, you’ve changed a model, but not yet the database. These two commands repair it. Keep the files in <code class="short">migrations/</code> in Git: on the server you only run <code class="short">migrate</code>.</p>
+<h3 id="get-without-a-net"><code class="short">get</code> without a net</h3>
+<figure class="code" id="code-5" data-typed=""><figcaption>Not found, or too many<span class="mark wrong">Has a bug</span></figcaption><div class="editor"><div class="layers"><pre aria-hidden="true"><code>from playground import make_tables
+from django.db import models
+
+class Tea(models.Model):
+    name = models.CharField(max_length=40)
+
+make_tables(Tea)
+print(Tea.objects.filter(name=&quot;Cola&quot;).first())
+print(Tea.objects.get(name=&quot;Cola&quot;))
+</code></pre><textarea rows="9" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code: Not found, or too many" aria-describedby="editor-help">
+from playground import make_tables
+from django.db import models
+
+class Tea(models.Model):
+    name = models.CharField(max_length=40)
+
+make_tables(Tea)
+print(Tea.objects.filter(name=&quot;Cola&quot;).first())
+print(Tea.objects.get(name=&quot;Cola&quot;))</textarea></div></div><div class="actions"><button type="button" class="run">Run</button><button type="button" class="plain reset" hidden>Undo my changes</button><span class="state" role="status"></span></div><div class="paper"><p>Output</p><pre tabindex="0" aria-label="Output">None
+<span class="error">Traceback (most recent call last):
+  File &quot;main.py&quot;, line 9, in &lt;module&gt;
+    print(Tea.objects.get(name=&quot;Cola&quot;))
+          ~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  (lines inside Python&#x27;s libraries left out)
+Tea.DoesNotExist: Tea matching query does not exist.</span></pre></div></figure>
+<p><code class="short">get</code> wants exactly one. If there can be none, use <code class="short">filter(...).first()</code>, which gives <code class="short">None</code>, or <code class="short">get_object_or_404</code> in a view.</p>
+<h3 id="money-in-a-floatfield">Money in a FloatField</h3>
+<p><code class="short">0.1 + 0.2</code> isn’t exactly <code class="short">0.3</code> (<a href="../lessons/numbers-done-right.html">lesson 7.4</a>). For amounts of money, use <code class="short">DecimalField</code>, or whole cents in an <code class="short">IntegerField</code>.</p>
+<h3 id="working-in-python-instead-of-in-the-database">Working in Python instead of in the database</h3>
+<p><code>len(Event.objects.all())</code> gets all the events only to count them. <code class="short">Event.objects.count()</code> asks for one number. The same goes for adding up, sorting and filtering.</p>
+<h2 id="exercises">Exercises</h2>
+<section class="exercise" id="exercise-dj-model" data-key="dj-model"><h3>Exercise 1: Describe a book<span class="solved" hidden>Solved</span></h3><p>Write the model <code class="short">Book</code> with <code class="short">title</code> (at most 100 characters), <code class="short">pages</code> (a positive number), and <code class="short">read</code> (yes or no, normally no). Printing a book gives the title. The normal order is by title. Give it a method <code class="short">is_long</code>, which says if it has more than 300 pages.</p><figure class="code" data-typed=""><div class="editor"><div class="layers"><pre aria-hidden="true"><code>from playground import make_tables
+from django.db import models
+
+class Book(models.Model):
+    title = models.TextField()
+
+make_tables(Book)
+print(Book.objects.create(title=&quot;Rain&quot;))
+</code></pre><textarea rows="8" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Your code: Describe a book" aria-describedby="editor-help">
+from playground import make_tables
+from django.db import models
+
+class Book(models.Model):
+    title = models.TextField()
+
+make_tables(Book)
+print(Book.objects.create(title=&quot;Rain&quot;))</textarea></div></div><div class="actions"><button type="button" class="check">Check my answer</button><button type="button" class="second run">Run</button><button type="button" class="plain reset" hidden>Start again</button><span class="state" role="status"></span></div><div class="paper" hidden><p>Output</p><pre tabindex="0" aria-label="Output"></pre></div><ul class="results" aria-live="polite" hidden></ul></figure><div class="help"><button type="button" class="plain hint">Show a hint</button><ol class="hints"><li hidden><code>models.PositiveIntegerField()</code> and <code>models.BooleanField(default=False)</code>.</li><li hidden>The order is in <code class="short">class Meta:</code> with <code class="short">ordering = [&quot;title&quot;]</code>.</li></ol><details><summary>Show the solution</summary><pre class="show"><code>from playground import make_tables
+from django.db import models
+
+class Book(models.Model):
+    title = models.CharField(max_length=100)
+    pages = models.PositiveIntegerField()
+    read = models.BooleanField(default=False)
+
+    class Meta:
+        ordering = [&quot;title&quot;]
+
+    def __str__(self):
+        return self.title
+
+    def is_long(self):
+        return self.pages &gt; 300
+
+make_tables(Book)
+print(Book.objects.create(title=&quot;Rain&quot;, pages=120))</code></pre></details></div><script type="application/json" class="tests">"Book.objects.all().delete()\n_w = Book.objects.create(title=\"Wind\", pages=301)\n_r = Book.objects.create(title=\"Rain\", pages=300)\n# Printing a book\nassert str(_w) == \"Wind\", f\"str(book) gives {str(_w)!r}.\"\n# Not read yet\nassert _r.read is False, \"A new book isn't read yet.\"\n# The order\nassert [_b.title for _b in Book.objects.all()] == [\"Rain\", \"Wind\"], \"The normal order should be by title.\"\n# Long or not\nassert _w.is_long() is True and _r.is_long() is False, \"More than 300 pages is long, so 300 isn't.\"\n# The fields\nassert Book._meta.get_field(\"title\").max_length == 100, \"The title should have max_length=100.\""</script></section>
+<section class="exercise" id="exercise-dj-queries" data-key="dj-queries"><h3>Exercise 2: Three questions<span class="solved" hidden>Solved</span></h3><p>The model is there already. Write three functions that ask the database. <code class="short">cheap(limit)</code> gives the names of the products below that price, cheapest first, as a list. <code class="short">search(word)</code> gives the products with that word somewhere in the name, whatever the capitals. <code class="short">per_shop()</code> gives a dictionary with the name of each shop and its number of products, also when that’s 0.</p><figure class="code" data-typed=""><div class="editor"><div class="layers"><pre aria-hidden="true"><code>from playground import make_tables
+from django.db import models
+from django.db.models import Count
+
+class Shop(models.Model):
+    name = models.CharField(max_length=40)
+
+class Product(models.Model):
+    shop = models.ForeignKey(Shop, on_delete=models.CASCADE, related_name=&quot;products&quot;)
+    name = models.CharField(max_length=40)
+    price = models.IntegerField()
+
+make_tables(Shop, Product)
+
+def cheap(limit):
+    return []
+
+def search(word):
+    return Product.objects.all()
+
+def per_shop():
+    return {}
+</code></pre><textarea rows="22" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Your code: Three questions" aria-describedby="editor-help">
+from playground import make_tables
+from django.db import models
+from django.db.models import Count
+
+class Shop(models.Model):
+    name = models.CharField(max_length=40)
+
+class Product(models.Model):
+    shop = models.ForeignKey(Shop, on_delete=models.CASCADE, related_name=&quot;products&quot;)
+    name = models.CharField(max_length=40)
+    price = models.IntegerField()
+
+make_tables(Shop, Product)
+
+def cheap(limit):
+    return []
+
+def search(word):
+    return Product.objects.all()
+
+def per_shop():
+    return {}</textarea></div></div><div class="actions"><button type="button" class="check">Check my answer</button><button type="button" class="second run">Run</button><button type="button" class="plain reset" hidden>Start again</button><span class="state" role="status"></span></div><div class="paper" hidden><p>Output</p><pre tabindex="0" aria-label="Output"></pre></div><ul class="results" aria-live="polite" hidden></ul></figure><div class="help"><button type="button" class="plain hint">Show a hint</button><ol class="hints"><li hidden><code>list(... .values_list(&quot;name&quot;, flat=True))</code> makes a list of names.</li><li hidden><code class="short">name__icontains=word</code></li><li hidden><code>Shop.objects.annotate(n=Count(&quot;products&quot;))</code></li></ol><details><summary>Show the solution</summary><pre class="show"><code>from playground import make_tables
+from django.db import models
+from django.db.models import Count
+
+class Shop(models.Model):
+    name = models.CharField(max_length=40)
+
+class Product(models.Model):
+    shop = models.ForeignKey(Shop, on_delete=models.CASCADE, related_name=&quot;products&quot;)
+    name = models.CharField(max_length=40)
+    price = models.IntegerField()
+
+make_tables(Shop, Product)
+
+def cheap(limit):
+    return list(Product.objects.filter(price__lt=limit).order_by(&quot;price&quot;).values_list(&quot;name&quot;, flat=True))
+
+def search(word):
+    return Product.objects.filter(name__icontains=word)
+
+def per_shop():
+    return dict(Shop.objects.annotate(n=Count(&quot;products&quot;)).values_list(&quot;name&quot;, &quot;n&quot;))</code></pre></details></div><script type="application/json" class="tests">"from django.db import connection as _connection\nShop.objects.all().delete()\n_a, _b, _c = (Shop.objects.create(name=_n) for _n in (\"Leaf\", \"Crumb\", \"Empty\"))\nfor _s, _n, _p in [(_a, \"Mint tea\", 4), (_a, \"Green TEA\", 3), (_b, \"Pie\", 9), (_b, \"Teapot\", 20), (_b, \"Bun\", 2)]:\n    Product.objects.create(shop=_s, name=_n, price=_p)\n# Cheap ones\nassert list(cheap(5)) == [\"Bun\", \"Green TEA\", \"Mint tea\"], f\"cheap(5) gives {list(cheap(5))}.\"\nassert list(cheap(4)) == [\"Bun\", \"Green TEA\"], \"Below the limit, so 4 itself doesn't count for cheap(4).\"\n# Search\nassert sorted(_p.name for _p in search(\"tea\")) == [\"Green TEA\", \"Mint tea\", \"Teapot\"], f\"search('tea') gives {[_p.name for _p in search('tea')]}.\"\n# Per shop\nassert per_shop() == {\"Leaf\": 2, \"Crumb\": 3, \"Empty\": 0}, f\"per_shop() gives {per_shop()}.\"\n# With one query\n_before = len(_connection.queries)\nper_shop()\nassert len(_connection.queries) - _before == 1, f\"per_shop asked the database {len(_connection.queries) - _before} times. Once is enough.\""</script></section>
+<section class="exercise" id="exercise-dj-stock" data-key="dj-stock"><h3>Exercise 3: Sell without mistakes<span class="solved" hidden>Solved</span></h3><p>Write <code>sell(product_id, amount)</code>. It lowers <code class="short">stock</code> by <code class="short">amount</code>, and returns <code class="short">True</code>. If there isn’t enough, or the product doesn’t exist, it returns <code class="short">False</code> and changes nothing. Do it with one <code class="short">update</code>, so that two sales at the same moment can never bring the stock below zero.</p><figure class="code" data-typed=""><div class="editor"><div class="layers"><pre aria-hidden="true"><code>from playground import make_tables
+from django.db import models
+from django.db.models import F
+
+class Product(models.Model):
+    name = models.CharField(max_length=40)
+    stock = models.IntegerField()
+
+make_tables(Product)
+
+def sell(product_id, amount):
+    product = Product.objects.get(pk=product_id)
+    product.stock -= amount
+    product.save()
+    return True
+</code></pre><textarea rows="15" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Your code: Sell without mistakes" aria-describedby="editor-help">
+from playground import make_tables
+from django.db import models
+from django.db.models import F
+
+class Product(models.Model):
+    name = models.CharField(max_length=40)
+    stock = models.IntegerField()
+
+make_tables(Product)
+
+def sell(product_id, amount):
+    product = Product.objects.get(pk=product_id)
+    product.stock -= amount
+    product.save()
+    return True</textarea></div></div><div class="actions"><button type="button" class="check">Check my answer</button><button type="button" class="second run">Run</button><button type="button" class="plain reset" hidden>Start again</button><span class="state" role="status"></span></div><div class="paper" hidden><p>Output</p><pre tabindex="0" aria-label="Output"></pre></div><ul class="results" aria-live="polite" hidden></ul></figure><div class="help"><button type="button" class="plain hint">Show a hint</button><ol class="hints"><li hidden>Put the condition in the filter: <code>filter(pk=product_id, stock__gte=amount)</code>.</li><li hidden><code class="short">update(...)</code> returns how many rows it changed: 0 or 1.</li></ol><details><summary>Show the solution</summary><pre class="show"><code>from playground import make_tables
+from django.db import models
+from django.db.models import F
+
+class Product(models.Model):
+    name = models.CharField(max_length=40)
+    stock = models.IntegerField()
+
+make_tables(Product)
+
+def sell(product_id, amount):
+    changed = Product.objects.filter(pk=product_id, stock__gte=amount).update(stock=F(&quot;stock&quot;) - amount)
+    return changed == 1</code></pre></details></div><script type="application/json" class="tests">"from django.db import connection as _connection\nProduct.objects.all().delete()\n_p = Product.objects.create(name=\"tea\", stock=5)\n_left = lambda: Product.objects.get(pk=_p.pk).stock\n# Enough\nassert sell(_p.pk, 3) is True and _left() == 2, f\"After selling 3 of 5, the stock is {_left()}.\"\n# Not enough\nassert sell(_p.pk, 3) is False and _left() == 2, f\"3 more isn't possible. The stock is {_left()}.\"\n# The last ones\nassert sell(_p.pk, 2) is True and _left() == 0\n# Not there\nassert sell(9999, 1) is False\n# In one go\nProduct.objects.filter(pk=_p.pk).update(stock=5)\n_before = len(_connection.queries)\nsell(_p.pk, 1)\nassert len(_connection.queries) - _before == 1, \"First looking and then changing takes two steps. Someone else can come in between.\""</script></section>
+<h2 id="quiz">Quiz</h2>
+<div class="quiz"><ol><li class="question"><p>You add a field to a model. What do you do next?</p><ul class="answers"><li><button type="button" class="answer">Nothing, Django sees it by itself</button><p class="why" hidden>The table in the database doesn’t change by itself.</p></li><li><button type="button" class="answer" data-right><code class="short">makemigrations</code>, and then <code class="short">migrate</code></button><p class="why" hidden>The first writes down the change, and the second carries it out.</p></li><li><button type="button" class="answer">Delete the database</button><p class="why" hidden>Then you lose your data. That’s what migrations are for.</p></li></ul></li><li class="question"><p>What does <code>Event.objects.filter(day__year=2027)</code> do?</p><ul class="answers"><li><button type="button" class="answer">It gets all events, and then throws away the others</button><p class="why" hidden>The database does the choosing.</p></li><li><button type="button" class="answer" data-right>It describes a query. The database is asked when you use the results</button><p class="why" hidden>So you can still add <code class="short">.order_by(...)</code> to it.</p></li><li><button type="button" class="answer">It gives an error, because there’s no field <code class="short">day__year</code></button><p class="why" hidden><code class="short">__year</code> is a way to look at a date.</p></li></ul></li><li class="question"><p>Who is the admin for?</p><ul class="answers"><li><button type="button" class="answer">For the visitors of the site</button><p class="why" hidden>They get your own pages.</p></li><li><button type="button" class="answer" data-right>For the people who run the site</button><p class="why" hidden>They can add and change data there.</p></li><li><button type="button" class="answer">Only for you, while you’re building</button><p class="why" hidden>It’s meant to be used later too.</p></li></ul></li></ol><p class="score" role="status"></p></div>
+<script type="application/json" class="given">{"playground.py": "\"\"\"A Django project in memory, so that you can try things in a single file.\n\nIn a real project, settings.py and manage.py do this work.\n\"\"\"\nimport django\nfrom django.apps import AppConfig\nfrom django.conf import settings\n\ntemplates = {}                      # name of a template: its text\n\n\nclass Club(AppConfig):\n    name, label, path = \"__main__\", \"club\", \".\"\n\n\nsettings.configure(\n    DEBUG=True,\n    SECRET_KEY=\"only for trying things\",\n    ALLOWED_HOSTS=[\"*\"],\n    ROOT_URLCONF=\"__main__\",        # urlpatterns are in your own program\n    LOGIN_URL=\"/login/\",\n    INSTALLED_APPS=[\"django.contrib.auth\", \"django.contrib.contenttypes\", \"django.contrib.sessions\", \"django.contrib.messages\", \"playground.Club\"],\n    MIDDLEWARE=[\n        \"django.contrib.sessions.middleware.SessionMiddleware\",\n        \"django.middleware.common.CommonMiddleware\",\n        \"django.middleware.csrf.CsrfViewMiddleware\",\n        \"django.contrib.auth.middleware.AuthenticationMiddleware\",\n        \"django.contrib.messages.middleware.MessageMiddleware\",\n    ],\n    DATABASES={\"default\": {\"ENGINE\": \"django.db.backends.sqlite3\", \"NAME\": \":memory:\"}},\n    PASSWORD_HASHERS=[\"django.contrib.auth.hashers.MD5PasswordHasher\"],      # quick, but not safe: only here\n    LOGGING={\"version\": 1, \"disable_existing_loggers\": False, \"loggers\": {\"django\": {\"level\": \"CRITICAL\"}}},\n    TEMPLATES=[{\n        \"BACKEND\": \"django.template.backends.django.DjangoTemplates\",\n        \"OPTIONS\": {\n            \"loaders\": [(\"django.template.loaders.locmem.Loader\", templates)],\n            \"context_processors\": [\n                \"django.template.context_processors.request\",\n                \"django.contrib.auth.context_processors.auth\",\n                \"django.contrib.messages.context_processors.messages\",\n            ],\n        },\n    }],\n)\ndjango.setup()\n\nfrom django.core.management import call_command\nfrom django.db import connection\nfrom django.test import Client\n\n\ndef make_tables(*models):\n    \"\"\"What makemigrations and migrate do in a real project.\"\"\"\n    call_command(\"migrate\", verbosity=0)\n    with connection.schema_editor() as editor:\n        for model in models:\n            editor.create_model(model)\n"}</script>
+<h2 id="related">Related pages</h2><ul class="entry">
+<li><a href="../lessons/databases-with-sqlite.html">Databases with SQLite</a><span>Store a lot of data in one file, and get out exactly what you need.</span></li>
+<li><a href="../lessons/flask-storing-data.html">Flask: storing data</a><span>Keep orders, users and messages in a database, with SQLAlchemy.</span></li>
+<li><a href="../lessons/django-your-first-project.html">Django: your first project</a><span>Set up a complete website, and make your own pages appear.</span></li>
+<li><a href="../lessons/django-templates-and-forms.html">Django: templates and forms</a><span>Build real pages, let people fill in a form, and let Django do the checking.</span></li>
+</ul>
+<h2 id="sources">Sources</h2><p>The explanations, examples and exercises here were written for this site. These are the books and pages they draw on, and all are free to read online.</p><ul>
+<li><a href="https://docs.djangoproject.com/en/6.1/intro/tutorial02/">Django Official Documentation</a> by Django Software Foundation: Writing your first Django app, part 2</li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/Django/Models">Django Web Framework (Python)</a> by MDN contributors: Django Tutorial Part 3: Using models</li>
+</ul>
+<div class="ending"><p id="finished" role="status"></p><button type="button" id="finish">Mark this lesson as finished</button>
+<nav class="pager" aria-label="Lessons"><a href="../lessons/django-your-first-project.html">Previous: Django: your first project</a><a href="../lessons/django-templates-and-forms.html">Next: Django: templates and forms</a></nav></div>
+</main>
+</div>
+<p id="editor-help" hidden>Press Control and Enter to run. To leave the code box, press Escape and then Tab.</p>
+<dialog id="search" aria-label="Search">
+<form><label for="search-field">Search the site<input id="search-field" type="search" autocomplete="off"></label><button type="button" class="plain" id="search-close">Close</button></form>
+<p id="search-note" role="status"></p><ul id="search-results"></ul>
+</dialog>
+</body>
+</html>

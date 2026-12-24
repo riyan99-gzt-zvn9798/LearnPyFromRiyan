@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Making objects feel built in | LearnFromRiyan</title>
+<meta name="description" content="Let your own objects work with len, in, +, &lt;, square brackets and for.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%230b6238'/%3E%3Cpath d='M9 8h14M9 16h14M9 24h9' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fontsource/marcellus@5.3.1/files/marcellus-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>@view-transition { navigation: auto; }</style>
+<script>(function (page) {
+  function saved(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+  function prefers(what) { return matchMedia("(prefers-" + what + ")").matches; }
+  var themes = { emerald: "dark", gold: "dark", frost: "light" }, look = saved("pylearner-theme");
+  look = { dark: "emerald", light: "frost" }[look] || look;
+  if (!themes.hasOwnProperty(look)) look = prefers("color-scheme: dark") ? "emerald" : "frost";
+  page.look = look; page.theme = themes[look];
+  if (saved("pylearner-menu") === "closed") page.menu = "closed";
+  try {
+    var seen = +localStorage.getItem("pylearner-seen");
+    localStorage.setItem("pylearner-seen", Date.now());
+    if (Date.now() - seen > 1800000 && !prefers("reduced-motion: reduce")) page.splash = "on";
+  } catch (e) { /* without a memory it would play on every page */ }
+})(document.documentElement.dataset);</script>
+<link rel="stylesheet" href="../style.css">
+<script src="../app.js" defer></script><script src="../python.js" defer></script><script src="../code.js" defer></script><script src="../motion.js" defer></script>
+</head>
+<body data-root="../" data-kind="lesson" data-key="5.8" data-url="lessons/making-objects-feel-built-in.html" data-exercises="3" data-questions="3" data-word="lesson">
+<a class="skip" href="#main">Skip to the page</a>
+<div class="splash" aria-hidden="true"><div class="half"><b><span>LearnFromRiyan</span><i style="--n:0;top:0.0%"></i><i style="--n:1;top:16.6%"></i><i style="--n:2;top:33.2%"></i></b></div><div class="half"><b><span>LearnFromRiyan</span><i style="--n:3;top:49.8%"></i><i style="--n:4;top:66.4%"></i><i style="--n:5;top:83.0%"></i></b></div></div>
+<div class="glow" aria-hidden="true"><i></i><i></i><i></i></div>
+<header class="top">
+<button type="button" id="menu" aria-expanded="false" aria-controls="side"><span class="bars" aria-hidden="true"></span><span class="word">Menu</span></button>
+<a class="brand" href="../index.html">LearnFromRiyan</a>
+<button type="button" class="open-search">Search</button>
+<div class="themes"><button type="button" id="theme" aria-expanded="false" aria-controls="theme-list">Theme</button>
+<div id="theme-list" role="group" aria-label="Theme" hidden><button type="button" data-look="emerald" aria-pressed="false"><i class="swatch" aria-hidden="true"></i>Emerald</button><button type="button" data-look="gold" aria-pressed="false"><i class="swatch" aria-hidden="true"></i>Black and gold</button><button type="button" data-look="frost" aria-pressed="false"><i class="swatch" aria-hidden="true"></i>Frosted glass</button></div></div>
+</header>
+<div class="shell">
+<nav id="side" aria-label="Course"><details class="group" data-group="module-1"><summary>1. Basics<span class="tally"></span></summary><ul><li><a href="../lessons/setting-up-and-running-python.html" data-lesson="1.1">1.1 Setting up and running Python</a></li><li><a href="../lessons/your-first-program.html" data-lesson="1.2">1.2 Your first program</a></li><li><a href="../lessons/reading-error-messages.html" data-lesson="1.3">1.3 Reading error messages</a></li><li><a href="../lessons/variables.html" data-lesson="1.4">1.4 Variables</a></li><li><a href="../lessons/numbers-and-arithmetic.html" data-lesson="1.5">1.5 Numbers and arithmetic</a></li><li><a href="../lessons/strings.html" data-lesson="1.6">1.6 Strings</a></li><li><a href="../lessons/indexing-and-slicing.html" data-lesson="1.7">1.7 Indexing and slicing</a></li><li><a href="../lessons/string-methods.html" data-lesson="1.8">1.8 String methods</a></li><li><a href="../lessons/f-strings.html" data-lesson="1.9">1.9 Formatting with f-strings</a></li><li><a href="../lessons/input-and-converting-types.html" data-lesson="1.10">1.10 Input and converting types</a></li><li><a href="../lessons/true-false-and-comparisons.html" data-lesson="1.11">1.11 True, False and comparisons</a></li></ul></details><details class="group" data-group="module-2"><summary>2. Control flow and functions<span class="tally"></span></summary><ul><li><a href="../lessons/making-decisions-with-if.html" data-lesson="2.1">2.1 Making decisions with if</a></li><li><a href="../lessons/repeating-with-while.html" data-lesson="2.2">2.2 Repeating with while</a></li><li><a href="../lessons/repeating-with-for.html" data-lesson="2.3">2.3 Repeating with for</a></li><li><a href="../lessons/controlling-loops.html" data-lesson="2.4">2.4 Controlling loops</a></li><li><a href="../lessons/choosing-with-match.html" data-lesson="2.5">2.5 Choosing with match</a></li><li><a href="../lessons/using-ready-made-code.html" data-lesson="2.6">2.6 Using ready-made code</a></li><li><a href="../lessons/writing-functions.html" data-lesson="2.7">2.7 Writing functions</a></li><li><a href="../lessons/return-values.html" data-lesson="2.8">2.8 Return values</a></li><li><a href="../lessons/default-and-keyword-arguments.html" data-lesson="2.9">2.9 Default and keyword arguments</a></li><li><a href="../lessons/scope-and-the-call-stack.html" data-lesson="2.10">2.10 Scope and the call stack</a></li><li><a href="../lessons/breaking-a-problem-into-functions.html" data-lesson="2.11">2.11 Breaking a problem into functions</a></li><li><a href="../lessons/recursion-a-first-look.html" data-lesson="2.12">2.12 Recursion, a first look</a></li></ul></details><details class="group" data-group="module-3"><summary>3. Data structures and comprehensions<span class="tally"></span></summary><ul><li><a href="../lessons/lists.html" data-lesson="3.1">3.1 Lists</a></li><li><a href="../lessons/list-methods.html" data-lesson="3.2">3.2 List methods</a></li><li><a href="../lessons/looping-over-collections.html" data-lesson="3.3">3.3 Looping over collections</a></li><li><a href="../lessons/tuples-and-unpacking.html" data-lesson="3.4">3.4 Tuples and unpacking</a></li><li><a href="../lessons/dictionaries.html" data-lesson="3.5">3.5 Dictionaries</a></li><li><a href="../lessons/references-and-copying.html" data-lesson="3.6">3.6 References and copying</a></li><li><a href="../lessons/sets.html" data-lesson="3.7">3.7 Sets</a></li><li><a href="../lessons/nested-data.html" data-lesson="3.8">3.8 Nested data</a></li><li><a href="../lessons/comprehensions.html" data-lesson="3.9">3.9 Comprehensions</a></li><li><a href="../lessons/functions-as-values.html" data-lesson="3.10">3.10 Functions as values</a></li><li><a href="../lessons/flexible-arguments.html" data-lesson="3.11">3.11 Flexible arguments</a></li><li><a href="../lessons/matching-the-shape-of-data.html" data-lesson="3.12">3.12 Matching the shape of data</a></li></ul></details><details class="group" data-group="module-4"><summary>4. Files, errors, modules and packages<span class="tally"></span></summary><ul><li><a href="../lessons/handling-exceptions.html" data-lesson="4.1">4.1 Handling exceptions</a></li><li><a href="../lessons/raising-exceptions.html" data-lesson="4.2">4.2 Raising exceptions</a></li><li><a href="../lessons/reading-and-writing-text-files.html" data-lesson="4.3">4.3 Reading and writing text files</a></li><li><a href="../lessons/paths-and-folders.html" data-lesson="4.4">4.4 Paths and folders</a></li><li><a href="../lessons/text-unicode-and-bytes.html" data-lesson="4.5">4.5 Text, Unicode and bytes</a></li><li><a href="../lessons/csv-files.html" data-lesson="4.6">4.6 CSV files</a></li><li><a href="../lessons/json-data.html" data-lesson="4.7">4.7 JSON data</a></li><li><a href="../lessons/writing-your-own-modules.html" data-lesson="4.8">4.8 Writing your own modules</a></li><li><a href="../lessons/packages.html" data-lesson="4.9">4.9 Packages</a></li><li><a href="../lessons/virtual-environments.html" data-lesson="4.10">4.10 Virtual environments and installing packages</a></li><li><a href="../lessons/laying-out-a-project.html" data-lesson="4.11">4.11 Laying out a project</a></li><li><a href="../lessons/command-line-programs.html" data-lesson="4.12">4.12 Command-line programs</a></li></ul></details><details class="group" data-group="module-5" open><summary>5. Object-oriented Python<span class="tally"></span></summary><ul><li><a href="../lessons/classes-and-objects.html" data-lesson="5.1">5.1 Classes and objects</a></li><li><a href="../lessons/methods-and-attributes.html" data-lesson="5.2">5.2 Methods and attributes</a></li><li><a href="../lessons/printing-and-comparing-objects.html" data-lesson="5.3">5.3 Printing and comparing objects</a></li><li><a href="../lessons/properties.html" data-lesson="5.4">5.4 Properties</a></li><li><a href="../lessons/class-methods-and-static-methods.html" data-lesson="5.5">5.5 Class methods and static methods</a></li><li><a href="../lessons/inheritance.html" data-lesson="5.6">5.6 Inheritance</a></li><li><a href="../lessons/composition.html" data-lesson="5.7">5.7 Composition</a></li><li><a href="../lessons/making-objects-feel-built-in.html" data-lesson="5.8" aria-current=page>5.8 Making objects feel built in</a><ul><li><a href="#what-it-is-and-when-to-use-it">What it is and when to use it</a></li><li><a href="#the-syntax">The syntax</a></li><li><a href="#examples">Examples</a></li><li><a href="#common-mistakes">Common mistakes</a></li><li><a href="#exercises">Exercises</a></li><li><a href="#quiz">Quiz</a></li></ul></li><li><a href="../lessons/type-hints-the-basics.html" data-lesson="5.9">5.9 Type hints, the basics</a></li><li><a href="../lessons/data-classes.html" data-lesson="5.10">5.10 Data classes</a></li><li><a href="../lessons/enumerations.html" data-lesson="5.11">5.11 Enumerations</a></li><li><a href="../lessons/your-own-exceptions.html" data-lesson="5.12">5.12 Your own exceptions</a></li><li><a href="../lessons/interfaces.html" data-lesson="5.13">5.13 Interfaces</a></li></ul></details><details class="group" data-group="module-6"><summary>6. Advanced Python<span class="tally"></span></summary><ul><li><a href="../lessons/iterators.html" data-lesson="6.1">6.1 Iterators</a></li><li><a href="../lessons/generators.html" data-lesson="6.2">6.2 Generators</a></li><li><a href="../lessons/generator-expressions-and-itertools.html" data-lesson="6.3">6.3 Generator expressions and itertools</a></li><li><a href="../lessons/closures.html" data-lesson="6.4">6.4 Closures</a></li><li><a href="../lessons/decorators.html" data-lesson="6.5">6.5 Decorators</a></li><li><a href="../lessons/decorators-with-arguments-and-functools.html" data-lesson="6.6">6.6 Decorators with arguments, and functools</a></li><li><a href="../lessons/context-managers.html" data-lesson="6.7">6.7 Context managers</a></li><li><a href="../lessons/type-hints-in-depth.html" data-lesson="6.8">6.8 Type hints in depth</a></li><li><a href="../lessons/attribute-lookup-and-descriptors.html" data-lesson="6.9">6.9 Attribute lookup and descriptors</a></li><li><a href="../lessons/metaclasses-and-class-creation.html" data-lesson="6.10">6.10 Metaclasses and how classes are made</a></li><li><a href="../lessons/how-python-runs-your-code.html" data-lesson="6.11">6.11 How Python runs your code</a></li><li><a href="../lessons/concurrency-choosing-a-tool.html" data-lesson="6.12">6.12 Doing several things at once: choosing a tool</a></li><li><a href="../lessons/threads-and-processes.html" data-lesson="6.13">6.13 Threads and processes</a></li><li><a href="../lessons/async-programming.html" data-lesson="6.14">6.14 Async programming</a></li></ul></details><details class="group" data-group="module-7"><summary>7. Standard library, testing and clean code<span class="tally"></span></summary><ul><li><a href="../lessons/regular-expressions.html" data-lesson="7.1">7.1 Regular expressions</a></li><li><a href="../lessons/dates-and-times.html" data-lesson="7.2">7.2 Dates and times</a></li><li><a href="../lessons/the-collections-module.html" data-lesson="7.3">7.3 The collections module</a></li><li><a href="../lessons/numbers-done-right.html" data-lesson="7.4">7.4 Numbers done right</a></li><li><a href="../lessons/databases-with-sqlite.html" data-lesson="7.5">7.5 Databases with SQLite</a></li><li><a href="../lessons/getting-data-from-the-web.html" data-lesson="7.6">7.6 Getting data from the web</a></li><li><a href="../lessons/logging.html" data-lesson="7.7">7.7 Logging</a></li><li><a href="../lessons/debugging.html" data-lesson="7.8">7.8 Debugging</a></li><li><a href="../lessons/testing-with-pytest.html" data-lesson="7.9">7.9 Testing with pytest</a></li><li><a href="../lessons/better-tests.html" data-lesson="7.10">7.10 Better tests</a></li><li><a href="../lessons/measuring-and-improving-speed.html" data-lesson="7.11">7.11 Measuring and improving speed</a></li><li><a href="../lessons/clean-code.html" data-lesson="7.12">7.12 Clean code</a></li><li><a href="../lessons/designing-larger-programs.html" data-lesson="7.13">7.13 Designing larger programs</a></li><li><a href="../lessons/version-control-with-git.html" data-lesson="7.14">7.14 Version control with Git</a></li></ul></details><details class="group" data-group="module-8"><summary>8. Algorithms and data structures<span class="tally"></span></summary><ul><li><a href="../lessons/big-o.html" data-lesson="8.1">8.1 Big O</a></li><li><a href="../lessons/searching.html" data-lesson="8.2">8.2 Searching</a></li><li><a href="../lessons/simple-sorts.html" data-lesson="8.3">8.3 Simple sorts</a></li><li><a href="../lessons/fast-sorts.html" data-lesson="8.4">8.4 Fast sorts</a></li><li><a href="../lessons/stacks-and-queues.html" data-lesson="8.5">8.5 Stacks and queues</a></li><li><a href="../lessons/linked-lists.html" data-lesson="8.6">8.6 Linked lists</a></li><li><a href="../lessons/hash-tables.html" data-lesson="8.7">8.7 Hash tables</a></li><li><a href="../lessons/recursion-in-depth.html" data-lesson="8.8">8.8 Recursion in depth and backtracking</a></li><li><a href="../lessons/trees.html" data-lesson="8.9">8.9 Trees</a></li><li><a href="../lessons/heaps-and-priority-queues.html" data-lesson="8.10">8.10 Heaps and priority queues</a></li><li><a href="../lessons/graphs.html" data-lesson="8.11">8.11 Graphs</a></li><li><a href="../lessons/shortest-paths.html" data-lesson="8.12">8.12 Shortest paths</a></li><li><a href="../lessons/dynamic-programming.html" data-lesson="8.13">8.13 Dynamic programming</a></li></ul></details><details class="group" data-group="module-9"><summary>9. Data, charts, machine learning and language<span class="tally"></span></summary><ul><li><a href="../lessons/numpy-arrays.html" data-lesson="9.1">9.1 NumPy arrays</a></li><li><a href="../lessons/selecting-from-arrays.html" data-lesson="9.2">9.2 Selecting from arrays</a></li><li><a href="../lessons/array-maths-and-broadcasting.html" data-lesson="9.3">9.3 Array maths and broadcasting</a></li><li><a href="../lessons/series-and-dataframes.html" data-lesson="9.4">9.4 Series and DataFrames</a></li><li><a href="../lessons/loading-and-selecting-data.html" data-lesson="9.5">9.5 Loading and selecting data</a></li><li><a href="../lessons/cleaning-data.html" data-lesson="9.6">9.6 Cleaning data</a></li><li><a href="../lessons/grouping-and-summarising.html" data-lesson="9.7">9.7 Grouping and summarising</a></li><li><a href="../lessons/joining-and-reshaping.html" data-lesson="9.8">9.8 Joining and reshaping</a></li><li><a href="../lessons/dates-in-pandas.html" data-lesson="9.9">9.9 Dates in pandas</a></li><li><a href="../lessons/charts-with-matplotlib.html" data-lesson="9.10">9.10 Charts with Matplotlib</a></li><li><a href="../lessons/charts-that-explain.html" data-lesson="9.11">9.11 Charts that explain</a></li><li><a href="../lessons/statistics-for-data-work.html" data-lesson="9.12">9.12 Statistics for data work</a></li><li><a href="../lessons/machine-learning-predicting-numbers.html" data-lesson="9.13">9.13 Machine learning: predicting numbers</a></li><li><a href="../lessons/machine-learning-predicting-categories.html" data-lesson="9.14">9.14 Machine learning: predicting categories</a></li><li><a href="../lessons/machine-learning-a-full-workflow.html" data-lesson="9.15">9.15 Machine learning: a full workflow</a></li><li><a href="../lessons/working-with-language.html" data-lesson="9.16">9.16 Working with language</a></li></ul></details><details class="group" data-group="module-10"><summary>10. Web development<span class="tally"></span></summary><ul><li><a href="../lessons/how-the-web-works.html" data-lesson="10.1">10.1 How the web works</a></li><li><a href="../lessons/flask-your-first-app.html" data-lesson="10.2">10.2 Flask: your first app</a></li><li><a href="../lessons/flask-templates-and-forms.html" data-lesson="10.3">10.3 Flask: templates and forms</a></li><li><a href="../lessons/flask-storing-data.html" data-lesson="10.4">10.4 Flask: storing data</a></li><li><a href="../lessons/flask-users-and-security.html" data-lesson="10.5">10.5 Flask: users and security</a></li><li><a href="../lessons/flask-structure-and-tests.html" data-lesson="10.6">10.6 Flask: structure and tests</a></li><li><a href="../lessons/fastapi-your-first-api.html" data-lesson="10.7">10.7 FastAPI: your first API</a></li><li><a href="../lessons/fastapi-validating-data.html" data-lesson="10.8">10.8 FastAPI: validating data</a></li><li><a href="../lessons/fastapi-dependencies-and-databases.html" data-lesson="10.9">10.9 FastAPI: dependencies and databases</a></li><li><a href="../lessons/fastapi-security-and-tests.html" data-lesson="10.10">10.10 FastAPI: security and tests</a></li><li><a href="../lessons/django-your-first-project.html" data-lesson="10.11">10.11 Django: your first project</a></li><li><a href="../lessons/django-models-and-admin.html" data-lesson="10.12">10.12 Django: models and admin</a></li><li><a href="../lessons/django-templates-and-forms.html" data-lesson="10.13">10.13 Django: templates and forms</a></li><li><a href="../lessons/django-users-and-tests.html" data-lesson="10.14">10.14 Django: users and tests</a></li><li><a href="../lessons/putting-a-site-online.html" data-lesson="10.15">10.15 Putting a site online</a></li></ul></details><details class="group" data-group="module-11"><summary>11. Specialist guides<span class="tally"></span></summary><ul><li><a href="../lessons/tkinter.html" data-lesson="11.1">11.1 Desktop apps with Tkinter</a></li><li><a href="../lessons/pygame.html" data-lesson="11.2">11.2 Games with Pygame</a></li><li><a href="../lessons/kivy.html" data-lesson="11.3">11.3 Touch and mobile apps with Kivy</a></li><li><a href="../lessons/office-files-and-email.html" data-lesson="11.4">11.4 Office files and email</a></li><li><a href="../lessons/images.html" data-lesson="11.5">11.5 Working with images</a></li><li><a href="../lessons/sockets.html" data-lesson="11.6">11.6 Network programming with sockets</a></li><li><a href="../lessons/scipy-and-sympy.html" data-lesson="11.7">11.7 Science maths with SciPy and SymPy</a></li><li><a href="../lessons/simulation.html" data-lesson="11.8">11.8 Simulation and complex systems</a></li><li><a href="../lessons/sound-and-signals.html" data-lesson="11.9">11.9 Sound and signals</a></li><li><a href="../lessons/maps.html" data-lesson="11.10">11.10 Maps and geographic data</a></li><li><a href="../lessons/biology.html" data-lesson="11.11">11.11 Biology with Biopython</a></li><li><a href="../lessons/gpu-computing.html" data-lesson="11.12">11.12 GPU computing with PyOpenCL</a></li><li><a href="../lessons/pyramid-and-tornado.html" data-lesson="11.13">11.13 Other web frameworks: Pyramid and Tornado</a></li></ul></details><details class="group" data-group="module-12"><summary>12. Projects<span class="tally"></span></summary><ul><li><a href="../lessons/number-guessing-game.html" data-lesson="12.1">12.1 Number guessing game</a></li><li><a href="../lessons/tip-and-bill-splitter.html" data-lesson="12.2">12.2 Tip and bill splitter</a></li><li><a href="../lessons/hangman.html" data-lesson="12.3">12.3 Hangman</a></li><li><a href="../lessons/quiz-game.html" data-lesson="12.4">12.4 Quiz game</a></li><li><a href="../lessons/secret-messages.html" data-lesson="12.5">12.5 Secret messages</a></li><li><a href="../lessons/expense-tracker.html" data-lesson="12.6">12.6 Expense tracker</a></li><li><a href="../lessons/to-do-command-line.html" data-lesson="12.7">12.7 To-do list for the command line</a></li><li><a href="../lessons/text-adventure.html" data-lesson="12.8">12.8 Text adventure</a></li><li><a href="../lessons/contact-book.html" data-lesson="12.9">12.9 Contact book with a database</a></li><li><a href="../lessons/log-analyser.html" data-lesson="12.10">12.10 Log file analyser</a></li><li><a href="../lessons/unbeatable-tic-tac-toe.html" data-lesson="12.11">12.11 Unbeatable tic-tac-toe</a></li><li><a href="../lessons/maze-maker.html" data-lesson="12.12">12.12 Maze maker and solver</a></li><li><a href="../lessons/sales-report.html" data-lesson="12.13">12.13 Sales data report</a></li><li><a href="../lessons/spam-filter.html" data-lesson="12.14">12.14 Spam filter</a></li><li><a href="../lessons/small-language.html" data-lesson="12.15">12.15 A small programming language</a></li><li><a href="../lessons/static-site-generator.html" data-lesson="12.16">12.16 Static site generator</a></li><li><a href="../lessons/blog-with-flask.html" data-lesson="12.17">12.17 A blog with Flask</a></li><li><a href="../lessons/task-api-with-fastapi.html" data-lesson="12.18">12.18 A task API with FastAPI</a></li><li><a href="../lessons/library-with-django.html" data-lesson="12.19">12.19 Library catalogue with Django</a></li></ul></details><details class="group" data-group="how-to"><summary>How do I…<span class="tally"></span></summary><ul><li><a href="../how-to/average-per-group.html">calculate an average per group?</a></li><li><a href="../how-to/calculate-days-between-two-dates.html">calculate the days between two dates?</a></li><li><a href="../how-to/check-if-a-file-exists.html">check if a file exists?</a></li><li><a href="../how-to/check-the-type-of-a-value.html">check the type of a value?</a></li><li><a href="../how-to/copy-a-list-or-dictionary.html">copy a list or dictionary?</a></li><li><a href="../how-to/copy-move-or-delete-a-file.html">copy, move or delete a file?</a></li><li><a href="../how-to/count-the-words-in-a-text.html">count the words in a text?</a></li><li><a href="../how-to/find-the-most-common-item.html">count things and find the most common one?</a></li><li><a href="../how-to/deal-with-missing-values.html">deal with missing values in a table?</a></li><li><a href="../how-to/do-several-things-at-once.html">do several slow things at the same time?</a></li><li><a href="../how-to/download-a-file.html">download a file from the web?</a></li><li><a href="../how-to/find-all-numbers-in-a-text.html">find all the numbers in a text?</a></li><li><a href="../how-to/find-the-largest-items.html">find the largest few items?</a></li><li><a href="../how-to/find-the-position-of-an-item.html">find the position of an item?</a></li><li><a href="../how-to/find-similar-words.html">find words that are nearly the same?</a></li><li><a href="../how-to/flatten-a-nested-list.html">flatten a list of lists?</a></li><li><a href="../how-to/install-a-package.html">install a package?</a></li><li><a href="../how-to/remember-results.html">keep a function from doing the same work twice?</a></li><li><a href="../how-to/read-a-setting-from-the-environment.html">keep a password or key out of my code?</a></li><li><a href="../how-to/ask-until-the-answer-is-valid.html">keep asking until the answer is valid?</a></li><li><a href="../how-to/filter-a-list.html">keep only some items of a list?</a></li><li><a href="../how-to/line-up-text-in-columns.html">line up text in columns?</a></li><li><a href="../how-to/list-all-files-in-a-folder.html">list all the files in a folder?</a></li><li><a href="../how-to/make-a-bar-chart.html">make a bar chart?</a></li><li><a href="../how-to/make-a-random-choice.html">make a random choice?</a></li><li><a href="../how-to/make-a-safe-password.html">make a safe password or a random code?</a></li><li><a href="../how-to/zip-and-unzip-files.html">make or open a zip file?</a></li><li><a href="../how-to/print-an-object-nicely.html">make print show something useful for my object?</a></li><li><a href="../how-to/measure-how-long-something-takes.html">measure how long something takes?</a></li><li><a href="../how-to/merge-two-dictionaries.html">merge two dictionaries?</a></li><li><a href="../how-to/print-without-a-new-line.html">print without starting a new line?</a></li><li><a href="../how-to/read-a-csv-file.html">read a CSV file?</a></li><li><a href="../how-to/read-a-file.html">read a text file?</a></li><li><a href="../how-to/read-an-excel-file.html">read an Excel file?</a></li><li><a href="../how-to/read-and-write-json.html">read and write JSON?</a></li><li><a href="../how-to/remove-an-item-from-a-list.html">remove an item from a list or a dictionary?</a></li><li><a href="../how-to/remove-duplicates-from-a-list.html">remove duplicates from a list?</a></li><li><a href="../how-to/rename-many-files.html">rename many files at once?</a></li><li><a href="../how-to/repeat-something-n-times.html">repeat something a number of times?</a></li><li><a href="../how-to/replace-text-in-a-file.html">replace text in a file?</a></li><li><a href="../how-to/reverse-a-list-or-text.html">reverse a list or a text?</a></li><li><a href="../how-to/round-a-number.html">round a number?</a></li><li><a href="../how-to/run-a-python-file.html">run a Python file?</a></li><li><a href="../how-to/save-objects-to-a-file.html">save my own objects to a file?</a></li><li><a href="../how-to/send-an-email.html">send an email?</a></li><li><a href="../how-to/send-data-to-an-api.html">send data to an API?</a></li><li><a href="../how-to/share-a-folder-on-your-network.html">share a folder on my network?</a></li><li><a href="../how-to/show-the-date-and-time.html">show today&#x27;s date and the time?</a></li><li><a href="../how-to/sort-a-dictionary-by-value.html">sort a dictionary by its values?</a></li><li><a href="../how-to/sort-a-list-of-dictionaries.html">sort a list of dictionaries?</a></li><li><a href="../how-to/sort-a-list-of-objects.html">sort a list of my own objects?</a></li><li><a href="../how-to/sort-a-list.html">sort a list?</a></li><li><a href="../how-to/split-a-list-into-chunks.html">split a list into chunks?</a></li><li><a href="../how-to/split-a-text-at-several-signs.html">split a text at several different signs?</a></li><li><a href="../how-to/run-another-program.html">start another program from Python?</a></li><li><a href="../how-to/stop-a-program.html">stop a program early?</a></li><li><a href="../how-to/swap-two-variables.html">swap two variables?</a></li><li><a href="../how-to/join-a-list-into-text.html">turn a list into text?</a></li><li><a href="../how-to/turn-text-into-a-number.html">turn text into a number?</a></li><li><a href="../how-to/write-to-a-file.html">write to a file?</a></li></ul></details><details class="group" data-group="syntax"><summary>Syntax reference<span class="tally"></span></summary><ul><li><a href="../syntax/values-and-operators.html">Values and operators</a></li><li><a href="../syntax/strings.html">Strings</a></li><li><a href="../syntax/control-flow.html">Control flow</a></li><li><a href="../syntax/functions.html">Functions</a></li><li><a href="../syntax/collections.html">Lists, tuples, dictionaries and sets</a></li><li><a href="../syntax/files-and-errors.html">Files and errors</a></li><li><a href="../syntax/classes.html">Classes</a></li><li><a href="../syntax/advanced-features.html">Advanced features</a></li></ul></details><a class="single" href="../progress.html">Your progress</a></nav>
+<main id="main" class="lesson">
+<h1>Making objects feel built in</h1>
+<p class="lead">Let your own objects work with <code class="short">len</code>, <code class="short">in</code>, <code class="short">+</code>, <code class="short">&lt;</code>, square brackets and <code class="short">for</code>.</p>
+<p class="facts">Lesson 5.8, in Object-oriented Python.
+ You should already know printing and comparing objects (lesson 5.3).
+</p>
+<h2 id="what-it-is-and-when-to-use-it">What it is and when to use it</h2>
+<p><code class="short">len(&quot;tea&quot;)</code>, <code class="short">3 + 4</code>, <code class="short">&quot;a&quot; in &quot;tea&quot;</code>. How does Python know what <code class="short">len</code> means for a string and for a list? It asks the object. <code class="short">len(x)</code> calls <code class="short">x.__len__()</code>, and <code class="short">a + b</code> calls <code class="short">a.__add__(b)</code>.</p>
+<p>If your class has these methods, your objects work the same way. A playlist has a length. Two amounts of money can be added. A new programmer who uses your class already knows how, because it behaves like everything else in Python.</p>
+<p>Do it when the meaning is obvious. <code class="short">money + money</code> is clear. What <code class="short">player + player</code> does is anybody’s guess, so give that one a method with a name.</p>
+<p>These methods are called special methods, or <strong>dunder</strong> methods, after <em>double underscore</em>.</p>
+<h2 id="the-syntax">The syntax</h2>
+<div class="syntax"><pre class="show"><code>class Playlist:
+    def __init__(self, songs):
+        self.songs = list(songs)
+
+    def __len__(self):
+        return len(self.songs)
+
+    def __contains__(self, song):
+        return song in self.songs
+
+    def __getitem__(self, position):
+        return self.songs[position]
+
+    def __add__(self, other):
+        return Playlist(self.songs + other.songs)</code></pre><dl><div><dt><code>def __len__(self):</code></dt><dd>For <code class="short">len(playlist)</code>. Must give a whole number.</dd></div><div><dt><code>def __contains__(self, song):</code></dt><dd>For <code class="short">song in playlist</code>.</dd></div><div><dt><code>def __getitem__(self, position):</code></dt><dd>For <code class="short">playlist[0]</code>. It gets what’s between the square brackets.</dd></div><div><dt><code>def __add__(self, other):</code></dt><dd>For <code class="short">a + b</code>. <code class="short">other</code> is what’s on the right. Return a <strong>new</strong> object.</dd></div></dl></div>
+<h3 id="the-most-useful-ones">The most useful ones</h3>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">You write</th><th scope="col">Python calls</th></tr></thead><tbody><tr><td><code class="short">len(a)</code></td><td><code class="short">a.__len__()</code></td></tr><tr><td><code class="short">x in a</code></td><td><code class="short">a.__contains__(x)</code></td></tr><tr><td><code class="short">a[k]</code></td><td><code class="short">a.__getitem__(k)</code></td></tr><tr><td><code class="short">a[k] = v</code></td><td><code class="short">a.__setitem__(k, v)</code></td></tr><tr><td><code class="short">for x in a</code></td><td><code class="short">a.__iter__()</code></td></tr><tr><td><code class="short">a + b</code>, <code class="short">a - b</code>, <code class="short">a * b</code></td><td><code class="short">__add__</code>, <code class="short">__sub__</code>, <code class="short">__mul__</code></td></tr><tr><td><code class="short">a &lt; b</code>, <code class="short">sorted(...)</code></td><td><code class="short">a.__lt__(b)</code></td></tr><tr><td><code class="short">if a:</code></td><td><code class="short">a.__bool__()</code>, or else <code class="short">len(a) != 0</code></td></tr><tr><td><code class="short">a(1, 2)</code></td><td><code class="short">a.__call__(1, 2)</code></td></tr></tbody></table></div>
+<h2 id="examples">Examples</h2>
+<h3 id="a-collection">A collection</h3>
+<figure class="code" id="code-1" data-typed=""><figcaption>Length, in, and square brackets</figcaption><div class="editor"><div class="layers"><pre aria-hidden="true"><code>class Playlist:
+    def __init__(self, songs):
+        self.songs = list(songs)
+
+    def __len__(self):
+        return len(self.songs)
+
+    def __contains__(self, song):
+        return song in self.songs
+
+    def __getitem__(self, position):
+        return self.songs[position]
+
+party = Playlist([&quot;One&quot;, &quot;Two&quot;, &quot;Three&quot;])
+print(len(party), &quot;Two&quot; in party)
+print(party[0], party[-1], party[:2])
+for song in party:
+    print(&quot;-&quot;, song)
+print(bool(Playlist([])))
+</code></pre><textarea rows="19" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code: Length, in, and square brackets" aria-describedby="editor-help">
+class Playlist:
+    def __init__(self, songs):
+        self.songs = list(songs)
+
+    def __len__(self):
+        return len(self.songs)
+
+    def __contains__(self, song):
+        return song in self.songs
+
+    def __getitem__(self, position):
+        return self.songs[position]
+
+party = Playlist([&quot;One&quot;, &quot;Two&quot;, &quot;Three&quot;])
+print(len(party), &quot;Two&quot; in party)
+print(party[0], party[-1], party[:2])
+for song in party:
+    print(&quot;-&quot;, song)
+print(bool(Playlist([])))</textarea></div></div><div class="actions"><button type="button" class="run">Run</button><button type="button" class="plain reset" hidden>Undo my changes</button><span class="state" role="status"></span></div><div class="paper"><p>Output</p><pre tabindex="0" aria-label="Output">3 True
+One Three [&#x27;One&#x27;, &#x27;Two&#x27;]
+- One
+- Two
+- Three
+False</pre></div></figure>
+<p>You get more than you wrote. Slices work, because the list handles them. <code class="short">for</code> works, because Python tries <code class="short">[0]</code>, <code class="short">[1]</code>, <code class="short">[2]</code> until there’s an <code class="short">IndexError</code>. And an object with length 0 counts as false.</p>
+<h3 id="calculate-with-objects">Calculate with objects</h3>
+<figure class="code" id="code-2" data-typed=""><figcaption>Money</figcaption><div class="editor"><div class="layers"><pre aria-hidden="true"><code>class Money:
+    def __init__(self, cents):
+        self.cents = cents
+
+    def __add__(self, other):
+        if not isinstance(other, Money):
+            return NotImplemented
+        return Money(self.cents + other.cents)
+
+    def __mul__(self, times):
+        return Money(round(self.cents * times))
+
+    def __eq__(self, other):
+        return isinstance(other, Money) and self.cents == other.cents
+
+    def __repr__(self):
+        return f&quot;Money({self.cents})&quot;
+
+    def __str__(self):
+        return f&quot;{self.cents / 100:.2f}&quot;
+
+tea, cake = Money(250), Money(1800)
+print(tea + cake, tea * 3)
+print(tea + tea == tea * 2)
+print(sum([tea, cake, tea], start=Money(0)))
+</code></pre><textarea rows="25" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code: Money" aria-describedby="editor-help">
+class Money:
+    def __init__(self, cents):
+        self.cents = cents
+
+    def __add__(self, other):
+        if not isinstance(other, Money):
+            return NotImplemented
+        return Money(self.cents + other.cents)
+
+    def __mul__(self, times):
+        return Money(round(self.cents * times))
+
+    def __eq__(self, other):
+        return isinstance(other, Money) and self.cents == other.cents
+
+    def __repr__(self):
+        return f&quot;Money({self.cents})&quot;
+
+    def __str__(self):
+        return f&quot;{self.cents / 100:.2f}&quot;
+
+tea, cake = Money(250), Money(1800)
+print(tea + cake, tea * 3)
+print(tea + tea == tea * 2)
+print(sum([tea, cake, tea], start=Money(0)))</textarea></div></div><div class="actions"><button type="button" class="run">Run</button><button type="button" class="plain reset" hidden>Undo my changes</button><span class="state" role="status"></span></div><div class="paper"><p>Output</p><pre tabindex="0" aria-label="Output">20.50 7.50
+True
+23.00</pre></div></figure>
+<p><code class="short">sum</code> starts with 0, and <code class="short">0 + Money(250)</code> doesn’t work. So you give it a better start. Counting in whole cents avoids the rounding problems of floats.</p>
+<h3 id="sort-them">Sort them</h3>
+<figure class="code" id="code-3" data-typed=""><figcaption>Which comes first?</figcaption><div class="editor"><div class="layers"><pre aria-hidden="true"><code>class Version:
+    def __init__(self, text):
+        self.parts = [int(part) for part in text.split(&quot;.&quot;)]
+
+    def __lt__(self, other):
+        return self.parts &lt; other.parts
+
+    def __repr__(self):
+        return &quot;.&quot;.join(str(part) for part in self.parts)
+
+versions = [Version(&quot;1.10&quot;), Version(&quot;1.9.2&quot;), Version(&quot;0.8&quot;)]
+print(sorted(versions))
+print(max(versions))
+print(Version(&quot;1.2&quot;) &gt; Version(&quot;1.1&quot;))
+</code></pre><textarea rows="14" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code: Which comes first?" aria-describedby="editor-help">
+class Version:
+    def __init__(self, text):
+        self.parts = [int(part) for part in text.split(&quot;.&quot;)]
+
+    def __lt__(self, other):
+        return self.parts &lt; other.parts
+
+    def __repr__(self):
+        return &quot;.&quot;.join(str(part) for part in self.parts)
+
+versions = [Version(&quot;1.10&quot;), Version(&quot;1.9.2&quot;), Version(&quot;0.8&quot;)]
+print(sorted(versions))
+print(max(versions))
+print(Version(&quot;1.2&quot;) &gt; Version(&quot;1.1&quot;))</textarea></div></div><div class="actions"><button type="button" class="run">Run</button><button type="button" class="plain reset" hidden>Undo my changes</button><span class="state" role="status"></span></div><div class="paper"><p>Output</p><pre tabindex="0" aria-label="Output">[0.8, 1.9.2, 1.10]
+1.10
+True</pre></div></figure>
+<p><code class="short">sorted</code>, <code class="short">min</code> and <code class="short">max</code> only need <code class="short">__lt__</code>. For <code class="short">a &gt; b</code>, Python turns it around and tries <code class="short">b &lt; a</code>. If you need <code class="short">&lt;=</code> and <code class="short">&gt;=</code> as well, put <code>@functools.total_ordering</code> above the class. It makes them out of <code class="short">__lt__</code> and <code class="short">__eq__</code>.</p>
+<h3 id="a-realistic-one-a-grid">A realistic one: a grid</h3>
+<figure class="code" id="code-4" data-typed=""><figcaption>Two numbers between the brackets</figcaption><div class="editor"><div class="layers"><pre aria-hidden="true"><code>class Grid:
+    def __init__(self, width, height, empty=&quot;.&quot;):
+        self.width, self.height = width, height
+        self.rows = [[empty] * width for _ in range(height)]
+
+    def __getitem__(self, place):
+        x, y = place
+        return self.rows[y][x]
+
+    def __setitem__(self, place, value):
+        x, y = place
+        self.rows[y][x] = value
+
+    def __contains__(self, place):
+        x, y = place
+        return 0 &lt;= x &lt; self.width and 0 &lt;= y &lt; self.height
+
+    def __str__(self):
+        return &quot;\n&quot;.join(&quot;&quot;.join(row) for row in self.rows)
+
+board = Grid(4, 3)
+board[1, 0] = &quot;X&quot;
+board[3, 2] = &quot;O&quot;
+print(board)
+print(board[1, 0], (9, 9) in board)
+</code></pre><textarea rows="25" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code: Two numbers between the brackets" aria-describedby="editor-help">
+class Grid:
+    def __init__(self, width, height, empty=&quot;.&quot;):
+        self.width, self.height = width, height
+        self.rows = [[empty] * width for _ in range(height)]
+
+    def __getitem__(self, place):
+        x, y = place
+        return self.rows[y][x]
+
+    def __setitem__(self, place, value):
+        x, y = place
+        self.rows[y][x] = value
+
+    def __contains__(self, place):
+        x, y = place
+        return 0 &lt;= x &lt; self.width and 0 &lt;= y &lt; self.height
+
+    def __str__(self):
+        return &quot;\n&quot;.join(&quot;&quot;.join(row) for row in self.rows)
+
+board = Grid(4, 3)
+board[1, 0] = &quot;X&quot;
+board[3, 2] = &quot;O&quot;
+print(board)
+print(board[1, 0], (9, 9) in board)</textarea></div></div><div class="actions"><button type="button" class="run">Run</button><button type="button" class="plain reset" hidden>Undo my changes</button><span class="state" role="status"></span></div><div class="paper"><p>Output</p><pre tabindex="0" aria-label="Output">.X..
+....
+...O
+X False</pre></div></figure>
+<p><code class="short">board[1, 0]</code> passes the tuple <code class="short">(1, 0)</code>. So a board game reads almost like normal language, and nobody has to think about which index is the row.</p>
+<p class="try"><strong>Try this:</strong> let <code class="short">__setitem__</code> raise an <code class="short">IndexError</code> with a clear message if the place isn’t on the board.</p>
+<h2 id="common-mistakes">Common mistakes</h2>
+<h3 id="changing-the-object-in-add">Changing the object in <code class="short">__add__</code></h3>
+<figure class="code" id="code-5" data-typed=""><figcaption>The tea got more expensive<span class="mark wrong">Has a bug</span></figcaption><div class="editor"><div class="layers"><pre aria-hidden="true"><code>class Money:
+    def __init__(self, cents):
+        self.cents = cents
+
+    def __add__(self, other):
+        self.cents += other.cents
+        return self
+
+tea, cake = Money(250), Money(1800)
+total = tea + cake
+print(tea.cents)
+</code></pre><textarea rows="11" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code: The tea got more expensive" aria-describedby="editor-help">
+class Money:
+    def __init__(self, cents):
+        self.cents = cents
+
+    def __add__(self, other):
+        self.cents += other.cents
+        return self
+
+tea, cake = Money(250), Money(1800)
+total = tea + cake
+print(tea.cents)</textarea></div></div><div class="actions"><button type="button" class="run">Run</button><button type="button" class="plain reset" hidden>Undo my changes</button><span class="state" role="status"></span></div><div class="paper"><p>Output</p><pre tabindex="0" aria-label="Output">2050</pre></div></figure>
+<p><code class="short">3 + 4</code> doesn’t change the 3 either. Make a new object: <code>return Money(self.cents + other.cents)</code>.</p>
+<h3 id="calling-them-yourself">Calling them yourself</h3>
+<figure class="code" id="code-6" data-typed=""><figcaption>It works, but nobody writes it<span class="mark wrong">Has a bug</span></figcaption><div class="editor"><div class="layers"><pre aria-hidden="true"><code>songs = [&quot;One&quot;, &quot;Two&quot;]
+print(songs.__len__())
+print(songs.__contains__(&quot;Two&quot;))
+</code></pre><textarea rows="3" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code: It works, but nobody writes it" aria-describedby="editor-help">
+songs = [&quot;One&quot;, &quot;Two&quot;]
+print(songs.__len__())
+print(songs.__contains__(&quot;Two&quot;))</textarea></div></div><div class="actions"><button type="button" class="run">Run</button><button type="button" class="plain reset" hidden>Undo my changes</button><span class="state" role="status"></span></div><div class="paper"><p>Output</p><pre tabindex="0" aria-label="Output">2
+True</pre></div></figure>
+<p>Special methods are for Python to call. You write <code class="short">len(songs)</code> and <code class="short">&quot;Two&quot; in songs</code>.</p>
+<h3 id="inventing-your-own">Inventing your own</h3>
+<p>Names with two underscores on both sides belong to Python. A method <code class="short">__double__</code> does nothing special, and a later version of Python may use that name. Call it <code class="short">double</code>.</p>
+<h2 id="exercises">Exercises</h2>
+<section class="exercise" id="exercise-team-len" data-key="team-len"><h3>Exercise 1: A team with a length<span class="solved" hidden>Solved</span></h3><p>Let <code class="short">len(team)</code> give the number of members, and let <code class="short">&quot;Ana&quot; in team</code> work.</p><figure class="code" data-typed=""><div class="editor"><div class="layers"><pre aria-hidden="true"><code>class Team:
+    def __init__(self, *names):
+        self.names = list(names)
+
+team = Team(&quot;Ana&quot;, &quot;Bo&quot;)
+print(team.names)
+</code></pre><textarea rows="6" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Your code: A team with a length" aria-describedby="editor-help">
+class Team:
+    def __init__(self, *names):
+        self.names = list(names)
+
+team = Team(&quot;Ana&quot;, &quot;Bo&quot;)
+print(team.names)</textarea></div></div><div class="actions"><button type="button" class="check">Check my answer</button><button type="button" class="second run">Run</button><button type="button" class="plain reset" hidden>Start again</button><span class="state" role="status"></span></div><div class="paper" hidden><p>Output</p><pre tabindex="0" aria-label="Output"></pre></div><ul class="results" aria-live="polite" hidden></ul></figure><div class="help"><button type="button" class="plain hint">Show a hint</button><ol class="hints"><li hidden><code class="short">__len__(self)</code> and <code>__contains__(self, name)</code>.</li></ol><details><summary>Show the solution</summary><pre class="show"><code>class Team:
+    def __init__(self, *names):
+        self.names = list(names)
+
+    def __len__(self):
+        return len(self.names)
+
+    def __contains__(self, name):
+        return name in self.names
+
+team = Team(&quot;Ana&quot;, &quot;Bo&quot;)
+print(len(team), &quot;Ana&quot; in team)</code></pre></details></div><script type="application/json" class="tests">"# The length\nassert hasattr(Team, \"__len__\"), \"The class needs a __len__ method.\"\nassert len(Team(\"Ana\", \"Bo\")) == 2 and len(Team()) == 0\n# in\nassert hasattr(Team, \"__contains__\"), \"The class needs a __contains__ method.\"\nassert \"Ana\" in Team(\"Ana\", \"Bo\") and \"Cleo\" not in Team(\"Ana\", \"Bo\")"</script></section>
+<section class="exercise" id="exercise-vector" data-key="vector"><h3>Exercise 2: Add two vectors<span class="solved" hidden>Solved</span></h3><p>Make <code class="short">Vector(x, y)</code>. <code>Vector(1, 2) + Vector(3, 4)</code> gives a new <code class="short">Vector(4, 6)</code>, <code class="short">Vector(1, 2) * 3</code> gives <code class="short">Vector(3, 6)</code>, and <code class="short">==</code> compares both numbers.</p><figure class="code" data-typed=""><div class="editor"><div class="layers"><pre aria-hidden="true"><code>class Vector:
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y
+
+    def __repr__(self):
+        return f&quot;Vector({self.x}, {self.y})&quot;
+
+print(Vector(1, 2))
+</code></pre><textarea rows="9" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Your code: Add two vectors" aria-describedby="editor-help">
+class Vector:
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y
+
+    def __repr__(self):
+        return f&quot;Vector({self.x}, {self.y})&quot;
+
+print(Vector(1, 2))</textarea></div></div><div class="actions"><button type="button" class="check">Check my answer</button><button type="button" class="second run">Run</button><button type="button" class="plain reset" hidden>Start again</button><span class="state" role="status"></span></div><div class="paper" hidden><p>Output</p><pre tabindex="0" aria-label="Output"></pre></div><ul class="results" aria-live="polite" hidden></ul></figure><div class="help"><button type="button" class="plain hint">Show a hint</button><ol class="hints"><li hidden><code class="short">__add__(self, other)</code> returns <code>Vector(self.x + other.x, self.y + other.y)</code>.</li><li hidden><code class="short">__mul__(self, number)</code> gets a number, not a vector.</li></ol><details><summary>Show the solution</summary><pre class="show"><code>class Vector:
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y
+
+    def __add__(self, other):
+        return Vector(self.x + other.x, self.y + other.y)
+
+    def __mul__(self, number):
+        return Vector(self.x * number, self.y * number)
+
+    def __eq__(self, other):
+        if not isinstance(other, Vector):
+            return NotImplemented
+        return (self.x, self.y) == (other.x, other.y)
+
+    def __repr__(self):
+        return f&quot;Vector({self.x}, {self.y})&quot;
+
+print(Vector(1, 2) + Vector(3, 4), Vector(1, 2) * 3)</code></pre></details></div><script type="application/json" class="tests">"# Adding\nfor _name in [\"__add__\", \"__mul__\"]:\n    assert hasattr(Vector, _name), f\"The class needs a {_name} method.\"\n_a, _b = Vector(1, 2), Vector(3, 4)\n_c = _a + _b\nassert (_c.x, _c.y) == (4, 6), f\"The sum is {_c}.\"\n# The old ones didn't change\nassert (_a.x, _a.y) == (1, 2), f\"Adding changed the first vector to {_a}.\"\n# Times a number\n_d = _a * 3\nassert (_d.x, _d.y) == (3, 6), f\"Vector(1, 2) * 3 gives {_d}.\"\n# Comparing\nassert Vector(1, 2) == Vector(1, 2) and Vector(1, 2) != Vector(1, 3), \"== should compare both numbers.\""</script></section>
+<section class="exercise" id="exercise-sort-tasks" data-key="sort-tasks"><h3>Exercise 3: Most urgent first<span class="solved" hidden>Solved</span></h3><p>A <code class="short">Task</code> has a <code class="short">title</code> and a <code class="short">priority</code> (1 is the most urgent). Write <code class="short">__lt__</code>, so that <code class="short">sorted(tasks)</code> puts the most urgent first. With the same priority, sort by title.</p><figure class="code" data-typed=""><div class="editor"><div class="layers"><pre aria-hidden="true"><code>class Task:
+    def __init__(self, title, priority):
+        self.title = title
+        self.priority = priority
+
+tasks = [Task(&quot;Rest&quot;, 3), Task(&quot;Pay rent&quot;, 1), Task(&quot;Cook&quot;, 2)]
+print([task.title for task in tasks])
+</code></pre><textarea rows="7" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Your code: Most urgent first" aria-describedby="editor-help">
+class Task:
+    def __init__(self, title, priority):
+        self.title = title
+        self.priority = priority
+
+tasks = [Task(&quot;Rest&quot;, 3), Task(&quot;Pay rent&quot;, 1), Task(&quot;Cook&quot;, 2)]
+print([task.title for task in tasks])</textarea></div></div><div class="actions"><button type="button" class="check">Check my answer</button><button type="button" class="second run">Run</button><button type="button" class="plain reset" hidden>Start again</button><span class="state" role="status"></span></div><div class="paper" hidden><p>Output</p><pre tabindex="0" aria-label="Output"></pre></div><ul class="results" aria-live="polite" hidden></ul></figure><div class="help"><button type="button" class="plain hint">Show a hint</button><ol class="hints"><li hidden><code class="short">__lt__(self, other)</code> answers the question: does <code class="short">self</code> come first?</li><li hidden>Tuples are compared from left to right: <code>(self.priority, self.title) &lt; (other.priority, other.title)</code>.</li></ol><details><summary>Show the solution</summary><pre class="show"><code>class Task:
+    def __init__(self, title, priority):
+        self.title = title
+        self.priority = priority
+
+    def __lt__(self, other):
+        return (self.priority, self.title) &lt; (other.priority, other.title)
+
+tasks = [Task(&quot;Rest&quot;, 3), Task(&quot;Pay rent&quot;, 1), Task(&quot;Cook&quot;, 2)]
+print([task.title for task in sorted(tasks)])</code></pre></details></div><script type="application/json" class="tests">"# By priority\nassert \"__lt__\" in vars(Task), \"The class needs a __lt__ method.\"\n_got = [_t.title for _t in sorted([Task(\"Rest\", 3), Task(\"Pay rent\", 1), Task(\"Cook\", 2)])]\nassert _got == [\"Pay rent\", \"Cook\", \"Rest\"], f\"I got {_got}.\"\n# Then by title\n_got = [_t.title for _t in sorted([Task(\"b\", 1), Task(\"c\", 1), Task(\"a\", 1)])]\nassert _got == [\"a\", \"b\", \"c\"], f\"With the same priority, I got {_got}.\""</script></section>
+<h2 id="quiz">Quiz</h2>
+<div class="quiz"><ol><li class="question"><p>What does this print?</p><pre class="show"><code>class Bag:
+    def __init__(self, n):
+        self.n = n
+    def __len__(self):
+        return self.n
+
+print(&quot;full&quot; if Bag(0) else &quot;empty&quot;)</code></pre><ul class="answers"><li><button type="button" class="answer"><code class="short">full</code></button><p class="why" hidden>An object counts as true, unless it has a length of 0.</p></li><li><button type="button" class="answer" data-right><code class="short">empty</code></button><p class="why" hidden>Python uses <code class="short">__len__</code>, because there’s no <code class="short">__bool__</code>.</p></li><li><button type="button" class="answer"><code class="short">0</code></button><p class="why" hidden>The <code class="short">if</code> chooses one of the two texts.</p></li></ul></li><li class="question"><p>What should <code class="short">a + b</code> return for your own class?</p><ul class="answers"><li><button type="button" class="answer"><code class="short">a</code>, after changing it</button><p class="why" hidden>Then the calculation changes your data.</p></li><li><button type="button" class="answer" data-right>A new object</button><p class="why" hidden><code class="short">a</code> and <code class="short">b</code> stay as they were.</p></li><li><button type="button" class="answer"><code class="short">None</code></button><p class="why" hidden>Then you can’t do anything with the result.</p></li></ul></li><li class="question"><p>Which method makes <code class="short">sorted(items)</code> work?</p><ul class="answers"><li><button type="button" class="answer"><code class="short">__sort__</code></button><p class="why" hidden>That one doesn’t exist.</p></li><li><button type="button" class="answer" data-right><code class="short">__lt__</code></button><p class="why" hidden>Sorting only asks: is this one smaller than that one?</p></li><li><button type="button" class="answer"><code class="short">__len__</code></button><p class="why" hidden>That’s for <code class="short">len</code>.</p></li></ul></li></ol><p class="score" role="status"></p></div>
+<h2 id="related">Related pages</h2><ul class="entry">
+<li><a href="../lessons/printing-and-comparing-objects.html">Printing and comparing objects</a><span>Give your objects a clear text, and decide when two of them are equal.</span></li>
+<li><a href="../lessons/composition.html">Composition</a><span>Build a large object out of smaller ones, each with its own job.</span></li>
+<li><a href="../lessons/iterators.html">Iterators</a><span>What a <code class="short">for</code> loop really does, and how to make your own objects work in one.</span></li>
+<li><a href="../lessons/context-managers.html">Context managers</a><span>Write your own <code class="short">with</code>, so that tidying up can’t be forgotten.</span></li>
+</ul>
+<h2 id="sources">Sources</h2><p>The explanations, examples and exercises here were written for this site. These are the books and pages they draw on, and all are free to read online.</p><ul>
+<li><a href="https://allendowney.github.io/ThinkPython/chap15.html">Think Python, 3rd edition</a> by Allen B. Downey: chapter 15.7, Operator overloading</li>
+<li><a href="https://inventwithpython.com/beyond/chapter17.html">Beyond the Basic Stuff with Python</a> by Al Sweigart: chapter 17, Python&#x27;s Dunder Methods</li>
+<li><a href="https://docs.python.org/3/reference/datamodel.html#emulating-container-types">Python documentation</a> by Python Software Foundation: language reference, sections 3.3.7 and 3.3.8</li>
+</ul>
+<div class="ending"><p id="finished" role="status"></p><button type="button" id="finish">Mark this lesson as finished</button>
+<nav class="pager" aria-label="Lessons"><a href="../lessons/composition.html">Previous: Composition</a><a href="../lessons/type-hints-the-basics.html">Next: Type hints, the basics</a></nav></div>
+</main>
+</div>
+<p id="editor-help" hidden>Press Control and Enter to run. To leave the code box, press Escape and then Tab.</p>
+<dialog id="search" aria-label="Search">
+<form><label for="search-field">Search the site<input id="search-field" type="search" autocomplete="off"></label><button type="button" class="plain" id="search-close">Close</button></form>
+<p id="search-note" role="status"></p><ul id="search-results"></ul>
+</dialog>
+</body>
+</html>

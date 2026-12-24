@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fast sorts | LearnFromRiyan</title>
+<meta name="description" content="Split, sort the parts, and put them together. That&#x27;s how you sort a million items.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%230b6238'/%3E%3Cpath d='M9 8h14M9 16h14M9 24h9' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fontsource/marcellus@5.3.1/files/marcellus-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>@view-transition { navigation: auto; }</style>
+<script>(function (page) {
+  function saved(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+  function prefers(what) { return matchMedia("(prefers-" + what + ")").matches; }
+  var themes = { emerald: "dark", gold: "dark", frost: "light" }, look = saved("pylearner-theme");
+  look = { dark: "emerald", light: "frost" }[look] || look;
+  if (!themes.hasOwnProperty(look)) look = prefers("color-scheme: dark") ? "emerald" : "frost";
+  page.look = look; page.theme = themes[look];
+  if (saved("pylearner-menu") === "closed") page.menu = "closed";
+  try {
+    var seen = +localStorage.getItem("pylearner-seen");
+    localStorage.setItem("pylearner-seen", Date.now());
+    if (Date.now() - seen > 1800000 && !prefers("reduced-motion: reduce")) page.splash = "on";
+  } catch (e) { /* without a memory it would play on every page */ }
+})(document.documentElement.dataset);</script>
+<link rel="stylesheet" href="../style.css">
+<script src="../app.js" defer></script><script src="../python.js" defer></script><script src="../code.js" defer></script><script src="../visual.js" defer></script><script src="../motion.js" defer></script>
+</head>
+<body data-root="../" data-kind="lesson" data-key="8.4" data-url="lessons/fast-sorts.html" data-exercises="3" data-questions="3" data-word="lesson">
+<a class="skip" href="#main">Skip to the page</a>
+<div class="splash" aria-hidden="true"><div class="half"><b><span>LearnFromRiyan</span><i style="--n:0;top:0.0%"></i><i style="--n:1;top:16.6%"></i><i style="--n:2;top:33.2%"></i></b></div><div class="half"><b><span>LearnFromRiyan</span><i style="--n:3;top:49.8%"></i><i style="--n:4;top:66.4%"></i><i style="--n:5;top:83.0%"></i></b></div></div>
+<div class="glow" aria-hidden="true"><i></i><i></i><i></i></div>
+<header class="top">
+<button type="button" id="menu" aria-expanded="false" aria-controls="side"><span class="bars" aria-hidden="true"></span><span class="word">Menu</span></button>
+<a class="brand" href="../index.html">LearnFromRiyan</a>
+<button type="button" class="open-search">Search</button>
+<div class="themes"><button type="button" id="theme" aria-expanded="false" aria-controls="theme-list">Theme</button>
+<div id="theme-list" role="group" aria-label="Theme" hidden><button type="button" data-look="emerald" aria-pressed="false"><i class="swatch" aria-hidden="true"></i>Emerald</button><button type="button" data-look="gold" aria-pressed="false"><i class="swatch" aria-hidden="true"></i>Black and gold</button><button type="button" data-look="frost" aria-pressed="false"><i class="swatch" aria-hidden="true"></i>Frosted glass</button></div></div>
+</header>
+<div class="shell">
+<nav id="side" aria-label="Course"><details class="group" data-group="module-1"><summary>1. Basics<span class="tally"></span></summary><ul><li><a href="../lessons/setting-up-and-running-python.html" data-lesson="1.1">1.1 Setting up and running Python</a></li><li><a href="../lessons/your-first-program.html" data-lesson="1.2">1.2 Your first program</a></li><li><a href="../lessons/reading-error-messages.html" data-lesson="1.3">1.3 Reading error messages</a></li><li><a href="../lessons/variables.html" data-lesson="1.4">1.4 Variables</a></li><li><a href="../lessons/numbers-and-arithmetic.html" data-lesson="1.5">1.5 Numbers and arithmetic</a></li><li><a href="../lessons/strings.html" data-lesson="1.6">1.6 Strings</a></li><li><a href="../lessons/indexing-and-slicing.html" data-lesson="1.7">1.7 Indexing and slicing</a></li><li><a href="../lessons/string-methods.html" data-lesson="1.8">1.8 String methods</a></li><li><a href="../lessons/f-strings.html" data-lesson="1.9">1.9 Formatting with f-strings</a></li><li><a href="../lessons/input-and-converting-types.html" data-lesson="1.10">1.10 Input and converting types</a></li><li><a href="../lessons/true-false-and-comparisons.html" data-lesson="1.11">1.11 True, False and comparisons</a></li></ul></details><details class="group" data-group="module-2"><summary>2. Control flow and functions<span class="tally"></span></summary><ul><li><a href="../lessons/making-decisions-with-if.html" data-lesson="2.1">2.1 Making decisions with if</a></li><li><a href="../lessons/repeating-with-while.html" data-lesson="2.2">2.2 Repeating with while</a></li><li><a href="../lessons/repeating-with-for.html" data-lesson="2.3">2.3 Repeating with for</a></li><li><a href="../lessons/controlling-loops.html" data-lesson="2.4">2.4 Controlling loops</a></li><li><a href="../lessons/choosing-with-match.html" data-lesson="2.5">2.5 Choosing with match</a></li><li><a href="../lessons/using-ready-made-code.html" data-lesson="2.6">2.6 Using ready-made code</a></li><li><a href="../lessons/writing-functions.html" data-lesson="2.7">2.7 Writing functions</a></li><li><a href="../lessons/return-values.html" data-lesson="2.8">2.8 Return values</a></li><li><a href="../lessons/default-and-keyword-arguments.html" data-lesson="2.9">2.9 Default and keyword arguments</a></li><li><a href="../lessons/scope-and-the-call-stack.html" data-lesson="2.10">2.10 Scope and the call stack</a></li><li><a href="../lessons/breaking-a-problem-into-functions.html" data-lesson="2.11">2.11 Breaking a problem into functions</a></li><li><a href="../lessons/recursion-a-first-look.html" data-lesson="2.12">2.12 Recursion, a first look</a></li></ul></details><details class="group" data-group="module-3"><summary>3. Data structures and comprehensions<span class="tally"></span></summary><ul><li><a href="../lessons/lists.html" data-lesson="3.1">3.1 Lists</a></li><li><a href="../lessons/list-methods.html" data-lesson="3.2">3.2 List methods</a></li><li><a href="../lessons/looping-over-collections.html" data-lesson="3.3">3.3 Looping over collections</a></li><li><a href="../lessons/tuples-and-unpacking.html" data-lesson="3.4">3.4 Tuples and unpacking</a></li><li><a href="../lessons/dictionaries.html" data-lesson="3.5">3.5 Dictionaries</a></li><li><a href="../lessons/references-and-copying.html" data-lesson="3.6">3.6 References and copying</a></li><li><a href="../lessons/sets.html" data-lesson="3.7">3.7 Sets</a></li><li><a href="../lessons/nested-data.html" data-lesson="3.8">3.8 Nested data</a></li><li><a href="../lessons/comprehensions.html" data-lesson="3.9">3.9 Comprehensions</a></li><li><a href="../lessons/functions-as-values.html" data-lesson="3.10">3.10 Functions as values</a></li><li><a href="../lessons/flexible-arguments.html" data-lesson="3.11">3.11 Flexible arguments</a></li><li><a href="../lessons/matching-the-shape-of-data.html" data-lesson="3.12">3.12 Matching the shape of data</a></li></ul></details><details class="group" data-group="module-4"><summary>4. Files, errors, modules and packages<span class="tally"></span></summary><ul><li><a href="../lessons/handling-exceptions.html" data-lesson="4.1">4.1 Handling exceptions</a></li><li><a href="../lessons/raising-exceptions.html" data-lesson="4.2">4.2 Raising exceptions</a></li><li><a href="../lessons/reading-and-writing-text-files.html" data-lesson="4.3">4.3 Reading and writing text files</a></li><li><a href="../lessons/paths-and-folders.html" data-lesson="4.4">4.4 Paths and folders</a></li><li><a href="../lessons/text-unicode-and-bytes.html" data-lesson="4.5">4.5 Text, Unicode and bytes</a></li><li><a href="../lessons/csv-files.html" data-lesson="4.6">4.6 CSV files</a></li><li><a href="../lessons/json-data.html" data-lesson="4.7">4.7 JSON data</a></li><li><a href="../lessons/writing-your-own-modules.html" data-lesson="4.8">4.8 Writing your own modules</a></li><li><a href="../lessons/packages.html" data-lesson="4.9">4.9 Packages</a></li><li><a href="../lessons/virtual-environments.html" data-lesson="4.10">4.10 Virtual environments and installing packages</a></li><li><a href="../lessons/laying-out-a-project.html" data-lesson="4.11">4.11 Laying out a project</a></li><li><a href="../lessons/command-line-programs.html" data-lesson="4.12">4.12 Command-line programs</a></li></ul></details><details class="group" data-group="module-5"><summary>5. Object-oriented Python<span class="tally"></span></summary><ul><li><a href="../lessons/classes-and-objects.html" data-lesson="5.1">5.1 Classes and objects</a></li><li><a href="../lessons/methods-and-attributes.html" data-lesson="5.2">5.2 Methods and attributes</a></li><li><a href="../lessons/printing-and-comparing-objects.html" data-lesson="5.3">5.3 Printing and comparing objects</a></li><li><a href="../lessons/properties.html" data-lesson="5.4">5.4 Properties</a></li><li><a href="../lessons/class-methods-and-static-methods.html" data-lesson="5.5">5.5 Class methods and static methods</a></li><li><a href="../lessons/inheritance.html" data-lesson="5.6">5.6 Inheritance</a></li><li><a href="../lessons/composition.html" data-lesson="5.7">5.7 Composition</a></li><li><a href="../lessons/making-objects-feel-built-in.html" data-lesson="5.8">5.8 Making objects feel built in</a></li><li><a href="../lessons/type-hints-the-basics.html" data-lesson="5.9">5.9 Type hints, the basics</a></li><li><a href="../lessons/data-classes.html" data-lesson="5.10">5.10 Data classes</a></li><li><a href="../lessons/enumerations.html" data-lesson="5.11">5.11 Enumerations</a></li><li><a href="../lessons/your-own-exceptions.html" data-lesson="5.12">5.12 Your own exceptions</a></li><li><a href="../lessons/interfaces.html" data-lesson="5.13">5.13 Interfaces</a></li></ul></details><details class="group" data-group="module-6"><summary>6. Advanced Python<span class="tally"></span></summary><ul><li><a href="../lessons/iterators.html" data-lesson="6.1">6.1 Iterators</a></li><li><a href="../lessons/generators.html" data-lesson="6.2">6.2 Generators</a></li><li><a href="../lessons/generator-expressions-and-itertools.html" data-lesson="6.3">6.3 Generator expressions and itertools</a></li><li><a href="../lessons/closures.html" data-lesson="6.4">6.4 Closures</a></li><li><a href="../lessons/decorators.html" data-lesson="6.5">6.5 Decorators</a></li><li><a href="../lessons/decorators-with-arguments-and-functools.html" data-lesson="6.6">6.6 Decorators with arguments, and functools</a></li><li><a href="../lessons/context-managers.html" data-lesson="6.7">6.7 Context managers</a></li><li><a href="../lessons/type-hints-in-depth.html" data-lesson="6.8">6.8 Type hints in depth</a></li><li><a href="../lessons/attribute-lookup-and-descriptors.html" data-lesson="6.9">6.9 Attribute lookup and descriptors</a></li><li><a href="../lessons/metaclasses-and-class-creation.html" data-lesson="6.10">6.10 Metaclasses and how classes are made</a></li><li><a href="../lessons/how-python-runs-your-code.html" data-lesson="6.11">6.11 How Python runs your code</a></li><li><a href="../lessons/concurrency-choosing-a-tool.html" data-lesson="6.12">6.12 Doing several things at once: choosing a tool</a></li><li><a href="../lessons/threads-and-processes.html" data-lesson="6.13">6.13 Threads and processes</a></li><li><a href="../lessons/async-programming.html" data-lesson="6.14">6.14 Async programming</a></li></ul></details><details class="group" data-group="module-7"><summary>7. Standard library, testing and clean code<span class="tally"></span></summary><ul><li><a href="../lessons/regular-expressions.html" data-lesson="7.1">7.1 Regular expressions</a></li><li><a href="../lessons/dates-and-times.html" data-lesson="7.2">7.2 Dates and times</a></li><li><a href="../lessons/the-collections-module.html" data-lesson="7.3">7.3 The collections module</a></li><li><a href="../lessons/numbers-done-right.html" data-lesson="7.4">7.4 Numbers done right</a></li><li><a href="../lessons/databases-with-sqlite.html" data-lesson="7.5">7.5 Databases with SQLite</a></li><li><a href="../lessons/getting-data-from-the-web.html" data-lesson="7.6">7.6 Getting data from the web</a></li><li><a href="../lessons/logging.html" data-lesson="7.7">7.7 Logging</a></li><li><a href="../lessons/debugging.html" data-lesson="7.8">7.8 Debugging</a></li><li><a href="../lessons/testing-with-pytest.html" data-lesson="7.9">7.9 Testing with pytest</a></li><li><a href="../lessons/better-tests.html" data-lesson="7.10">7.10 Better tests</a></li><li><a href="../lessons/measuring-and-improving-speed.html" data-lesson="7.11">7.11 Measuring and improving speed</a></li><li><a href="../lessons/clean-code.html" data-lesson="7.12">7.12 Clean code</a></li><li><a href="../lessons/designing-larger-programs.html" data-lesson="7.13">7.13 Designing larger programs</a></li><li><a href="../lessons/version-control-with-git.html" data-lesson="7.14">7.14 Version control with Git</a></li></ul></details><details class="group" data-group="module-8" open><summary>8. Algorithms and data structures<span class="tally"></span></summary><ul><li><a href="../lessons/big-o.html" data-lesson="8.1">8.1 Big O</a></li><li><a href="../lessons/searching.html" data-lesson="8.2">8.2 Searching</a></li><li><a href="../lessons/simple-sorts.html" data-lesson="8.3">8.3 Simple sorts</a></li><li><a href="../lessons/fast-sorts.html" data-lesson="8.4" aria-current=page>8.4 Fast sorts</a><ul><li><a href="#what-it-is-and-when-to-use-it">What it is and when to use it</a></li><li><a href="#the-syntax">The syntax</a></li><li><a href="#see-it-happen">See it happen</a></li><li><a href="#examples">Examples</a></li><li><a href="#what-does-sorted-do">What does sorted do?</a></li><li><a href="#common-mistakes">Common mistakes</a></li><li><a href="#exercises">Exercises</a></li><li><a href="#quiz">Quiz</a></li></ul></li><li><a href="../lessons/stacks-and-queues.html" data-lesson="8.5">8.5 Stacks and queues</a></li><li><a href="../lessons/linked-lists.html" data-lesson="8.6">8.6 Linked lists</a></li><li><a href="../lessons/hash-tables.html" data-lesson="8.7">8.7 Hash tables</a></li><li><a href="../lessons/recursion-in-depth.html" data-lesson="8.8">8.8 Recursion in depth and backtracking</a></li><li><a href="../lessons/trees.html" data-lesson="8.9">8.9 Trees</a></li><li><a href="../lessons/heaps-and-priority-queues.html" data-lesson="8.10">8.10 Heaps and priority queues</a></li><li><a href="../lessons/graphs.html" data-lesson="8.11">8.11 Graphs</a></li><li><a href="../lessons/shortest-paths.html" data-lesson="8.12">8.12 Shortest paths</a></li><li><a href="../lessons/dynamic-programming.html" data-lesson="8.13">8.13 Dynamic programming</a></li></ul></details><details class="group" data-group="module-9"><summary>9. Data, charts, machine learning and language<span class="tally"></span></summary><ul><li><a href="../lessons/numpy-arrays.html" data-lesson="9.1">9.1 NumPy arrays</a></li><li><a href="../lessons/selecting-from-arrays.html" data-lesson="9.2">9.2 Selecting from arrays</a></li><li><a href="../lessons/array-maths-and-broadcasting.html" data-lesson="9.3">9.3 Array maths and broadcasting</a></li><li><a href="../lessons/series-and-dataframes.html" data-lesson="9.4">9.4 Series and DataFrames</a></li><li><a href="../lessons/loading-and-selecting-data.html" data-lesson="9.5">9.5 Loading and selecting data</a></li><li><a href="../lessons/cleaning-data.html" data-lesson="9.6">9.6 Cleaning data</a></li><li><a href="../lessons/grouping-and-summarising.html" data-lesson="9.7">9.7 Grouping and summarising</a></li><li><a href="../lessons/joining-and-reshaping.html" data-lesson="9.8">9.8 Joining and reshaping</a></li><li><a href="../lessons/dates-in-pandas.html" data-lesson="9.9">9.9 Dates in pandas</a></li><li><a href="../lessons/charts-with-matplotlib.html" data-lesson="9.10">9.10 Charts with Matplotlib</a></li><li><a href="../lessons/charts-that-explain.html" data-lesson="9.11">9.11 Charts that explain</a></li><li><a href="../lessons/statistics-for-data-work.html" data-lesson="9.12">9.12 Statistics for data work</a></li><li><a href="../lessons/machine-learning-predicting-numbers.html" data-lesson="9.13">9.13 Machine learning: predicting numbers</a></li><li><a href="../lessons/machine-learning-predicting-categories.html" data-lesson="9.14">9.14 Machine learning: predicting categories</a></li><li><a href="../lessons/machine-learning-a-full-workflow.html" data-lesson="9.15">9.15 Machine learning: a full workflow</a></li><li><a href="../lessons/working-with-language.html" data-lesson="9.16">9.16 Working with language</a></li></ul></details><details class="group" data-group="module-10"><summary>10. Web development<span class="tally"></span></summary><ul><li><a href="../lessons/how-the-web-works.html" data-lesson="10.1">10.1 How the web works</a></li><li><a href="../lessons/flask-your-first-app.html" data-lesson="10.2">10.2 Flask: your first app</a></li><li><a href="../lessons/flask-templates-and-forms.html" data-lesson="10.3">10.3 Flask: templates and forms</a></li><li><a href="../lessons/flask-storing-data.html" data-lesson="10.4">10.4 Flask: storing data</a></li><li><a href="../lessons/flask-users-and-security.html" data-lesson="10.5">10.5 Flask: users and security</a></li><li><a href="../lessons/flask-structure-and-tests.html" data-lesson="10.6">10.6 Flask: structure and tests</a></li><li><a href="../lessons/fastapi-your-first-api.html" data-lesson="10.7">10.7 FastAPI: your first API</a></li><li><a href="../lessons/fastapi-validating-data.html" data-lesson="10.8">10.8 FastAPI: validating data</a></li><li><a href="../lessons/fastapi-dependencies-and-databases.html" data-lesson="10.9">10.9 FastAPI: dependencies and databases</a></li><li><a href="../lessons/fastapi-security-and-tests.html" data-lesson="10.10">10.10 FastAPI: security and tests</a></li><li><a href="../lessons/django-your-first-project.html" data-lesson="10.11">10.11 Django: your first project</a></li><li><a href="../lessons/django-models-and-admin.html" data-lesson="10.12">10.12 Django: models and admin</a></li><li><a href="../lessons/django-templates-and-forms.html" data-lesson="10.13">10.13 Django: templates and forms</a></li><li><a href="../lessons/django-users-and-tests.html" data-lesson="10.14">10.14 Django: users and tests</a></li><li><a href="../lessons/putting-a-site-online.html" data-lesson="10.15">10.15 Putting a site online</a></li></ul></details><details class="group" data-group="module-11"><summary>11. Specialist guides<span class="tally"></span></summary><ul><li><a href="../lessons/tkinter.html" data-lesson="11.1">11.1 Desktop apps with Tkinter</a></li><li><a href="../lessons/pygame.html" data-lesson="11.2">11.2 Games with Pygame</a></li><li><a href="../lessons/kivy.html" data-lesson="11.3">11.3 Touch and mobile apps with Kivy</a></li><li><a href="../lessons/office-files-and-email.html" data-lesson="11.4">11.4 Office files and email</a></li><li><a href="../lessons/images.html" data-lesson="11.5">11.5 Working with images</a></li><li><a href="../lessons/sockets.html" data-lesson="11.6">11.6 Network programming with sockets</a></li><li><a href="../lessons/scipy-and-sympy.html" data-lesson="11.7">11.7 Science maths with SciPy and SymPy</a></li><li><a href="../lessons/simulation.html" data-lesson="11.8">11.8 Simulation and complex systems</a></li><li><a href="../lessons/sound-and-signals.html" data-lesson="11.9">11.9 Sound and signals</a></li><li><a href="../lessons/maps.html" data-lesson="11.10">11.10 Maps and geographic data</a></li><li><a href="../lessons/biology.html" data-lesson="11.11">11.11 Biology with Biopython</a></li><li><a href="../lessons/gpu-computing.html" data-lesson="11.12">11.12 GPU computing with PyOpenCL</a></li><li><a href="../lessons/pyramid-and-tornado.html" data-lesson="11.13">11.13 Other web frameworks: Pyramid and Tornado</a></li></ul></details><details class="group" data-group="module-12"><summary>12. Projects<span class="tally"></span></summary><ul><li><a href="../lessons/number-guessing-game.html" data-lesson="12.1">12.1 Number guessing game</a></li><li><a href="../lessons/tip-and-bill-splitter.html" data-lesson="12.2">12.2 Tip and bill splitter</a></li><li><a href="../lessons/hangman.html" data-lesson="12.3">12.3 Hangman</a></li><li><a href="../lessons/quiz-game.html" data-lesson="12.4">12.4 Quiz game</a></li><li><a href="../lessons/secret-messages.html" data-lesson="12.5">12.5 Secret messages</a></li><li><a href="../lessons/expense-tracker.html" data-lesson="12.6">12.6 Expense tracker</a></li><li><a href="../lessons/to-do-command-line.html" data-lesson="12.7">12.7 To-do list for the command line</a></li><li><a href="../lessons/text-adventure.html" data-lesson="12.8">12.8 Text adventure</a></li><li><a href="../lessons/contact-book.html" data-lesson="12.9">12.9 Contact book with a database</a></li><li><a href="../lessons/log-analyser.html" data-lesson="12.10">12.10 Log file analyser</a></li><li><a href="../lessons/unbeatable-tic-tac-toe.html" data-lesson="12.11">12.11 Unbeatable tic-tac-toe</a></li><li><a href="../lessons/maze-maker.html" data-lesson="12.12">12.12 Maze maker and solver</a></li><li><a href="../lessons/sales-report.html" data-lesson="12.13">12.13 Sales data report</a></li><li><a href="../lessons/spam-filter.html" data-lesson="12.14">12.14 Spam filter</a></li><li><a href="../lessons/small-language.html" data-lesson="12.15">12.15 A small programming language</a></li><li><a href="../lessons/static-site-generator.html" data-lesson="12.16">12.16 Static site generator</a></li><li><a href="../lessons/blog-with-flask.html" data-lesson="12.17">12.17 A blog with Flask</a></li><li><a href="../lessons/task-api-with-fastapi.html" data-lesson="12.18">12.18 A task API with FastAPI</a></li><li><a href="../lessons/library-with-django.html" data-lesson="12.19">12.19 Library catalogue with Django</a></li></ul></details><details class="group" data-group="how-to"><summary>How do I…<span class="tally"></span></summary><ul><li><a href="../how-to/average-per-group.html">calculate an average per group?</a></li><li><a href="../how-to/calculate-days-between-two-dates.html">calculate the days between two dates?</a></li><li><a href="../how-to/check-if-a-file-exists.html">check if a file exists?</a></li><li><a href="../how-to/check-the-type-of-a-value.html">check the type of a value?</a></li><li><a href="../how-to/copy-a-list-or-dictionary.html">copy a list or dictionary?</a></li><li><a href="../how-to/copy-move-or-delete-a-file.html">copy, move or delete a file?</a></li><li><a href="../how-to/count-the-words-in-a-text.html">count the words in a text?</a></li><li><a href="../how-to/find-the-most-common-item.html">count things and find the most common one?</a></li><li><a href="../how-to/deal-with-missing-values.html">deal with missing values in a table?</a></li><li><a href="../how-to/do-several-things-at-once.html">do several slow things at the same time?</a></li><li><a href="../how-to/download-a-file.html">download a file from the web?</a></li><li><a href="../how-to/find-all-numbers-in-a-text.html">find all the numbers in a text?</a></li><li><a href="../how-to/find-the-largest-items.html">find the largest few items?</a></li><li><a href="../how-to/find-the-position-of-an-item.html">find the position of an item?</a></li><li><a href="../how-to/find-similar-words.html">find words that are nearly the same?</a></li><li><a href="../how-to/flatten-a-nested-list.html">flatten a list of lists?</a></li><li><a href="../how-to/install-a-package.html">install a package?</a></li><li><a href="../how-to/remember-results.html">keep a function from doing the same work twice?</a></li><li><a href="../how-to/read-a-setting-from-the-environment.html">keep a password or key out of my code?</a></li><li><a href="../how-to/ask-until-the-answer-is-valid.html">keep asking until the answer is valid?</a></li><li><a href="../how-to/filter-a-list.html">keep only some items of a list?</a></li><li><a href="../how-to/line-up-text-in-columns.html">line up text in columns?</a></li><li><a href="../how-to/list-all-files-in-a-folder.html">list all the files in a folder?</a></li><li><a href="../how-to/make-a-bar-chart.html">make a bar chart?</a></li><li><a href="../how-to/make-a-random-choice.html">make a random choice?</a></li><li><a href="../how-to/make-a-safe-password.html">make a safe password or a random code?</a></li><li><a href="../how-to/zip-and-unzip-files.html">make or open a zip file?</a></li><li><a href="../how-to/print-an-object-nicely.html">make print show something useful for my object?</a></li><li><a href="../how-to/measure-how-long-something-takes.html">measure how long something takes?</a></li><li><a href="../how-to/merge-two-dictionaries.html">merge two dictionaries?</a></li><li><a href="../how-to/print-without-a-new-line.html">print without starting a new line?</a></li><li><a href="../how-to/read-a-csv-file.html">read a CSV file?</a></li><li><a href="../how-to/read-a-file.html">read a text file?</a></li><li><a href="../how-to/read-an-excel-file.html">read an Excel file?</a></li><li><a href="../how-to/read-and-write-json.html">read and write JSON?</a></li><li><a href="../how-to/remove-an-item-from-a-list.html">remove an item from a list or a dictionary?</a></li><li><a href="../how-to/remove-duplicates-from-a-list.html">remove duplicates from a list?</a></li><li><a href="../how-to/rename-many-files.html">rename many files at once?</a></li><li><a href="../how-to/repeat-something-n-times.html">repeat something a number of times?</a></li><li><a href="../how-to/replace-text-in-a-file.html">replace text in a file?</a></li><li><a href="../how-to/reverse-a-list-or-text.html">reverse a list or a text?</a></li><li><a href="../how-to/round-a-number.html">round a number?</a></li><li><a href="../how-to/run-a-python-file.html">run a Python file?</a></li><li><a href="../how-to/save-objects-to-a-file.html">save my own objects to a file?</a></li><li><a href="../how-to/send-an-email.html">send an email?</a></li><li><a href="../how-to/send-data-to-an-api.html">send data to an API?</a></li><li><a href="../how-to/share-a-folder-on-your-network.html">share a folder on my network?</a></li><li><a href="../how-to/show-the-date-and-time.html">show today&#x27;s date and the time?</a></li><li><a href="../how-to/sort-a-dictionary-by-value.html">sort a dictionary by its values?</a></li><li><a href="../how-to/sort-a-list-of-dictionaries.html">sort a list of dictionaries?</a></li><li><a href="../how-to/sort-a-list-of-objects.html">sort a list of my own objects?</a></li><li><a href="../how-to/sort-a-list.html">sort a list?</a></li><li><a href="../how-to/split-a-list-into-chunks.html">split a list into chunks?</a></li><li><a href="../how-to/split-a-text-at-several-signs.html">split a text at several different signs?</a></li><li><a href="../how-to/run-another-program.html">start another program from Python?</a></li><li><a href="../how-to/stop-a-program.html">stop a program early?</a></li><li><a href="../how-to/swap-two-variables.html">swap two variables?</a></li><li><a href="../how-to/join-a-list-into-text.html">turn a list into text?</a></li><li><a href="../how-to/turn-text-into-a-number.html">turn text into a number?</a></li><li><a href="../how-to/write-to-a-file.html">write to a file?</a></li></ul></details><details class="group" data-group="syntax"><summary>Syntax reference<span class="tally"></span></summary><ul><li><a href="../syntax/values-and-operators.html">Values and operators</a></li><li><a href="../syntax/strings.html">Strings</a></li><li><a href="../syntax/control-flow.html">Control flow</a></li><li><a href="../syntax/functions.html">Functions</a></li><li><a href="../syntax/collections.html">Lists, tuples, dictionaries and sets</a></li><li><a href="../syntax/files-and-errors.html">Files and errors</a></li><li><a href="../syntax/classes.html">Classes</a></li><li><a href="../syntax/advanced-features.html">Advanced features</a></li></ul></details><a class="single" href="../progress.html">Your progress</a></nav>
+<main id="main" class="lesson">
+<h1>Fast sorts</h1>
+<p class="lead">Split, sort the parts, and put them together. That’s how you sort a million items.</p>
+<p class="facts">Lesson 8.4, in Algorithms and data structures.
+ You should already know simple sorts (lesson 8.3) and recursion (lesson 2.12).
+</p>
+<h2 id="what-it-is-and-when-to-use-it">What it is and when to use it</h2>
+<p>Imagine that you have to sort 200 exam papers. You give half of them to a friend. Each of you sorts a pile. Then you put the two sorted piles together, and that’s easy: you only have to look at the top paper of each.</p>
+<p>That’s <strong>divide and conquer</strong>: cut a problem into smaller ones of the same kind, solve those, and combine the answers. Your friend can do the same trick again, with two more friends. In the end, everyone has one paper, and one paper is always sorted.</p>
+<ul><li><strong>Merge sort</strong> splits in the middle, and does the work when putting things together.</li><li><strong>Quicksort</strong> does the work when splitting: the small ones to the left, the large ones to the right.</li></ul>
+<p>Both are <code class="short">O(n log n)</code>. For a million items, that’s about 20 million steps instead of a million million.</p>
+<p>Python’s own <code class="short">sorted</code> is a clever kind of merge sort. You’ll rarely write one yourself. But splitting and merging is useful for much more than sorting.</p>
+<h2 id="the-syntax">The syntax</h2>
+<p>Merge two sorted lists:</p>
+<div class="syntax"><pre class="show"><code>while i &lt; len(left) and j &lt; len(right):
+    if left[i] &lt;= right[j]:
+        merged.append(left[i])
+        i += 1
+    else:
+        merged.append(right[j])
+        j += 1
+merged += left[i:] + right[j:]</code></pre><dl><div><dt><code>if left[i] &lt;= right[j]:</code></dt><dd>Which of the two is on top? The smallest goes to the result.</dd></div><div><dt><code>i += 1</code></dt><dd>Move one place along in the list that it came from.</dd></div><div><dt><code>merged += left[i:] + right[j:]</code></dt><dd>When one list is empty, the rest of the other one goes behind it.</dd></div></dl></div>
+<h2 id="see-it-happen">See it happen</h2>
+<h3 id="merging">Merging</h3>
+<figure class="visual drawn"><figcaption>Two sorted lists become one</figcaption><ol class="lines"><li><code>left, right = [2, 5, 9], [1, 6]</code></li><li><code>merged = []</code></li><li><code>i = j = 0</code></li><li><code>while i &lt; len(left) and j &lt; len(right):</code></li><li><code>    if left[i] &lt;= right[j]:</code></li><li><code>        merged.append(left[i])</code></li><li><code>        i += 1</code></li><li><code>    else:</code></li><li><code>        merged.append(right[j])</code></li><li><code>        j += 1</code></li><li><code>merged += left[i:] + right[j:]</code></li></ol><div class="stage"></div><p class="caption" aria-live="polite"></p><div class="actions"><button type="button" class="back">Back</button><button type="button" class="next">Next step</button><span class="count"></span></div><script type="application/json">{"steps":[{"line":3,"w":94,"h":200,"shapes":[{"kind":"text","x":0,"y":14,"look":"dim","text":"left"},{"kind":"cell","x":0,"y":24,"look":"now","w":30,"h":32,"text":"2"},{"kind":"cell","x":30,"y":24,"w":30,"h":32,"text":"5"},{"kind":"cell","x":60,"y":24,"w":30,"h":32,"text":"9"},{"kind":"text","x":0,"y":84,"look":"dim","text":"right"},{"kind":"cell","x":0,"y":94,"look":"now","w":30,"h":32,"text":"1"},{"kind":"cell","x":30,"y":94,"w":30,"h":32,"text":"6"},{"kind":"text","x":0,"y":154,"look":"dim","text":"merged"},{"kind":"text","x":4,"y":184,"look":"dim","text":"empty"}]},{"line":10,"w":94,"h":200,"shapes":[{"kind":"text","x":0,"y":14,"look":"dim","text":"left"},{"kind":"cell","x":0,"y":24,"look":"now","w":30,"h":32,"text":"2"},{"kind":"cell","x":30,"y":24,"w":30,"h":32,"text":"5"},{"kind":"cell","x":60,"y":24,"w":30,"h":32,"text":"9"},{"kind":"text","x":0,"y":84,"look":"dim","text":"right"},{"kind":"cell","x":0,"y":94,"look":"dim","w":30,"h":32,"text":"1"},{"kind":"cell","x":30,"y":94,"look":"now","w":30,"h":32,"text":"6"},{"kind":"text","x":0,"y":154,"look":"dim","text":"merged"},{"kind":"cell","x":0,"y":164,"look":"good","w":30,"h":32,"text":"1"}]},{"line":7,"w":94,"h":200,"shapes":[{"kind":"text","x":0,"y":14,"look":"dim","text":"left"},{"kind":"cell","x":0,"y":24,"look":"dim","w":30,"h":32,"text":"2"},{"kind":"cell","x":30,"y":24,"look":"now","w":30,"h":32,"text":"5"},{"kind":"cell","x":60,"y":24,"w":30,"h":32,"text":"9"},{"kind":"text","x":0,"y":84,"look":"dim","text":"right"},{"kind":"cell","x":0,"y":94,"look":"dim","w":30,"h":32,"text":"1"},{"kind":"cell","x":30,"y":94,"look":"now","w":30,"h":32,"text":"6"},{"kind":"text","x":0,"y":154,"look":"dim","text":"merged"},{"kind":"cell","x":0,"y":164,"look":"good","w":30,"h":32,"text":"1"},{"kind":"cell","x":30,"y":164,"look":"good","w":30,"h":32,"text":"2"}]},{"line":7,"w":94,"h":200,"shapes":[{"kind":"text","x":0,"y":14,"look":"dim","text":"left"},{"kind":"cell","x":0,"y":24,"look":"dim","w":30,"h":32,"text":"2"},{"kind":"cell","x":30,"y":24,"look":"dim","w":30,"h":32,"text":"5"},{"kind":"cell","x":60,"y":24,"look":"now","w":30,"h":32,"text":"9"},{"kind":"text","x":0,"y":84,"look":"dim","text":"right"},{"kind":"cell","x":0,"y":94,"look":"dim","w":30,"h":32,"text":"1"},{"kind":"cell","x":30,"y":94,"look":"now","w":30,"h":32,"text":"6"},{"kind":"text","x":0,"y":154,"look":"dim","text":"merged"},{"kind":"cell","x":0,"y":164,"look":"good","w":30,"h":32,"text":"1"},{"kind":"cell","x":30,"y":164,"look":"good","w":30,"h":32,"text":"2"},{"kind":"cell","x":60,"y":164,"look":"good","w":30,"h":32,"text":"5"}]},{"line":10,"w":124,"h":200,"shapes":[{"kind":"text","x":0,"y":14,"look":"dim","text":"left"},{"kind":"cell","x":0,"y":24,"look":"dim","w":30,"h":32,"text":"2"},{"kind":"cell","x":30,"y":24,"look":"dim","w":30,"h":32,"text":"5"},{"kind":"cell","x":60,"y":24,"look":"now","w":30,"h":32,"text":"9"},{"kind":"text","x":0,"y":84,"look":"dim","text":"right"},{"kind":"cell","x":0,"y":94,"look":"dim","w":30,"h":32,"text":"1"},{"kind":"cell","x":30,"y":94,"look":"dim","w":30,"h":32,"text":"6"},{"kind":"text","x":0,"y":154,"look":"dim","text":"merged"},{"kind":"cell","x":0,"y":164,"look":"good","w":30,"h":32,"text":"1"},{"kind":"cell","x":30,"y":164,"look":"good","w":30,"h":32,"text":"2"},{"kind":"cell","x":60,"y":164,"look":"good","w":30,"h":32,"text":"5"},{"kind":"cell","x":90,"y":164,"look":"good","w":30,"h":32,"text":"6"}]},{"line":11,"w":154,"h":200,"shapes":[{"kind":"text","x":0,"y":14,"look":"dim","text":"left"},{"kind":"cell","x":0,"y":24,"look":"dim","w":30,"h":32,"text":"2"},{"kind":"cell","x":30,"y":24,"look":"dim","w":30,"h":32,"text":"5"},{"kind":"cell","x":60,"y":24,"look":"dim","w":30,"h":32,"text":"9"},{"kind":"text","x":0,"y":84,"look":"dim","text":"right"},{"kind":"cell","x":0,"y":94,"look":"dim","w":30,"h":32,"text":"1"},{"kind":"cell","x":30,"y":94,"look":"dim","w":30,"h":32,"text":"6"},{"kind":"text","x":0,"y":154,"look":"dim","text":"merged"},{"kind":"cell","x":0,"y":164,"look":"good","w":30,"h":32,"text":"1"},{"kind":"cell","x":30,"y":164,"look":"good","w":30,"h":32,"text":"2"},{"kind":"cell","x":60,"y":164,"look":"good","w":30,"h":32,"text":"5"},{"kind":"cell","x":90,"y":164,"look":"good","w":30,"h":32,"text":"6"},{"kind":"cell","x":120,"y":164,"look":"good","w":30,"h":32,"text":"9"}]}],"captions":["Two lists, each in order. We only ever look at the first one that’s left in each.","1 is smaller than 2, so 1 goes first.","Then 2 or 6? That’s 2.","5 or 6? 5.","9 or 6? 6. Now the right one is empty.","The rest of the left one goes behind it. Every item was looked at once."]}</script></figure>
+<h3 id="splitting">Splitting</h3>
+<figure class="visual alone"><figcaption>Down to one, and back up</figcaption><div class="stage"></div><p class="caption" aria-live="polite"></p><div class="actions"><button type="button" class="back">Back</button><button type="button" class="next">Next step</button><span class="count"></span></div><script type="application/json">{"steps":[{"line":null,"w":244,"h":234,"shapes":[{"kind":"cell","x":54,"y":0,"w":30,"h":30,"text":"5"},{"kind":"cell","x":84,"y":0,"w":30,"h":30,"text":"2"},{"kind":"cell","x":114,"y":0,"w":30,"h":30,"text":"8"},{"kind":"cell","x":144,"y":0,"w":30,"h":30,"text":"1"}]},{"line":null,"w":244,"h":234,"shapes":[{"kind":"cell","x":54,"y":0,"w":30,"h":30,"text":"5"},{"kind":"cell","x":84,"y":0,"w":30,"h":30,"text":"2"},{"kind":"cell","x":114,"y":0,"w":30,"h":30,"text":"8"},{"kind":"cell","x":144,"y":0,"w":30,"h":30,"text":"1"},{"kind":"cell","x":18,"y":48,"w":30,"h":30,"text":"5"},{"kind":"cell","x":48,"y":48,"w":30,"h":30,"text":"2"},{"kind":"cell","x":154,"y":48,"w":30,"h":30,"text":"8"},{"kind":"cell","x":184,"y":48,"w":30,"h":30,"text":"1"}]},{"line":null,"w":244,"h":234,"shapes":[{"kind":"cell","x":54,"y":0,"w":30,"h":30,"text":"5"},{"kind":"cell","x":84,"y":0,"w":30,"h":30,"text":"2"},{"kind":"cell","x":114,"y":0,"w":30,"h":30,"text":"8"},{"kind":"cell","x":144,"y":0,"w":30,"h":30,"text":"1"},{"kind":"cell","x":18,"y":48,"w":30,"h":30,"text":"5"},{"kind":"cell","x":48,"y":48,"w":30,"h":30,"text":"2"},{"kind":"cell","x":154,"y":48,"w":30,"h":30,"text":"8"},{"kind":"cell","x":184,"y":48,"w":30,"h":30,"text":"1"},{"kind":"cell","x":0,"y":96,"look":"now","w":30,"h":30,"text":"5"},{"kind":"cell","x":68,"y":96,"look":"now","w":30,"h":30,"text":"2"},{"kind":"cell","x":136,"y":96,"look":"now","w":30,"h":30,"text":"8"},{"kind":"cell","x":204,"y":96,"look":"now","w":30,"h":30,"text":"1"}]},{"line":null,"w":244,"h":234,"shapes":[{"kind":"cell","x":54,"y":0,"w":30,"h":30,"text":"5"},{"kind":"cell","x":84,"y":0,"w":30,"h":30,"text":"2"},{"kind":"cell","x":114,"y":0,"w":30,"h":30,"text":"8"},{"kind":"cell","x":144,"y":0,"w":30,"h":30,"text":"1"},{"kind":"cell","x":18,"y":48,"w":30,"h":30,"text":"5"},{"kind":"cell","x":48,"y":48,"w":30,"h":30,"text":"2"},{"kind":"cell","x":154,"y":48,"w":30,"h":30,"text":"8"},{"kind":"cell","x":184,"y":48,"w":30,"h":30,"text":"1"},{"kind":"cell","x":0,"y":96,"look":"now","w":30,"h":30,"text":"5"},{"kind":"cell","x":68,"y":96,"look":"now","w":30,"h":30,"text":"2"},{"kind":"cell","x":136,"y":96,"look":"now","w":30,"h":30,"text":"8"},{"kind":"cell","x":204,"y":96,"look":"now","w":30,"h":30,"text":"1"},{"kind":"cell","x":18,"y":144,"look":"good","w":30,"h":30,"text":"2"},{"kind":"cell","x":48,"y":144,"look":"good","w":30,"h":30,"text":"5"},{"kind":"cell","x":154,"y":144,"look":"good","w":30,"h":30,"text":"1"},{"kind":"cell","x":184,"y":144,"look":"good","w":30,"h":30,"text":"8"}]},{"line":null,"w":244,"h":234,"shapes":[{"kind":"cell","x":54,"y":0,"w":30,"h":30,"text":"5"},{"kind":"cell","x":84,"y":0,"w":30,"h":30,"text":"2"},{"kind":"cell","x":114,"y":0,"w":30,"h":30,"text":"8"},{"kind":"cell","x":144,"y":0,"w":30,"h":30,"text":"1"},{"kind":"cell","x":18,"y":48,"w":30,"h":30,"text":"5"},{"kind":"cell","x":48,"y":48,"w":30,"h":30,"text":"2"},{"kind":"cell","x":154,"y":48,"w":30,"h":30,"text":"8"},{"kind":"cell","x":184,"y":48,"w":30,"h":30,"text":"1"},{"kind":"cell","x":0,"y":96,"look":"now","w":30,"h":30,"text":"5"},{"kind":"cell","x":68,"y":96,"look":"now","w":30,"h":30,"text":"2"},{"kind":"cell","x":136,"y":96,"look":"now","w":30,"h":30,"text":"8"},{"kind":"cell","x":204,"y":96,"look":"now","w":30,"h":30,"text":"1"},{"kind":"cell","x":18,"y":144,"look":"good","w":30,"h":30,"text":"2"},{"kind":"cell","x":48,"y":144,"look":"good","w":30,"h":30,"text":"5"},{"kind":"cell","x":154,"y":144,"look":"good","w":30,"h":30,"text":"1"},{"kind":"cell","x":184,"y":144,"look":"good","w":30,"h":30,"text":"8"},{"kind":"cell","x":54,"y":192,"look":"good","w":30,"h":30,"text":"1"},{"kind":"cell","x":84,"y":192,"look":"good","w":30,"h":30,"text":"2"},{"kind":"cell","x":114,"y":192,"look":"good","w":30,"h":30,"text":"5"},{"kind":"cell","x":144,"y":192,"look":"good","w":30,"h":30,"text":"8"}]}],"captions":["Four numbers to sort.","Split in the middle.","And again. A list of one number is always in order.","Now back up. Merge them two by two.","And once more. There are as many levels as you can halve the list, and each level costs \u003ccode class=\"short\">n\u003c/code> steps. So it’s \u003ccode class=\"short\">n log n\u003c/code>."]}</script></figure>
+<h2 id="examples">Examples</h2>
+<h3 id="merge-sort">Merge sort</h3>
+<figure class="code" id="code-1" data-typed=""><figcaption>Split, sort, merge</figcaption><div class="editor"><div class="layers"><pre aria-hidden="true"><code>def merge(left, right):
+    merged = []
+    i = j = 0
+    while i &lt; len(left) and j &lt; len(right):
+        if left[i] &lt;= right[j]:
+            merged.append(left[i])
+            i += 1
+        else:
+            merged.append(right[j])
+            j += 1
+    return merged + left[i:] + right[j:]
+
+def merge_sort(items):
+    if len(items) &lt;= 1:
+        return list(items)
+    middle = len(items) // 2
+    return merge(merge_sort(items[:middle]), merge_sort(items[middle:]))
+
+print(merge_sort([5, 2, 8, 1, 9, 3]))
+print(merge_sort([]), merge_sort([&quot;pie&quot;]))
+</code></pre><textarea rows="20" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code: Split, sort, merge" aria-describedby="editor-help">
+def merge(left, right):
+    merged = []
+    i = j = 0
+    while i &lt; len(left) and j &lt; len(right):
+        if left[i] &lt;= right[j]:
+            merged.append(left[i])
+            i += 1
+        else:
+            merged.append(right[j])
+            j += 1
+    return merged + left[i:] + right[j:]
+
+def merge_sort(items):
+    if len(items) &lt;= 1:
+        return list(items)
+    middle = len(items) // 2
+    return merge(merge_sort(items[:middle]), merge_sort(items[middle:]))
+
+print(merge_sort([5, 2, 8, 1, 9, 3]))
+print(merge_sort([]), merge_sort([&quot;pie&quot;]))</textarea></div></div><div class="actions"><button type="button" class="run">Run</button><button type="button" class="plain reset" hidden>Undo my changes</button><span class="state" role="status"></span></div><div class="paper"><p>Output</p><pre tabindex="0" aria-label="Output">[1, 2, 3, 5, 8, 9]
+[] [&#x27;pie&#x27;]</pre></div></figure>
+<h3 id="quicksort">Quicksort</h3>
+<figure class="code" id="code-2" data-typed=""><figcaption>Small ones left, large ones right</figcaption><div class="editor"><div class="layers"><pre aria-hidden="true"><code>import random
+
+def quicksort(items):
+    if len(items) &lt;= 1:
+        return list(items)
+    pivot = random.choice(items)
+    smaller = [item for item in items if item &lt; pivot]
+    equal = [item for item in items if item == pivot]
+    larger = [item for item in items if item &gt; pivot]
+    return quicksort(smaller) + equal + quicksort(larger)
+
+print(quicksort([5, 2, 8, 1, 9, 3, 5]))
+</code></pre><textarea rows="12" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code: Small ones left, large ones right" aria-describedby="editor-help">
+import random
+
+def quicksort(items):
+    if len(items) &lt;= 1:
+        return list(items)
+    pivot = random.choice(items)
+    smaller = [item for item in items if item &lt; pivot]
+    equal = [item for item in items if item == pivot]
+    larger = [item for item in items if item &gt; pivot]
+    return quicksort(smaller) + equal + quicksort(larger)
+
+print(quicksort([5, 2, 8, 1, 9, 3, 5]))</textarea></div></div><div class="actions"><button type="button" class="run">Run</button><button type="button" class="plain reset" hidden>Undo my changes</button><span class="state" role="status"></span></div><div class="paper"><p>Output</p><pre tabindex="0" aria-label="Output">[1, 2, 3, 5, 5, 8, 9]</pre></div></figure>
+<p>The <strong>pivot</strong> is the one that everything is compared with. If it’s somewhere in the middle, both parts are about half as large. If you’re unlucky each time, you always get the smallest one, and it becomes <code class="short">O(n²)</code>. With a random choice, that practically never happens.</p>
+<h3 id="stable-equal-ones-keep-their-order">Stable: equal ones keep their order</h3>
+<figure class="code" id="code-3" data-typed=""><figcaption>Sort twice</figcaption><div class="editor"><div class="layers"><pre aria-hidden="true"><code>people = [(&quot;Ana&quot;, 31), (&quot;Bo&quot;, 28), (&quot;Cleo&quot;, 31), (&quot;Dee&quot;, 28)]
+
+by_age = sorted(people, key=lambda person: person[1])
+print(by_age)
+
+by_name_down = sorted(people, reverse=True)
+print(sorted(by_name_down, key=lambda person: person[1]))
+</code></pre><textarea rows="7" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code: Sort twice" aria-describedby="editor-help">
+people = [(&quot;Ana&quot;, 31), (&quot;Bo&quot;, 28), (&quot;Cleo&quot;, 31), (&quot;Dee&quot;, 28)]
+
+by_age = sorted(people, key=lambda person: person[1])
+print(by_age)
+
+by_name_down = sorted(people, reverse=True)
+print(sorted(by_name_down, key=lambda person: person[1]))</textarea></div></div><div class="actions"><button type="button" class="run">Run</button><button type="button" class="plain reset" hidden>Undo my changes</button><span class="state" role="status"></span></div><div class="paper"><p>Output</p><pre tabindex="0" aria-label="Output">[(&#x27;Bo&#x27;, 28), (&#x27;Dee&#x27;, 28), (&#x27;Ana&#x27;, 31), (&#x27;Cleo&#x27;, 31)]
+[(&#x27;Dee&#x27;, 28), (&#x27;Bo&#x27;, 28), (&#x27;Cleo&#x27;, 31), (&#x27;Ana&#x27;, 31)]</pre></div></figure>
+<p>Among people of the same age, the old order is kept. That’s called a <strong>stable</strong> sort. Python’s <code class="short">sorted</code> is stable, so you can sort by the least important thing first, and then by the most important one.</p>
+<h3 id="a-realistic-one-files-that-don-t-fit-in-memory">A realistic one: files that don’t fit in memory</h3>
+<figure class="code" id="code-4" data-typed=""><figcaption>Merge without loading everything</figcaption><div class="editor"><div class="layers"><pre aria-hidden="true"><code>import heapq
+from pathlib import Path
+
+def sort_large(lines, folder, chunk_size=3):
+    &quot;&quot;&quot;Sort in pieces, and merge the pieces line by line.&quot;&quot;&quot;
+    folder = Path(folder)
+    folder.mkdir(exist_ok=True)
+    chunk, paths = [], []
+
+    def save():
+        path = folder / f&quot;part{len(paths)}.txt&quot;
+        path.write_text(&quot;&quot;.join(sorted(chunk)), encoding=&quot;utf-8&quot;)
+        paths.append(path)
+        chunk.clear()
+
+    for line in lines:
+        chunk.append(line)
+        if len(chunk) == chunk_size:
+            save()
+    if chunk:
+        save()
+
+    files = [open(path, encoding=&quot;utf-8&quot;) for path in paths]
+    try:
+        yield from heapq.merge(*files)
+    finally:
+        for file in files:
+            file.close()
+
+words = [&quot;pear\n&quot;, &quot;fig\n&quot;, &quot;kiwi\n&quot;, &quot;apple\n&quot;, &quot;lime\n&quot;, &quot;date\n&quot;, &quot;plum\n&quot;]
+print([line.strip() for line in sort_large(words, &quot;parts&quot;)])
+</code></pre><textarea rows="31" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code: Merge without loading everything" aria-describedby="editor-help">
+import heapq
+from pathlib import Path
+
+def sort_large(lines, folder, chunk_size=3):
+    &quot;&quot;&quot;Sort in pieces, and merge the pieces line by line.&quot;&quot;&quot;
+    folder = Path(folder)
+    folder.mkdir(exist_ok=True)
+    chunk, paths = [], []
+
+    def save():
+        path = folder / f&quot;part{len(paths)}.txt&quot;
+        path.write_text(&quot;&quot;.join(sorted(chunk)), encoding=&quot;utf-8&quot;)
+        paths.append(path)
+        chunk.clear()
+
+    for line in lines:
+        chunk.append(line)
+        if len(chunk) == chunk_size:
+            save()
+    if chunk:
+        save()
+
+    files = [open(path, encoding=&quot;utf-8&quot;) for path in paths]
+    try:
+        yield from heapq.merge(*files)
+    finally:
+        for file in files:
+            file.close()
+
+words = [&quot;pear\n&quot;, &quot;fig\n&quot;, &quot;kiwi\n&quot;, &quot;apple\n&quot;, &quot;lime\n&quot;, &quot;date\n&quot;, &quot;plum\n&quot;]
+print([line.strip() for line in sort_large(words, &quot;parts&quot;)])</textarea></div></div><div class="actions"><button type="button" class="run">Run</button><button type="button" class="plain reset" hidden>Undo my changes</button><span class="state" role="status"></span></div><div class="paper"><p>Output</p><pre tabindex="0" aria-label="Output">[&#x27;apple&#x27;, &#x27;date&#x27;, &#x27;fig&#x27;, &#x27;kiwi&#x27;, &#x27;lime&#x27;, &#x27;pear&#x27;, &#x27;plum&#x27;]</pre></div></figure>
+<p>There are never more than three lines in memory at a time here. With a million per piece, you can sort a file that’s larger than your computer’s memory. <code class="short">heapq.merge</code> is the ready-made version of <code class="short">merge</code>, for any number of lists.</p>
+<p class="try"><strong>Try this:</strong> how many files does it make for these seven words? And with <code class="short">chunk_size=2</code>?</p>
+<h2 id="what-does-sorted-do">What does <code class="short">sorted</code> do?</h2>
+<p>It’s called <strong>Timsort</strong>, after Tim Peters, who wrote it for Python. It looks for pieces that are already in order, which real data is full of. Short pieces are made longer with insertion sort, and then everything is merged. A list that’s sorted already takes just one walk. Several other languages have copied it.</p>
+<h2 id="common-mistakes">Common mistakes</h2>
+<h3 id="forgetting-the-base-case">Forgetting the base case</h3>
+<figure class="still"><figcaption>It never stops<span class="mark wrong">Has a bug</span></figcaption><pre class="show"><code>def merge_sort(items):
+    middle = len(items) // 2
+    return merge(merge_sort(items[:middle]), merge_sort(items[middle:]))</code></pre></figure>
+<p>Half of an empty list is an empty list. Without <code class="short">if len(items) &lt;= 1</code>, it goes on until the <code class="short">RecursionError</code>.</p>
+<h3 id="losing-the-equal-ones">Losing the equal ones</h3>
+<figure class="code" id="code-5" data-typed=""><figcaption>Where’s the second 5?<span class="mark wrong">Has a bug</span></figcaption><div class="editor"><div class="layers"><pre aria-hidden="true"><code>def quicksort(items):
+    if len(items) &lt;= 1:
+        return items
+    pivot = items[0]
+    smaller = [item for item in items if item &lt; pivot]
+    larger = [item for item in items if item &gt; pivot]
+    return quicksort(smaller) + [pivot] + quicksort(larger)
+
+print(quicksort([5, 2, 8, 5]))
+</code></pre><textarea rows="9" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code: Where&#x27;s the second 5?" aria-describedby="editor-help">
+def quicksort(items):
+    if len(items) &lt;= 1:
+        return items
+    pivot = items[0]
+    smaller = [item for item in items if item &lt; pivot]
+    larger = [item for item in items if item &gt; pivot]
+    return quicksort(smaller) + [pivot] + quicksort(larger)
+
+print(quicksort([5, 2, 8, 5]))</textarea></div></div><div class="actions"><button type="button" class="run">Run</button><button type="button" class="plain reset" hidden>Undo my changes</button><span class="state" role="status"></span></div><div class="paper"><p>Output</p><pre tabindex="0" aria-label="Output">[2, 5, 8]</pre></div></figure>
+<p>What’s equal to the pivot is neither smaller nor larger. Keep a third group.</p>
+<h3 id="instead-of-when-merging"><code class="short">&lt;</code> instead of <code class="short">&lt;=</code> when merging</h3>
+<p>With <code class="short">left[i] &lt; right[j]</code>, equal items come from the right first. The result is still sorted, but no longer stable.</p>
+<h2 id="exercises">Exercises</h2>
+<section class="exercise" id="exercise-merge-lists" data-key="merge-lists"><h3>Exercise 1: Merge two lists<span class="solved" hidden>Solved</span></h3><p>Write <code class="short">merge(left, right)</code> for two sorted lists, without looking at the lesson. Return a new sorted list. Don’t use <code class="short">sorted</code> or <code class="short">sort</code>.</p><figure class="code" data-typed=""><div class="editor"><div class="layers"><pre aria-hidden="true"><code>def merge(left, right):
+    return left + right
+
+print(merge([1, 4, 9], [2, 3, 10, 11]))
+</code></pre><textarea rows="4" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Your code: Merge two lists" aria-describedby="editor-help">
+def merge(left, right):
+    return left + right
+
+print(merge([1, 4, 9], [2, 3, 10, 11]))</textarea></div></div><div class="actions"><button type="button" class="check">Check my answer</button><button type="button" class="second run">Run</button><button type="button" class="plain reset" hidden>Start again</button><span class="state" role="status"></span></div><div class="paper" hidden><p>Output</p><pre tabindex="0" aria-label="Output"></pre></div><ul class="results" aria-live="polite" hidden></ul></figure><div class="help"><button type="button" class="plain hint">Show a hint</button><ol class="hints"><li hidden>Keep a position in each list, and compare the two items there.</li><li hidden>When one of the lists is used up, add what’s left of the other one.</li></ol><details><summary>Show the solution</summary><pre class="show"><code>def merge(left, right):
+    merged = []
+    i = j = 0
+    while i &lt; len(left) and j &lt; len(right):
+        if left[i] &lt;= right[j]:
+            merged.append(left[i])
+            i += 1
+        else:
+            merged.append(right[j])
+            j += 1
+    return merged + left[i:] + right[j:]
+
+print(merge([1, 4, 9], [2, 3, 10, 11]))</code></pre></details></div><script type="application/json" class="tests">"# Two lists\nassert merge([1, 4, 9], [2, 3, 10, 11]) == [1, 2, 3, 4, 9, 10, 11], f\"I got {merge([1, 4, 9], [2, 3, 10, 11])}.\"\n# One of them is empty\nassert merge([], [1, 2]) == [1, 2] and merge([1], []) == [1] and merge([], []) == []\n# Equal items: all of them stay, and those of the left list go first\nassert merge([1, 1], [1]) == [1, 1, 1]\n_got = merge([True], [1])\nassert _got[0] is True, \"With equal items, take the one from the left list first.\"\n# Without sorting again\nassert \"sort\" not in _source, \"Don't use sorted or sort.\""</script></section>
+<section class="exercise" id="exercise-partition" data-key="partition"><h3>Exercise 2: Split around a pivot<span class="solved" hidden>Solved</span></h3><p>Write <code>partition(items, pivot)</code>. It returns three lists: the items that are smaller, equal, and larger, each in their original order. Go through the list <strong>once</strong>.</p><figure class="code" data-typed=""><div class="editor"><div class="layers"><pre aria-hidden="true"><code>def partition(items, pivot):
+    return [], [], []
+
+print(partition([5, 2, 8, 5, 1], 5))
+</code></pre><textarea rows="4" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Your code: Split around a pivot" aria-describedby="editor-help">
+def partition(items, pivot):
+    return [], [], []
+
+print(partition([5, 2, 8, 5, 1], 5))</textarea></div></div><div class="actions"><button type="button" class="check">Check my answer</button><button type="button" class="second run">Run</button><button type="button" class="plain reset" hidden>Start again</button><span class="state" role="status"></span></div><div class="paper" hidden><p>Output</p><pre tabindex="0" aria-label="Output"></pre></div><ul class="results" aria-live="polite" hidden></ul></figure><div class="help"><button type="button" class="plain hint">Show a hint</button><ol class="hints"><li hidden>Start with three empty lists, and use <code class="short">if</code>, <code class="short">elif</code> and <code class="short">else</code> in one loop.</li></ol><details><summary>Show the solution</summary><pre class="show"><code>def partition(items, pivot):
+    smaller, equal, larger = [], [], []
+    for item in items:
+        if item &lt; pivot:
+            smaller.append(item)
+        elif item &gt; pivot:
+            larger.append(item)
+        else:
+            equal.append(item)
+    return smaller, equal, larger
+
+print(partition([5, 2, 8, 5, 1], 5))</code></pre></details></div><script type="application/json" class="tests">"# Three groups\nassert tuple(map(list, partition([5, 2, 8, 5, 1], 5))) == ([2, 1], [5, 5], [8]), f\"I got {partition([5, 2, 8, 5, 1], 5)}.\"\n# A pivot that isn't in there\nassert tuple(map(list, partition([3, 9], 5))) == ([3], [], [9])\n# Once through the list\ndef _once():\n    yield from [3, 5, 7]\nassert tuple(map(list, partition(_once(), 5))) == ([3], [5], [7]), \"It should also work for a generator, which you can read only once.\""</script></section>
+<section class="exercise" id="exercise-kth-smallest" data-key="kth-smallest"><h3>Exercise 3: The k-th smallest, without sorting everything<span class="solved" hidden>Solved</span></h3><p>Write <code class="short">kth_smallest(items, k)</code>, where <code class="short">k=1</code> is the smallest. Use the idea of quicksort: split around a pivot, and then go on in <strong>only the part</strong> that it must be in.</p><figure class="code" data-typed=""><div class="editor"><div class="layers"><pre aria-hidden="true"><code>def kth_smallest(items, k):
+    return sorted(items)[k - 1]
+
+print(kth_smallest([7, 2, 9, 4], 2))
+</code></pre><textarea rows="4" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Your code: The k-th smallest, without sorting everything" aria-describedby="editor-help">
+def kth_smallest(items, k):
+    return sorted(items)[k - 1]
+
+print(kth_smallest([7, 2, 9, 4], 2))</textarea></div></div><div class="actions"><button type="button" class="check">Check my answer</button><button type="button" class="second run">Run</button><button type="button" class="plain reset" hidden>Start again</button><span class="state" role="status"></span></div><div class="paper" hidden><p>Output</p><pre tabindex="0" aria-label="Output"></pre></div><ul class="results" aria-live="polite" hidden></ul></figure><div class="help"><button type="button" class="plain hint">Show a hint</button><ol class="hints"><li hidden>If there are at least <code class="short">k</code> smaller ones, it’s among those.</li><li hidden>If not, and <code class="short">k</code> is at most <code>len(smaller) + len(equal)</code>, it’s the pivot. Otherwise look in <code class="short">larger</code>, for number <code>k - len(smaller) - len(equal)</code>.</li></ol><details><summary>Show the solution</summary><pre class="show"><code>import random
+
+def kth_smallest(items, k):
+    pivot = random.choice(items)
+    smaller = [item for item in items if item &lt; pivot]
+    equal = [item for item in items if item == pivot]
+    if k &lt;= len(smaller):
+        return kth_smallest(smaller, k)
+    if k &lt;= len(smaller) + len(equal):
+        return pivot
+    larger = [item for item in items if item &gt; pivot]
+    return kth_smallest(larger, k - len(smaller) - len(equal))
+
+print(kth_smallest([7, 2, 9, 4], 2))</code></pre><p>This is called quickselect. On average it takes <code class="short">O(n)</code> steps, because the part that’s left gets smaller and smaller.</p></details></div><script type="application/json" class="tests">"import random as _r\n# All positions\n_l = [7, 2, 9, 4]\nassert [kth_smallest(_l, k) for k in (1, 2, 3, 4)] == [2, 4, 7, 9], f\"For k = 1 to 4 I got {[kth_smallest(_l, k) for k in (1, 2, 3, 4)]}.\"\n# With doubles\n_d = [3, 1, 3, 3, 2]\nassert [kth_smallest(_d, k) for k in range(1, 6)] == [1, 2, 3, 3, 3]\n# A longer list\n_s = _r.Random(4).choices(range(50), k=200)\nassert all(kth_smallest(_s, k) == sorted(_s)[k - 1] for k in (1, 77, 150, 200))\n# Without sorting\nassert \"sort\" not in _source, \"Don't sort. Split around a pivot.\""</script></section>
+<h2 id="quiz">Quiz</h2>
+<div class="quiz"><ol><li class="question"><p>Why is merge sort <code class="short">O(n log n)</code>?</p><ul class="answers"><li><button type="button" class="answer">Because it sorts <code class="short">n</code> lists</button><p class="why" hidden>The number of lists isn’t the point.</p></li><li><button type="button" class="answer" data-right>Because there are about <code class="short">log n</code> levels, and each level costs <code class="short">n</code> steps</button><p class="why" hidden>Halving gives the levels, and merging costs the steps.</p></li><li><button type="button" class="answer">Because it uses recursion</button><p class="why" hidden>Recursion can also be <code class="short">O(n)</code>, or <code class="short">O(2ⁿ)</code>.</p></li></ul></li><li class="question"><p>What does “stable” mean?</p><ul class="answers"><li><button type="button" class="answer">It never crashes</button><p class="why" hidden>That would be nice too.</p></li><li><button type="button" class="answer" data-right>Equal items keep their original order</button><p class="why" hidden>So you can sort by one thing after the other.</p></li><li><button type="button" class="answer">It takes the same time for every list</button><p class="why" hidden>That has nothing to do with it.</p></li></ul></li><li class="question"><p>What’s a bad pivot for quicksort?</p><ul class="answers"><li><button type="button" class="answer">One in the middle of the values</button><p class="why" hidden>That’s the best one.</p></li><li><button type="button" class="answer" data-right>The smallest or largest value, each time again</button><p class="why" hidden>Then only one item goes off at each step.</p></li><li><button type="button" class="answer">A random one</button><p class="why" hidden>That’s a good choice.</p></li></ul></li></ol><p class="score" role="status"></p></div>
+<h2 id="related">Related pages</h2><ul class="entry">
+<li><a href="../lessons/recursion-a-first-look.html">Recursion, a first look</a><span>Functions that call themselves, when that’s a good idea, and how they know when to stop.</span></li>
+<li><a href="../lessons/functions-as-values.html">Functions as values</a><span>Hand a function to another function, sort by anything you like, and use lambda, any and all.</span></li>
+<li><a href="../lessons/big-o.html">Big O</a><span>Predict how much slower a program gets when there’s more data.</span></li>
+<li><a href="../lessons/simple-sorts.html">Simple sorts</a><span>Three ways to put a list in order that you could also do with your hands.</span></li>
+<li><a href="../how-to/sort-a-list.html">How do I sort a list?</a><span>Use <code class="short">sorted(items)</code> for a new list, or <code class="short">items.sort()</code> to change the list itself.</span></li>
+</ul>
+<h2 id="sources">Sources</h2><p>The explanations, examples and exercises here were written for this site. These are the books and pages they draw on, and all are free to read online.</p><ul>
+<li><a href="https://allendowney.github.io/DSIRP/mergesort.html">Data Structures and Information Retrieval in Python</a> by Allen B. Downey: Merge Sort</li>
+<li><a href="https://inventwithpython.com/recursion/chapter5.html">The Recursive Book of Recursion</a> by Al Sweigart: chapter 5, Divide-and-Conquer Algorithms (Quicksort and Merge Sort)</li>
+<li><a href="https://docs.python.org/3/howto/sorting.html">Python documentation</a> by Python Software Foundation: Sorting techniques</li>
+</ul>
+<div class="ending"><p id="finished" role="status"></p><button type="button" id="finish">Mark this lesson as finished</button>
+<nav class="pager" aria-label="Lessons"><a href="../lessons/simple-sorts.html">Previous: Simple sorts</a><a href="../lessons/stacks-and-queues.html">Next: Stacks and queues</a></nav></div>
+</main>
+</div>
+<p id="editor-help" hidden>Press Control and Enter to run. To leave the code box, press Escape and then Tab.</p>
+<dialog id="search" aria-label="Search">
+<form><label for="search-field">Search the site<input id="search-field" type="search" autocomplete="off"></label><button type="button" class="plain" id="search-close">Close</button></form>
+<p id="search-note" role="status"></p><ul id="search-results"></ul>
+</dialog>
+</body>
+</html>

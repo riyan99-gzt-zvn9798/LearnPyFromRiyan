@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NumPy arrays | LearnFromRiyan</title>
+<meta name="description" content="Work with thousands of numbers at once, without writing loops.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%230b6238'/%3E%3Cpath d='M9 8h14M9 16h14M9 24h9' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fontsource/marcellus@5.3.1/files/marcellus-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>@view-transition { navigation: auto; }</style>
+<script>(function (page) {
+  function saved(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+  function prefers(what) { return matchMedia("(prefers-" + what + ")").matches; }
+  var themes = { emerald: "dark", gold: "dark", frost: "light" }, look = saved("pylearner-theme");
+  look = { dark: "emerald", light: "frost" }[look] || look;
+  if (!themes.hasOwnProperty(look)) look = prefers("color-scheme: dark") ? "emerald" : "frost";
+  page.look = look; page.theme = themes[look];
+  if (saved("pylearner-menu") === "closed") page.menu = "closed";
+  try {
+    var seen = +localStorage.getItem("pylearner-seen");
+    localStorage.setItem("pylearner-seen", Date.now());
+    if (Date.now() - seen > 1800000 && !prefers("reduced-motion: reduce")) page.splash = "on";
+  } catch (e) { /* without a memory it would play on every page */ }
+})(document.documentElement.dataset);</script>
+<link rel="stylesheet" href="../style.css">
+<script src="../app.js" defer></script><script src="../python.js" defer></script><script src="../code.js" defer></script><script src="../visual.js" defer></script><script src="../motion.js" defer></script>
+</head>
+<body data-root="../" data-kind="lesson" data-key="9.1" data-url="lessons/numpy-arrays.html" data-exercises="3" data-questions="3" data-word="lesson">
+<a class="skip" href="#main">Skip to the page</a>
+<div class="splash" aria-hidden="true"><div class="half"><b><span>LearnFromRiyan</span><i style="--n:0;top:0.0%"></i><i style="--n:1;top:16.6%"></i><i style="--n:2;top:33.2%"></i></b></div><div class="half"><b><span>LearnFromRiyan</span><i style="--n:3;top:49.8%"></i><i style="--n:4;top:66.4%"></i><i style="--n:5;top:83.0%"></i></b></div></div>
+<div class="glow" aria-hidden="true"><i></i><i></i><i></i></div>
+<header class="top">
+<button type="button" id="menu" aria-expanded="false" aria-controls="side"><span class="bars" aria-hidden="true"></span><span class="word">Menu</span></button>
+<a class="brand" href="../index.html">LearnFromRiyan</a>
+<button type="button" class="open-search">Search</button>
+<div class="themes"><button type="button" id="theme" aria-expanded="false" aria-controls="theme-list">Theme</button>
+<div id="theme-list" role="group" aria-label="Theme" hidden><button type="button" data-look="emerald" aria-pressed="false"><i class="swatch" aria-hidden="true"></i>Emerald</button><button type="button" data-look="gold" aria-pressed="false"><i class="swatch" aria-hidden="true"></i>Black and gold</button><button type="button" data-look="frost" aria-pressed="false"><i class="swatch" aria-hidden="true"></i>Frosted glass</button></div></div>
+</header>
+<div class="shell">
+<nav id="side" aria-label="Course"><details class="group" data-group="module-1"><summary>1. Basics<span class="tally"></span></summary><ul><li><a href="../lessons/setting-up-and-running-python.html" data-lesson="1.1">1.1 Setting up and running Python</a></li><li><a href="../lessons/your-first-program.html" data-lesson="1.2">1.2 Your first program</a></li><li><a href="../lessons/reading-error-messages.html" data-lesson="1.3">1.3 Reading error messages</a></li><li><a href="../lessons/variables.html" data-lesson="1.4">1.4 Variables</a></li><li><a href="../lessons/numbers-and-arithmetic.html" data-lesson="1.5">1.5 Numbers and arithmetic</a></li><li><a href="../lessons/strings.html" data-lesson="1.6">1.6 Strings</a></li><li><a href="../lessons/indexing-and-slicing.html" data-lesson="1.7">1.7 Indexing and slicing</a></li><li><a href="../lessons/string-methods.html" data-lesson="1.8">1.8 String methods</a></li><li><a href="../lessons/f-strings.html" data-lesson="1.9">1.9 Formatting with f-strings</a></li><li><a href="../lessons/input-and-converting-types.html" data-lesson="1.10">1.10 Input and converting types</a></li><li><a href="../lessons/true-false-and-comparisons.html" data-lesson="1.11">1.11 True, False and comparisons</a></li></ul></details><details class="group" data-group="module-2"><summary>2. Control flow and functions<span class="tally"></span></summary><ul><li><a href="../lessons/making-decisions-with-if.html" data-lesson="2.1">2.1 Making decisions with if</a></li><li><a href="../lessons/repeating-with-while.html" data-lesson="2.2">2.2 Repeating with while</a></li><li><a href="../lessons/repeating-with-for.html" data-lesson="2.3">2.3 Repeating with for</a></li><li><a href="../lessons/controlling-loops.html" data-lesson="2.4">2.4 Controlling loops</a></li><li><a href="../lessons/choosing-with-match.html" data-lesson="2.5">2.5 Choosing with match</a></li><li><a href="../lessons/using-ready-made-code.html" data-lesson="2.6">2.6 Using ready-made code</a></li><li><a href="../lessons/writing-functions.html" data-lesson="2.7">2.7 Writing functions</a></li><li><a href="../lessons/return-values.html" data-lesson="2.8">2.8 Return values</a></li><li><a href="../lessons/default-and-keyword-arguments.html" data-lesson="2.9">2.9 Default and keyword arguments</a></li><li><a href="../lessons/scope-and-the-call-stack.html" data-lesson="2.10">2.10 Scope and the call stack</a></li><li><a href="../lessons/breaking-a-problem-into-functions.html" data-lesson="2.11">2.11 Breaking a problem into functions</a></li><li><a href="../lessons/recursion-a-first-look.html" data-lesson="2.12">2.12 Recursion, a first look</a></li></ul></details><details class="group" data-group="module-3"><summary>3. Data structures and comprehensions<span class="tally"></span></summary><ul><li><a href="../lessons/lists.html" data-lesson="3.1">3.1 Lists</a></li><li><a href="../lessons/list-methods.html" data-lesson="3.2">3.2 List methods</a></li><li><a href="../lessons/looping-over-collections.html" data-lesson="3.3">3.3 Looping over collections</a></li><li><a href="../lessons/tuples-and-unpacking.html" data-lesson="3.4">3.4 Tuples and unpacking</a></li><li><a href="../lessons/dictionaries.html" data-lesson="3.5">3.5 Dictionaries</a></li><li><a href="../lessons/references-and-copying.html" data-lesson="3.6">3.6 References and copying</a></li><li><a href="../lessons/sets.html" data-lesson="3.7">3.7 Sets</a></li><li><a href="../lessons/nested-data.html" data-lesson="3.8">3.8 Nested data</a></li><li><a href="../lessons/comprehensions.html" data-lesson="3.9">3.9 Comprehensions</a></li><li><a href="../lessons/functions-as-values.html" data-lesson="3.10">3.10 Functions as values</a></li><li><a href="../lessons/flexible-arguments.html" data-lesson="3.11">3.11 Flexible arguments</a></li><li><a href="../lessons/matching-the-shape-of-data.html" data-lesson="3.12">3.12 Matching the shape of data</a></li></ul></details><details class="group" data-group="module-4"><summary>4. Files, errors, modules and packages<span class="tally"></span></summary><ul><li><a href="../lessons/handling-exceptions.html" data-lesson="4.1">4.1 Handling exceptions</a></li><li><a href="../lessons/raising-exceptions.html" data-lesson="4.2">4.2 Raising exceptions</a></li><li><a href="../lessons/reading-and-writing-text-files.html" data-lesson="4.3">4.3 Reading and writing text files</a></li><li><a href="../lessons/paths-and-folders.html" data-lesson="4.4">4.4 Paths and folders</a></li><li><a href="../lessons/text-unicode-and-bytes.html" data-lesson="4.5">4.5 Text, Unicode and bytes</a></li><li><a href="../lessons/csv-files.html" data-lesson="4.6">4.6 CSV files</a></li><li><a href="../lessons/json-data.html" data-lesson="4.7">4.7 JSON data</a></li><li><a href="../lessons/writing-your-own-modules.html" data-lesson="4.8">4.8 Writing your own modules</a></li><li><a href="../lessons/packages.html" data-lesson="4.9">4.9 Packages</a></li><li><a href="../lessons/virtual-environments.html" data-lesson="4.10">4.10 Virtual environments and installing packages</a></li><li><a href="../lessons/laying-out-a-project.html" data-lesson="4.11">4.11 Laying out a project</a></li><li><a href="../lessons/command-line-programs.html" data-lesson="4.12">4.12 Command-line programs</a></li></ul></details><details class="group" data-group="module-5"><summary>5. Object-oriented Python<span class="tally"></span></summary><ul><li><a href="../lessons/classes-and-objects.html" data-lesson="5.1">5.1 Classes and objects</a></li><li><a href="../lessons/methods-and-attributes.html" data-lesson="5.2">5.2 Methods and attributes</a></li><li><a href="../lessons/printing-and-comparing-objects.html" data-lesson="5.3">5.3 Printing and comparing objects</a></li><li><a href="../lessons/properties.html" data-lesson="5.4">5.4 Properties</a></li><li><a href="../lessons/class-methods-and-static-methods.html" data-lesson="5.5">5.5 Class methods and static methods</a></li><li><a href="../lessons/inheritance.html" data-lesson="5.6">5.6 Inheritance</a></li><li><a href="../lessons/composition.html" data-lesson="5.7">5.7 Composition</a></li><li><a href="../lessons/making-objects-feel-built-in.html" data-lesson="5.8">5.8 Making objects feel built in</a></li><li><a href="../lessons/type-hints-the-basics.html" data-lesson="5.9">5.9 Type hints, the basics</a></li><li><a href="../lessons/data-classes.html" data-lesson="5.10">5.10 Data classes</a></li><li><a href="../lessons/enumerations.html" data-lesson="5.11">5.11 Enumerations</a></li><li><a href="../lessons/your-own-exceptions.html" data-lesson="5.12">5.12 Your own exceptions</a></li><li><a href="../lessons/interfaces.html" data-lesson="5.13">5.13 Interfaces</a></li></ul></details><details class="group" data-group="module-6"><summary>6. Advanced Python<span class="tally"></span></summary><ul><li><a href="../lessons/iterators.html" data-lesson="6.1">6.1 Iterators</a></li><li><a href="../lessons/generators.html" data-lesson="6.2">6.2 Generators</a></li><li><a href="../lessons/generator-expressions-and-itertools.html" data-lesson="6.3">6.3 Generator expressions and itertools</a></li><li><a href="../lessons/closures.html" data-lesson="6.4">6.4 Closures</a></li><li><a href="../lessons/decorators.html" data-lesson="6.5">6.5 Decorators</a></li><li><a href="../lessons/decorators-with-arguments-and-functools.html" data-lesson="6.6">6.6 Decorators with arguments, and functools</a></li><li><a href="../lessons/context-managers.html" data-lesson="6.7">6.7 Context managers</a></li><li><a href="../lessons/type-hints-in-depth.html" data-lesson="6.8">6.8 Type hints in depth</a></li><li><a href="../lessons/attribute-lookup-and-descriptors.html" data-lesson="6.9">6.9 Attribute lookup and descriptors</a></li><li><a href="../lessons/metaclasses-and-class-creation.html" data-lesson="6.10">6.10 Metaclasses and how classes are made</a></li><li><a href="../lessons/how-python-runs-your-code.html" data-lesson="6.11">6.11 How Python runs your code</a></li><li><a href="../lessons/concurrency-choosing-a-tool.html" data-lesson="6.12">6.12 Doing several things at once: choosing a tool</a></li><li><a href="../lessons/threads-and-processes.html" data-lesson="6.13">6.13 Threads and processes</a></li><li><a href="../lessons/async-programming.html" data-lesson="6.14">6.14 Async programming</a></li></ul></details><details class="group" data-group="module-7"><summary>7. Standard library, testing and clean code<span class="tally"></span></summary><ul><li><a href="../lessons/regular-expressions.html" data-lesson="7.1">7.1 Regular expressions</a></li><li><a href="../lessons/dates-and-times.html" data-lesson="7.2">7.2 Dates and times</a></li><li><a href="../lessons/the-collections-module.html" data-lesson="7.3">7.3 The collections module</a></li><li><a href="../lessons/numbers-done-right.html" data-lesson="7.4">7.4 Numbers done right</a></li><li><a href="../lessons/databases-with-sqlite.html" data-lesson="7.5">7.5 Databases with SQLite</a></li><li><a href="../lessons/getting-data-from-the-web.html" data-lesson="7.6">7.6 Getting data from the web</a></li><li><a href="../lessons/logging.html" data-lesson="7.7">7.7 Logging</a></li><li><a href="../lessons/debugging.html" data-lesson="7.8">7.8 Debugging</a></li><li><a href="../lessons/testing-with-pytest.html" data-lesson="7.9">7.9 Testing with pytest</a></li><li><a href="../lessons/better-tests.html" data-lesson="7.10">7.10 Better tests</a></li><li><a href="../lessons/measuring-and-improving-speed.html" data-lesson="7.11">7.11 Measuring and improving speed</a></li><li><a href="../lessons/clean-code.html" data-lesson="7.12">7.12 Clean code</a></li><li><a href="../lessons/designing-larger-programs.html" data-lesson="7.13">7.13 Designing larger programs</a></li><li><a href="../lessons/version-control-with-git.html" data-lesson="7.14">7.14 Version control with Git</a></li></ul></details><details class="group" data-group="module-8"><summary>8. Algorithms and data structures<span class="tally"></span></summary><ul><li><a href="../lessons/big-o.html" data-lesson="8.1">8.1 Big O</a></li><li><a href="../lessons/searching.html" data-lesson="8.2">8.2 Searching</a></li><li><a href="../lessons/simple-sorts.html" data-lesson="8.3">8.3 Simple sorts</a></li><li><a href="../lessons/fast-sorts.html" data-lesson="8.4">8.4 Fast sorts</a></li><li><a href="../lessons/stacks-and-queues.html" data-lesson="8.5">8.5 Stacks and queues</a></li><li><a href="../lessons/linked-lists.html" data-lesson="8.6">8.6 Linked lists</a></li><li><a href="../lessons/hash-tables.html" data-lesson="8.7">8.7 Hash tables</a></li><li><a href="../lessons/recursion-in-depth.html" data-lesson="8.8">8.8 Recursion in depth and backtracking</a></li><li><a href="../lessons/trees.html" data-lesson="8.9">8.9 Trees</a></li><li><a href="../lessons/heaps-and-priority-queues.html" data-lesson="8.10">8.10 Heaps and priority queues</a></li><li><a href="../lessons/graphs.html" data-lesson="8.11">8.11 Graphs</a></li><li><a href="../lessons/shortest-paths.html" data-lesson="8.12">8.12 Shortest paths</a></li><li><a href="../lessons/dynamic-programming.html" data-lesson="8.13">8.13 Dynamic programming</a></li></ul></details><details class="group" data-group="module-9" open><summary>9. Data, charts, machine learning and language<span class="tally"></span></summary><ul><li><a href="../lessons/numpy-arrays.html" data-lesson="9.1" aria-current=page>9.1 NumPy arrays</a><ul><li><a href="#what-it-is-and-when-to-use-it">What it is and when to use it</a></li><li><a href="#the-syntax">The syntax</a></li><li><a href="#see-it-happen">See it happen</a></li><li><a href="#examples">Examples</a></li><li><a href="#common-mistakes">Common mistakes</a></li><li><a href="#exercises">Exercises</a></li><li><a href="#quiz">Quiz</a></li></ul></li><li><a href="../lessons/selecting-from-arrays.html" data-lesson="9.2">9.2 Selecting from arrays</a></li><li><a href="../lessons/array-maths-and-broadcasting.html" data-lesson="9.3">9.3 Array maths and broadcasting</a></li><li><a href="../lessons/series-and-dataframes.html" data-lesson="9.4">9.4 Series and DataFrames</a></li><li><a href="../lessons/loading-and-selecting-data.html" data-lesson="9.5">9.5 Loading and selecting data</a></li><li><a href="../lessons/cleaning-data.html" data-lesson="9.6">9.6 Cleaning data</a></li><li><a href="../lessons/grouping-and-summarising.html" data-lesson="9.7">9.7 Grouping and summarising</a></li><li><a href="../lessons/joining-and-reshaping.html" data-lesson="9.8">9.8 Joining and reshaping</a></li><li><a href="../lessons/dates-in-pandas.html" data-lesson="9.9">9.9 Dates in pandas</a></li><li><a href="../lessons/charts-with-matplotlib.html" data-lesson="9.10">9.10 Charts with Matplotlib</a></li><li><a href="../lessons/charts-that-explain.html" data-lesson="9.11">9.11 Charts that explain</a></li><li><a href="../lessons/statistics-for-data-work.html" data-lesson="9.12">9.12 Statistics for data work</a></li><li><a href="../lessons/machine-learning-predicting-numbers.html" data-lesson="9.13">9.13 Machine learning: predicting numbers</a></li><li><a href="../lessons/machine-learning-predicting-categories.html" data-lesson="9.14">9.14 Machine learning: predicting categories</a></li><li><a href="../lessons/machine-learning-a-full-workflow.html" data-lesson="9.15">9.15 Machine learning: a full workflow</a></li><li><a href="../lessons/working-with-language.html" data-lesson="9.16">9.16 Working with language</a></li></ul></details><details class="group" data-group="module-10"><summary>10. Web development<span class="tally"></span></summary><ul><li><a href="../lessons/how-the-web-works.html" data-lesson="10.1">10.1 How the web works</a></li><li><a href="../lessons/flask-your-first-app.html" data-lesson="10.2">10.2 Flask: your first app</a></li><li><a href="../lessons/flask-templates-and-forms.html" data-lesson="10.3">10.3 Flask: templates and forms</a></li><li><a href="../lessons/flask-storing-data.html" data-lesson="10.4">10.4 Flask: storing data</a></li><li><a href="../lessons/flask-users-and-security.html" data-lesson="10.5">10.5 Flask: users and security</a></li><li><a href="../lessons/flask-structure-and-tests.html" data-lesson="10.6">10.6 Flask: structure and tests</a></li><li><a href="../lessons/fastapi-your-first-api.html" data-lesson="10.7">10.7 FastAPI: your first API</a></li><li><a href="../lessons/fastapi-validating-data.html" data-lesson="10.8">10.8 FastAPI: validating data</a></li><li><a href="../lessons/fastapi-dependencies-and-databases.html" data-lesson="10.9">10.9 FastAPI: dependencies and databases</a></li><li><a href="../lessons/fastapi-security-and-tests.html" data-lesson="10.10">10.10 FastAPI: security and tests</a></li><li><a href="../lessons/django-your-first-project.html" data-lesson="10.11">10.11 Django: your first project</a></li><li><a href="../lessons/django-models-and-admin.html" data-lesson="10.12">10.12 Django: models and admin</a></li><li><a href="../lessons/django-templates-and-forms.html" data-lesson="10.13">10.13 Django: templates and forms</a></li><li><a href="../lessons/django-users-and-tests.html" data-lesson="10.14">10.14 Django: users and tests</a></li><li><a href="../lessons/putting-a-site-online.html" data-lesson="10.15">10.15 Putting a site online</a></li></ul></details><details class="group" data-group="module-11"><summary>11. Specialist guides<span class="tally"></span></summary><ul><li><a href="../lessons/tkinter.html" data-lesson="11.1">11.1 Desktop apps with Tkinter</a></li><li><a href="../lessons/pygame.html" data-lesson="11.2">11.2 Games with Pygame</a></li><li><a href="../lessons/kivy.html" data-lesson="11.3">11.3 Touch and mobile apps with Kivy</a></li><li><a href="../lessons/office-files-and-email.html" data-lesson="11.4">11.4 Office files and email</a></li><li><a href="../lessons/images.html" data-lesson="11.5">11.5 Working with images</a></li><li><a href="../lessons/sockets.html" data-lesson="11.6">11.6 Network programming with sockets</a></li><li><a href="../lessons/scipy-and-sympy.html" data-lesson="11.7">11.7 Science maths with SciPy and SymPy</a></li><li><a href="../lessons/simulation.html" data-lesson="11.8">11.8 Simulation and complex systems</a></li><li><a href="../lessons/sound-and-signals.html" data-lesson="11.9">11.9 Sound and signals</a></li><li><a href="../lessons/maps.html" data-lesson="11.10">11.10 Maps and geographic data</a></li><li><a href="../lessons/biology.html" data-lesson="11.11">11.11 Biology with Biopython</a></li><li><a href="../lessons/gpu-computing.html" data-lesson="11.12">11.12 GPU computing with PyOpenCL</a></li><li><a href="../lessons/pyramid-and-tornado.html" data-lesson="11.13">11.13 Other web frameworks: Pyramid and Tornado</a></li></ul></details><details class="group" data-group="module-12"><summary>12. Projects<span class="tally"></span></summary><ul><li><a href="../lessons/number-guessing-game.html" data-lesson="12.1">12.1 Number guessing game</a></li><li><a href="../lessons/tip-and-bill-splitter.html" data-lesson="12.2">12.2 Tip and bill splitter</a></li><li><a href="../lessons/hangman.html" data-lesson="12.3">12.3 Hangman</a></li><li><a href="../lessons/quiz-game.html" data-lesson="12.4">12.4 Quiz game</a></li><li><a href="../lessons/secret-messages.html" data-lesson="12.5">12.5 Secret messages</a></li><li><a href="../lessons/expense-tracker.html" data-lesson="12.6">12.6 Expense tracker</a></li><li><a href="../lessons/to-do-command-line.html" data-lesson="12.7">12.7 To-do list for the command line</a></li><li><a href="../lessons/text-adventure.html" data-lesson="12.8">12.8 Text adventure</a></li><li><a href="../lessons/contact-book.html" data-lesson="12.9">12.9 Contact book with a database</a></li><li><a href="../lessons/log-analyser.html" data-lesson="12.10">12.10 Log file analyser</a></li><li><a href="../lessons/unbeatable-tic-tac-toe.html" data-lesson="12.11">12.11 Unbeatable tic-tac-toe</a></li><li><a href="../lessons/maze-maker.html" data-lesson="12.12">12.12 Maze maker and solver</a></li><li><a href="../lessons/sales-report.html" data-lesson="12.13">12.13 Sales data report</a></li><li><a href="../lessons/spam-filter.html" data-lesson="12.14">12.14 Spam filter</a></li><li><a href="../lessons/small-language.html" data-lesson="12.15">12.15 A small programming language</a></li><li><a href="../lessons/static-site-generator.html" data-lesson="12.16">12.16 Static site generator</a></li><li><a href="../lessons/blog-with-flask.html" data-lesson="12.17">12.17 A blog with Flask</a></li><li><a href="../lessons/task-api-with-fastapi.html" data-lesson="12.18">12.18 A task API with FastAPI</a></li><li><a href="../lessons/library-with-django.html" data-lesson="12.19">12.19 Library catalogue with Django</a></li></ul></details><details class="group" data-group="how-to"><summary>How do I…<span class="tally"></span></summary><ul><li><a href="../how-to/average-per-group.html">calculate an average per group?</a></li><li><a href="../how-to/calculate-days-between-two-dates.html">calculate the days between two dates?</a></li><li><a href="../how-to/check-if-a-file-exists.html">check if a file exists?</a></li><li><a href="../how-to/check-the-type-of-a-value.html">check the type of a value?</a></li><li><a href="../how-to/copy-a-list-or-dictionary.html">copy a list or dictionary?</a></li><li><a href="../how-to/copy-move-or-delete-a-file.html">copy, move or delete a file?</a></li><li><a href="../how-to/count-the-words-in-a-text.html">count the words in a text?</a></li><li><a href="../how-to/find-the-most-common-item.html">count things and find the most common one?</a></li><li><a href="../how-to/deal-with-missing-values.html">deal with missing values in a table?</a></li><li><a href="../how-to/do-several-things-at-once.html">do several slow things at the same time?</a></li><li><a href="../how-to/download-a-file.html">download a file from the web?</a></li><li><a href="../how-to/find-all-numbers-in-a-text.html">find all the numbers in a text?</a></li><li><a href="../how-to/find-the-largest-items.html">find the largest few items?</a></li><li><a href="../how-to/find-the-position-of-an-item.html">find the position of an item?</a></li><li><a href="../how-to/find-similar-words.html">find words that are nearly the same?</a></li><li><a href="../how-to/flatten-a-nested-list.html">flatten a list of lists?</a></li><li><a href="../how-to/install-a-package.html">install a package?</a></li><li><a href="../how-to/remember-results.html">keep a function from doing the same work twice?</a></li><li><a href="../how-to/read-a-setting-from-the-environment.html">keep a password or key out of my code?</a></li><li><a href="../how-to/ask-until-the-answer-is-valid.html">keep asking until the answer is valid?</a></li><li><a href="../how-to/filter-a-list.html">keep only some items of a list?</a></li><li><a href="../how-to/line-up-text-in-columns.html">line up text in columns?</a></li><li><a href="../how-to/list-all-files-in-a-folder.html">list all the files in a folder?</a></li><li><a href="../how-to/make-a-bar-chart.html">make a bar chart?</a></li><li><a href="../how-to/make-a-random-choice.html">make a random choice?</a></li><li><a href="../how-to/make-a-safe-password.html">make a safe password or a random code?</a></li><li><a href="../how-to/zip-and-unzip-files.html">make or open a zip file?</a></li><li><a href="../how-to/print-an-object-nicely.html">make print show something useful for my object?</a></li><li><a href="../how-to/measure-how-long-something-takes.html">measure how long something takes?</a></li><li><a href="../how-to/merge-two-dictionaries.html">merge two dictionaries?</a></li><li><a href="../how-to/print-without-a-new-line.html">print without starting a new line?</a></li><li><a href="../how-to/read-a-csv-file.html">read a CSV file?</a></li><li><a href="../how-to/read-a-file.html">read a text file?</a></li><li><a href="../how-to/read-an-excel-file.html">read an Excel file?</a></li><li><a href="../how-to/read-and-write-json.html">read and write JSON?</a></li><li><a href="../how-to/remove-an-item-from-a-list.html">remove an item from a list or a dictionary?</a></li><li><a href="../how-to/remove-duplicates-from-a-list.html">remove duplicates from a list?</a></li><li><a href="../how-to/rename-many-files.html">rename many files at once?</a></li><li><a href="../how-to/repeat-something-n-times.html">repeat something a number of times?</a></li><li><a href="../how-to/replace-text-in-a-file.html">replace text in a file?</a></li><li><a href="../how-to/reverse-a-list-or-text.html">reverse a list or a text?</a></li><li><a href="../how-to/round-a-number.html">round a number?</a></li><li><a href="../how-to/run-a-python-file.html">run a Python file?</a></li><li><a href="../how-to/save-objects-to-a-file.html">save my own objects to a file?</a></li><li><a href="../how-to/send-an-email.html">send an email?</a></li><li><a href="../how-to/send-data-to-an-api.html">send data to an API?</a></li><li><a href="../how-to/share-a-folder-on-your-network.html">share a folder on my network?</a></li><li><a href="../how-to/show-the-date-and-time.html">show today&#x27;s date and the time?</a></li><li><a href="../how-to/sort-a-dictionary-by-value.html">sort a dictionary by its values?</a></li><li><a href="../how-to/sort-a-list-of-dictionaries.html">sort a list of dictionaries?</a></li><li><a href="../how-to/sort-a-list-of-objects.html">sort a list of my own objects?</a></li><li><a href="../how-to/sort-a-list.html">sort a list?</a></li><li><a href="../how-to/split-a-list-into-chunks.html">split a list into chunks?</a></li><li><a href="../how-to/split-a-text-at-several-signs.html">split a text at several different signs?</a></li><li><a href="../how-to/run-another-program.html">start another program from Python?</a></li><li><a href="../how-to/stop-a-program.html">stop a program early?</a></li><li><a href="../how-to/swap-two-variables.html">swap two variables?</a></li><li><a href="../how-to/join-a-list-into-text.html">turn a list into text?</a></li><li><a href="../how-to/turn-text-into-a-number.html">turn text into a number?</a></li><li><a href="../how-to/write-to-a-file.html">write to a file?</a></li></ul></details><details class="group" data-group="syntax"><summary>Syntax reference<span class="tally"></span></summary><ul><li><a href="../syntax/values-and-operators.html">Values and operators</a></li><li><a href="../syntax/strings.html">Strings</a></li><li><a href="../syntax/control-flow.html">Control flow</a></li><li><a href="../syntax/functions.html">Functions</a></li><li><a href="../syntax/collections.html">Lists, tuples, dictionaries and sets</a></li><li><a href="../syntax/files-and-errors.html">Files and errors</a></li><li><a href="../syntax/classes.html">Classes</a></li><li><a href="../syntax/advanced-features.html">Advanced features</a></li></ul></details><a class="single" href="../progress.html">Your progress</a></nav>
+<main id="main" class="lesson">
+<h1>NumPy arrays</h1>
+<p class="lead">Work with thousands of numbers at once, without writing loops.</p>
+<p class="facts">Lesson 9.1, in Data, charts, machine learning and language.
+ You should already know lists, loops and importing modules.
+</p>
+<h2 id="what-it-is-and-when-to-use-it">What it is and when to use it</h2>
+<p>You want to raise 10,000 prices by 5 percent. With a list, you write a loop, and Python looks at each number separately. With <strong>NumPy</strong>, you write <code class="short">prices * 1.05</code>, and it’s done, often fifty times as fast.</p>
+<p>NumPy’s main thing is the <strong>array</strong>: a row or a grid of numbers that are all of the same type. Because of that, the numbers can sit right next to each other in memory, and a fast piece of C code can run over them.</p>
+<p>Nearly everything for data in Python is built on it: pandas, charts, machine learning, image processing. You’d use it directly for measurements, images, sound, statistics and simulations.</p>
+<p>For a shopping list, or for things of different types, an ordinary list is better.</p>
+<p>Install it on your own computer with <code>python -m pip install numpy</code>. In the code boxes on this page, it’s loaded when you press Run. The first time, that takes a few seconds.</p>
+<h2 id="the-syntax">The syntax</h2>
+<div class="syntax"><pre class="show"><code>import numpy as np
+
+prices = np.array([2.5, 18, 12])
+table = np.array([[1, 2, 3], [4, 5, 6]])
+dearer = prices * 1.05</code></pre><dl><div><dt><code>import numpy as np</code></dt><dd>Everyone calls it <code class="short">np</code>.</dd></div><div><dt><code>np.array([2.5, 18, 12])</code></dt><dd>Makes an array out of a list.</dd></div><div><dt><code>[[1, 2, 3], [4, 5, 6]]</code></dt><dd>A list of lists gives a table with rows and columns.</dd></div><div><dt><code>prices * 1.05</code></dt><dd>Calculates with each number. You get a new array.</dd></div></dl></div>
+<pre class="show"><code>import numpy as np
+table = np.array([[1, 2, 3], [4, 5, 6]])</code></pre><div class="table values" tabindex="0" role="region" aria-label="What can you ask an array?"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">You write</th><th scope="col" role="columnheader">You get</th><th scope="col" role="columnheader">What it does</th></tr></thead><tbody role="rowgroup"><tr role="row"><td role="cell"><code class="short">table.shape</code></td><td role="cell"><code class="short">(2, 3)</code></td><td role="cell">2 rows and 3 columns</td></tr><tr role="row"><td role="cell"><code class="short">table.ndim</code></td><td role="cell"><code class="short">2</code></td><td role="cell">the number of dimensions</td></tr><tr role="row"><td role="cell"><code class="short">table.size</code></td><td role="cell"><code class="short">6</code></td><td role="cell">how many numbers in all</td></tr><tr role="row"><td role="cell"><code class="short">len(table)</code></td><td role="cell"><code class="short">2</code></td><td role="cell">the number of rows</td></tr><tr role="row"><td role="cell"><code>np.array([1.5, 2]).dtype.name</code></td><td role="cell"><code class="short">&#x27;float64&#x27;</code></td><td role="cell">the type of all the numbers in it</td></tr><tr role="row"><td role="cell"><code class="short">table.tolist()</code></td><td role="cell"><code class="short">[[1, 2, 3], [4, 5, 6]]</code></td><td role="cell">back to ordinary lists</td></tr></tbody></table></div>
+<h3 id="other-ways-to-make-one">Other ways to make one</h3>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Code</th><th scope="col">Gives</th></tr></thead><tbody><tr><td><code class="short">np.zeros(3)</code></td><td><code class="short">[0. 0. 0.]</code></td></tr><tr><td><code class="short">np.ones((2, 3))</code></td><td>2 rows of 3 ones</td></tr><tr><td><code class="short">np.arange(0, 10, 2)</code></td><td><code class="short">[0 2 4 6 8]</code>, like <code class="short">range</code></td></tr><tr><td><code class="short">np.linspace(0, 1, 5)</code></td><td>5 numbers, evenly spread from 0 to 1</td></tr><tr><td><code class="short">np.full(3, 7)</code></td><td><code class="short">[7 7 7]</code></td></tr><tr><td><code class="short">rng.normal(size=100)</code></td><td>100 random numbers, after <code>rng = np.random.default_rng(1)</code></td></tr></tbody></table></div>
+<h2 id="see-it-happen">See it happen</h2>
+<figure class="visual alone"><figcaption>One row, or a table</figcaption><div class="stage"></div><p class="caption" aria-live="polite"></p><div class="actions"><button type="button" class="back">Back</button><button type="button" class="next">Next step</button><span class="count"></span></div><script type="application/json">{"steps":[{"line":null,"w":202,"h":104,"shapes":[{"kind":"cell","x":0,"y":0,"w":34,"h":34,"text":"5"},{"kind":"cell","x":34,"y":0,"w":34,"h":34,"text":"2"},{"kind":"cell","x":68,"y":0,"w":34,"h":34,"text":"8"},{"kind":"cell","x":102,"y":0,"w":34,"h":34,"text":"1"},{"kind":"text","x":0,"y":62,"text":"shape (4,)"},{"kind":"text","x":0,"y":95,"look":"dim","text":"np.array([5, 2, 8, 1])"}]},{"line":null,"w":157,"h":138,"shapes":[{"kind":"cell","x":0,"y":0,"w":34,"h":34,"text":"1"},{"kind":"cell","x":34,"y":0,"w":34,"h":34,"text":"2"},{"kind":"cell","x":68,"y":0,"w":34,"h":34,"text":"3"},{"kind":"cell","x":0,"y":34,"w":34,"h":34,"text":"4"},{"kind":"cell","x":34,"y":34,"w":34,"h":34,"text":"5"},{"kind":"cell","x":68,"y":34,"w":34,"h":34,"text":"6"},{"kind":"text","x":0,"y":96,"text":"shape (2, 3)"},{"kind":"text","x":0,"y":129,"look":"dim","text":"2 rows, 3 columns"}]},{"line":null,"w":175,"h":172,"shapes":[{"kind":"cell","x":0,"y":0,"w":34,"h":34,"text":"1"},{"kind":"cell","x":34,"y":0,"w":34,"h":34,"text":"2"},{"kind":"cell","x":0,"y":34,"w":34,"h":34,"text":"3"},{"kind":"cell","x":34,"y":34,"w":34,"h":34,"text":"4"},{"kind":"cell","x":0,"y":68,"w":34,"h":34,"text":"5"},{"kind":"cell","x":34,"y":68,"w":34,"h":34,"text":"6"},{"kind":"text","x":0,"y":130,"text":"shape (3, 2)"},{"kind":"text","x":0,"y":163,"look":"dim","text":"table.reshape(3, 2)"}]},{"line":null,"w":208,"h":104,"shapes":[{"kind":"cell","x":0,"y":0,"w":34,"h":34,"text":"1"},{"kind":"cell","x":34,"y":0,"w":34,"h":34,"text":"2"},{"kind":"cell","x":68,"y":0,"w":34,"h":34,"text":"3"},{"kind":"cell","x":102,"y":0,"w":34,"h":34,"text":"4"},{"kind":"cell","x":136,"y":0,"w":34,"h":34,"text":"5"},{"kind":"cell","x":170,"y":0,"w":34,"h":34,"text":"6"},{"kind":"text","x":0,"y":62,"text":"shape (6,)"},{"kind":"text","x":0,"y":95,"look":"dim","text":"table.ravel()"}]}],"captions":["One dimension: a row of numbers. The shape has one number in it, and a comma.","Two dimensions: first the rows, and then the columns.","\u003ccode class=\"short\">reshape\u003c/code> puts the same six numbers in another form. The number of cells has to stay the same.","\u003ccode class=\"short\">ravel\u003c/code> puts everything in one row again."]}</script></figure>
+<h2 id="examples">Examples</h2>
+<h3 id="calculate-with-everything-at-once">Calculate with everything at once</h3>
+<figure class="code" id="code-1" data-typed=""><figcaption>No loop in sight</figcaption><div class="editor"><div class="layers"><pre aria-hidden="true"><code>import numpy as np
+
+prices = np.array([2.5, 18, 12, 3.2])
+amounts = np.array([4, 1, 2, 10])
+
+totals = prices * amounts
+print(totals)
+print(&quot;Together:&quot;, totals.sum())
+print(&quot;Average price:&quot;, prices.mean())
+print(&quot;Rounded up:&quot;, np.ceil(prices))
+</code></pre><textarea rows="10" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code: No loop in sight" aria-describedby="editor-help">
+import numpy as np
+
+prices = np.array([2.5, 18, 12, 3.2])
+amounts = np.array([4, 1, 2, 10])
+
+totals = prices * amounts
+print(totals)
+print(&quot;Together:&quot;, totals.sum())
+print(&quot;Average price:&quot;, prices.mean())
+print(&quot;Rounded up:&quot;, np.ceil(prices))</textarea></div></div><div class="actions"><button type="button" class="run">Run</button><button type="button" class="plain reset" hidden>Undo my changes</button><span class="state" role="status"></span></div><div class="paper"><p>Output</p><pre tabindex="0" aria-label="Output">[10. 18. 24. 32.]
+Together: 84.0
+Average price: 8.925
+Rounded up: [ 3. 18. 12.  4.]</pre></div></figure>
+<p>Two arrays of the same length are multiplied pair by pair: the first with the first, and so on.</p>
+<h3 id="how-much-faster">How much faster?</h3>
+<figure class="code" id="code-2" data-typed=""><figcaption>Against a loop</figcaption><div class="editor"><div class="layers"><pre aria-hidden="true"><code>import timeit
+import numpy as np
+
+numbers = list(range(100_000))
+array = np.arange(100_000, dtype=float)
+
+loop = min(timeit.repeat(lambda: [n * 1.05 for n in numbers], number=5, repeat=3))
+fast = min(timeit.repeat(lambda: array * 1.05, number=5, repeat=3))
+print(&quot;At least 5 times as fast:&quot;, loop &gt; 5 * fast)
+</code></pre><textarea rows="9" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code: Against a loop" aria-describedby="editor-help">
+import timeit
+import numpy as np
+
+numbers = list(range(100_000))
+array = np.arange(100_000, dtype=float)
+
+loop = min(timeit.repeat(lambda: [n * 1.05 for n in numbers], number=5, repeat=3))
+fast = min(timeit.repeat(lambda: array * 1.05, number=5, repeat=3))
+print(&quot;At least 5 times as fast:&quot;, loop &gt; 5 * fast)</textarea></div></div><div class="actions"><button type="button" class="run">Run</button><button type="button" class="plain reset" hidden>Undo my changes</button><span class="state" role="status"></span></div><div class="paper"><p>Output</p><pre tabindex="0" aria-label="Output">At least 5 times as fast: True</pre></div></figure>
+<p>On a normal computer it’s more like 50 times. This is called <strong>vectorising</strong>: you say what should happen to the whole array, and NumPy does the loop.</p>
+<h3 id="one-type-for-everything">One type for everything</h3>
+<figure class="code" id="code-3" data-typed=""><figcaption>Watch the type</figcaption><div class="editor"><div class="layers"><pre aria-hidden="true"><code>import numpy as np
+
+print(np.array([1, 2, 3.5]))
+print(np.array([1, &quot;two&quot;, 3]))
+
+whole = np.array([1, 2, 3])
+whole[0] = 9.99
+print(whole)
+
+print(whole.astype(float) / 2)
+</code></pre><textarea rows="10" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code: Watch the type" aria-describedby="editor-help">
+import numpy as np
+
+print(np.array([1, 2, 3.5]))
+print(np.array([1, &quot;two&quot;, 3]))
+
+whole = np.array([1, 2, 3])
+whole[0] = 9.99
+print(whole)
+
+print(whole.astype(float) / 2)</textarea></div></div><div class="actions"><button type="button" class="run">Run</button><button type="button" class="plain reset" hidden>Undo my changes</button><span class="state" role="status"></span></div><div class="paper"><p>Output</p><pre tabindex="0" aria-label="Output">[1.  2.  3.5]
+[&#x27;1&#x27; &#x27;two&#x27; &#x27;3&#x27;]
+[9 2 3]
+[4.5 1.  1.5]</pre></div></figure>
+<p>One <code class="short">3.5</code> makes everything a float. One text makes everything text. And if an array holds whole numbers, 9.99 is cut off without a warning. <code class="short">astype</code> makes a new array with another type.</p>
+<h3 id="a-realistic-one-a-week-of-temperatures">A realistic one: a week of temperatures</h3>
+<figure class="code" id="code-4" data-typed=""><figcaption>A table with rows and columns</figcaption><div class="editor"><div class="layers"><pre aria-hidden="true"><code>import numpy as np
+
+# rows: morning, afternoon, evening. columns: Monday to Sunday
+celsius = np.array([
+    [12, 13, 11, 9, 10, 14, 15],
+    [19, 21, 18, 14, 16, 22, 24],
+    [15, 16, 14, 11, 12, 17, 19],
+])
+
+print(&quot;shape:&quot;, celsius.shape)
+print(&quot;average per day:&quot;, celsius.mean(axis=0).round(1))
+print(&quot;average per part of the day:&quot;, celsius.mean(axis=1).round(1))
+print(&quot;warmest:&quot;, celsius.max(), &quot;- largest difference on one day:&quot;, (celsius.max(axis=0) - celsius.min(axis=0)).max())
+print(&quot;in Fahrenheit, on Monday:&quot;, (celsius * 9 / 5 + 32)[:, 0])
+</code></pre><textarea rows="14" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code: A table with rows and columns" aria-describedby="editor-help">
+import numpy as np
+
+# rows: morning, afternoon, evening. columns: Monday to Sunday
+celsius = np.array([
+    [12, 13, 11, 9, 10, 14, 15],
+    [19, 21, 18, 14, 16, 22, 24],
+    [15, 16, 14, 11, 12, 17, 19],
+])
+
+print(&quot;shape:&quot;, celsius.shape)
+print(&quot;average per day:&quot;, celsius.mean(axis=0).round(1))
+print(&quot;average per part of the day:&quot;, celsius.mean(axis=1).round(1))
+print(&quot;warmest:&quot;, celsius.max(), &quot;- largest difference on one day:&quot;, (celsius.max(axis=0) - celsius.min(axis=0)).max())
+print(&quot;in Fahrenheit, on Monday:&quot;, (celsius * 9 / 5 + 32)[:, 0])</textarea></div></div><div class="actions"><button type="button" class="run">Run</button><button type="button" class="plain reset" hidden>Undo my changes</button><span class="state" role="status"></span></div><div class="paper"><p>Output</p><pre tabindex="0" aria-label="Output">shape: (3, 7)
+average per day: [15.3 16.7 14.3 11.3 12.7 17.7 19.3]
+average per part of the day: [12.  19.1 14.9]
+warmest: 24 - largest difference on one day: 9
+in Fahrenheit, on Monday: [53.6 66.2 59. ]</pre></div></figure>
+<p><code class="short">axis=0</code> goes down through the rows, so you get one number for each column. <code class="short">axis=1</code> goes across the columns, so you get one for each row. A way to remember it: the axis you name is the one that disappears.</p>
+<p class="try"><strong>Try this:</strong> on which day was the afternoon warmest? <code class="short">celsius[1].argmax()</code> gives the position.</p>
+<h2 id="common-mistakes">Common mistakes</h2>
+<h3 id="a-list-isn-t-an-array">A list isn’t an array</h3>
+<figure class="code" id="code-5" data-typed=""><figcaption>Twice as long, not twice as much<span class="mark wrong">Has a bug</span></figcaption><div class="editor"><div class="layers"><pre aria-hidden="true"><code>prices = [2.5, 18, 12]
+print(prices * 2)
+</code></pre><textarea rows="2" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code: Twice as long, not twice as much" aria-describedby="editor-help">
+prices = [2.5, 18, 12]
+print(prices * 2)</textarea></div></div><div class="actions"><button type="button" class="run">Run</button><button type="button" class="plain reset" hidden>Undo my changes</button><span class="state" role="status"></span></div><div class="paper"><p>Output</p><pre tabindex="0" aria-label="Output">[2.5, 18, 12, 2.5, 18, 12]</pre></div></figure>
+<p>For a list, <code class="short">* 2</code> repeats it. Make an array of it first: <code class="short">np.array(prices) * 2</code>.</p>
+<h3 id="rows-of-different-lengths">Rows of different lengths</h3>
+<figure class="code" id="code-6" data-typed=""><figcaption>Not a rectangle<span class="mark wrong">Has a bug</span></figcaption><div class="editor"><div class="layers"><pre aria-hidden="true"><code>import numpy as np
+
+print(np.array([[1, 2, 3], [4, 5]]))
+</code></pre><textarea rows="3" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code: Not a rectangle" aria-describedby="editor-help">
+import numpy as np
+
+print(np.array([[1, 2, 3], [4, 5]]))</textarea></div></div><div class="actions"><button type="button" class="run">Run</button><button type="button" class="plain reset" hidden>Undo my changes</button><span class="state" role="status"></span></div><div class="paper"><p>Output</p><pre tabindex="0" aria-label="Output"><span class="error">Traceback (most recent call last):
+  File &quot;main.py&quot;, line 3, in &lt;module&gt;
+    print(np.array([[1, 2, 3], [4, 5]]))
+          ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+ValueError: setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (2,) + inhomogeneous part.</span></pre></div></figure>
+<p>An array is always a full rectangle.</p>
+<h3 id="a-loop-over-an-array">A loop over an array</h3>
+<figure class="code" id="code-7" data-typed=""><figcaption>Slow and long<span class="mark wrong">Has a bug</span></figcaption><div class="editor"><div class="layers"><pre aria-hidden="true"><code>import numpy as np
+
+numbers = np.array([1.0, 2.0, 3.0])
+result = np.zeros(3)
+for i in range(len(numbers)):
+    result[i] = numbers[i] ** 2 + 1
+print(result)
+</code></pre><textarea rows="7" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code: Slow and long" aria-describedby="editor-help">
+import numpy as np
+
+numbers = np.array([1.0, 2.0, 3.0])
+result = np.zeros(3)
+for i in range(len(numbers)):
+    result[i] = numbers[i] ** 2 + 1
+print(result)</textarea></div></div><div class="actions"><button type="button" class="run">Run</button><button type="button" class="plain reset" hidden>Undo my changes</button><span class="state" role="status"></span></div><div class="paper"><p>Output</p><pre tabindex="0" aria-label="Output">[ 2.  5. 10.]</pre></div></figure>
+<p>It works, but you lose everything that makes NumPy fast. Write <code class="short">numbers ** 2 + 1</code>.</p>
+<h3 id="numbers-that-don-t-fit">Numbers that don’t fit</h3>
+<p>Whole numbers in an array have a limit. Usually that’s 64 bits, up to about 9 × 10¹⁸. But with <code class="short">dtype=&quot;int8&quot;</code>, it’s 127, and <code class="short">127 + 1</code> becomes <code class="short">-128</code>. (In the browser, whole numbers have 32 bits, so there the limit is about 2 thousand million.) When in doubt, use floats.</p>
+<h2 id="exercises">Exercises</h2>
+<section class="exercise" id="exercise-fahrenheit-array" data-key="fahrenheit-array"><h3>Exercise 1: All at once<span class="solved" hidden>Solved</span></h3><p>Write <code class="short">to_celsius(fahrenheit)</code>. It gets a list or an array of temperatures, and returns an array in Celsius: subtract 32, and multiply by 5/9. Round to 1 decimal. Don’t use a loop.</p><figure class="code" data-typed=""><div class="editor"><div class="layers"><pre aria-hidden="true"><code>import numpy as np
+
+def to_celsius(fahrenheit):
+    return fahrenheit
+
+print(to_celsius([32, 212, 70]))
+</code></pre><textarea rows="6" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Your code: All at once" aria-describedby="editor-help">
+import numpy as np
+
+def to_celsius(fahrenheit):
+    return fahrenheit
+
+print(to_celsius([32, 212, 70]))</textarea></div></div><div class="actions"><button type="button" class="check">Check my answer</button><button type="button" class="second run">Run</button><button type="button" class="plain reset" hidden>Start again</button><span class="state" role="status"></span></div><div class="paper" hidden><p>Output</p><pre tabindex="0" aria-label="Output"></pre></div><ul class="results" aria-live="polite" hidden></ul></figure><div class="help"><button type="button" class="plain hint">Show a hint</button><ol class="hints"><li hidden>First make an array of it, because it may be a list: <code class="short">np.array(fahrenheit)</code>.</li><li hidden><code class="short">.round(1)</code> works for the whole array.</li></ol><details><summary>Show the solution</summary><pre class="show"><code>import numpy as np
+
+def to_celsius(fahrenheit):
+    return ((np.array(fahrenheit) - 32) * 5 / 9).round(1)
+
+print(to_celsius([32, 212, 70]))</code></pre></details></div><script type="application/json" class="tests">"# A list of three\n_got = to_celsius([32, 212, 70])\nassert isinstance(_got, np.ndarray), \"Return an array.\"\nassert _got.tolist() == [0, 100, 21.1], f\"I got {_got}.\"\n# A table works too\nassert to_celsius(np.array([[32, 50], [212, 14]])).tolist() == [[0, 10], [100, -10]], \"With a table as input, a table should come out.\"\n# No loop\nassert \"for \" not in _source, \"Calculate with the whole array at once.\""</script></section>
+<section class="exercise" id="exercise-grade-table" data-key="grade-table"><h3>Exercise 2: Points per student<span class="solved" hidden>Solved</span></h3><p>In <code class="short">points</code>, each row is a student, and each column a test. Write <code class="short">report(points)</code>. It returns two arrays: the total for each student, and the average for each test.</p><figure class="code" data-typed=""><div class="editor"><div class="layers"><pre aria-hidden="true"><code>import numpy as np
+
+def report(points):
+    return points.sum(), points.mean()
+
+points = np.array([[8, 6, 7], [5, 9, 10]])
+print(report(points))
+</code></pre><textarea rows="7" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Your code: Points per student" aria-describedby="editor-help">
+import numpy as np
+
+def report(points):
+    return points.sum(), points.mean()
+
+points = np.array([[8, 6, 7], [5, 9, 10]])
+print(report(points))</textarea></div></div><div class="actions"><button type="button" class="check">Check my answer</button><button type="button" class="second run">Run</button><button type="button" class="plain reset" hidden>Start again</button><span class="state" role="status"></span></div><div class="paper" hidden><p>Output</p><pre tabindex="0" aria-label="Output"></pre></div><ul class="results" aria-live="polite" hidden></ul></figure><div class="help"><button type="button" class="plain hint">Show a hint</button><ol class="hints"><li hidden>One total per row: add up across the columns, so <code class="short">axis=1</code>.</li><li hidden>One average per column: <code class="short">axis=0</code>.</li></ol><details><summary>Show the solution</summary><pre class="show"><code>import numpy as np
+
+def report(points):
+    return points.sum(axis=1), points.mean(axis=0)
+
+points = np.array([[8, 6, 7], [5, 9, 10]])
+print(report(points))</code></pre></details></div><script type="application/json" class="tests">"_totals, _averages = report(np.array([[8, 6, 7], [5, 9, 10]]))\n# Two students\nassert np.array_equal(_totals, [21, 24]), f\"The totals are {_totals}.\"\n# Three tests\nassert np.allclose(_averages, [6.5, 7.5, 8.5]), f\"The averages are {_averages}.\"\n# Another size\n_t, _a = report(np.ones((4, 2)))\nassert _t.shape == (4,) and _a.shape == (2,), f\"For 4 students and 2 tests I got the shapes {_t.shape} and {_a.shape}.\""</script></section>
+<section class="exercise" id="exercise-compound" data-key="compound"><h3>Exercise 3: Money that grows<span class="solved" hidden>Solved</span></h3><p>You put 100 in the bank, with 3 percent interest a year. Write <code>growth(start, rate, years)</code>, which returns an array with the amount after 0, 1, 2 ... up to and including <code class="short">years</code> years, rounded to 2 decimals. Use <code class="short">np.arange</code> and no loop.</p><figure class="code" data-typed=""><div class="editor"><div class="layers"><pre aria-hidden="true"><code>import numpy as np
+
+def growth(start, rate, years):
+    return np.zeros(years)
+
+print(growth(100, 0.03, 3))
+</code></pre><textarea rows="6" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Your code: Money that grows" aria-describedby="editor-help">
+import numpy as np
+
+def growth(start, rate, years):
+    return np.zeros(years)
+
+print(growth(100, 0.03, 3))</textarea></div></div><div class="actions"><button type="button" class="check">Check my answer</button><button type="button" class="second run">Run</button><button type="button" class="plain reset" hidden>Start again</button><span class="state" role="status"></span></div><div class="paper" hidden><p>Output</p><pre tabindex="0" aria-label="Output"></pre></div><ul class="results" aria-live="polite" hidden></ul></figure><div class="help"><button type="button" class="plain hint">Show a hint</button><ol class="hints"><li hidden>After <code class="short">n</code> years, you have <code>start * (1 + rate) ** n</code>.</li><li hidden><code class="short">n</code> can be a whole array: <code class="short">np.arange(years + 1)</code>.</li></ol><details><summary>Show the solution</summary><pre class="show"><code>import numpy as np
+
+def growth(start, rate, years):
+    return (start * (1 + rate) ** np.arange(years + 1)).round(2)
+
+print(growth(100, 0.03, 3))</code></pre></details></div><script type="application/json" class="tests">"# Three years\nassert np.allclose(growth(100, 0.03, 3), [100, 103, 106.09, 109.27]), f\"I got {growth(100, 0.03, 3)}.\"\n# Year 0 is in it\nassert len(growth(50, 0.1, 10)) == 11 and growth(50, 0.1, 10)[0] == 50, \"It should begin with the amount at the start.\"\n# No loop\nassert \"for \" not in _source and \"while \" not in _source, \"Calculate all the years at once.\""</script></section>
+<h2 id="quiz">Quiz</h2>
+<div class="quiz"><ol><li class="question"><p>What does this print?</p><pre class="show"><code>import numpy as np
+print(np.array([1, 2, 3]) * 2)</code></pre><ul class="answers"><li><button type="button" class="answer"><code class="short">[1, 2, 3, 1, 2, 3]</code></button><p class="why" hidden>That’s what a list does.</p></li><li><button type="button" class="answer" data-right><code class="short">[2 4 6]</code></button><p class="why" hidden>Each number is multiplied. An array is printed without commas.</p></li><li><button type="button" class="answer"><code class="short">6</code></button><p class="why" hidden>You’d get one number with <code class="short">sum</code>.</p></li></ul></li><li class="question"><p>An array has the shape <code class="short">(4, 3)</code>. What do you get from <code class="short">.sum(axis=0)</code>?</p><ul class="answers"><li><button type="button" class="answer">4 numbers, one for each row</button><p class="why" hidden>That’s <code class="short">axis=1</code>.</p></li><li><button type="button" class="answer" data-right>3 numbers, one for each column</button><p class="why" hidden>Axis 0, the rows, disappears.</p></li><li><button type="button" class="answer">1 number</button><p class="why" hidden>That’s <code class="short">sum()</code> without an axis.</p></li></ul></li><li class="question"><p>Why is an array faster than a list?</p><ul class="answers"><li><button type="button" class="answer">It has fewer numbers in it</button><p class="why" hidden>It has just as many.</p></li><li><button type="button" class="answer" data-right>All numbers have the same type and sit next to each other, so C code can run over them</button><p class="why" hidden>Python doesn’t have to look at each one.</p></li><li><button type="button" class="answer">It uses several computers</button><p class="why" hidden>It doesn’t.</p></li></ul></li></ol><p class="score" role="status"></p></div>
+<h2 id="related">Related pages</h2><ul class="entry">
+<li><a href="../lessons/lists.html">Lists</a><span>Keep many values in one place, in order, and read or change any of them.</span></li>
+<li><a href="../lessons/how-python-runs-your-code.html">How Python runs your code</a><span>From text to bytecode, and how Python knows when an object can go.</span></li>
+<li><a href="../lessons/measuring-and-improving-speed.html">Measuring and improving speed</a><span>Find out where the time goes before you change anything.</span></li>
+<li><a href="../lessons/selecting-from-arrays.html">Selecting from arrays</a><span>Pick rows, columns, or everything that fits a condition.</span></li>
+<li><a href="../lessons/array-maths-and-broadcasting.html">Array maths and broadcasting</a><span>Calculate with whole tables, also when their shapes are different.</span></li>
+</ul>
+<h2 id="sources">Sources</h2><p>The explanations, examples and exercises here were written for this site. These are the books and pages they draw on, and all are free to read online.</p><ul>
+<li><a href="https://numpy.org/doc/stable/user/absolute_beginners.html">NumPy user guide</a> by NumPy developers: NumPy: the absolute basics for beginners</li>
+<li><a href="https://wesmckinney.com/book/numpy-basics.html">Python for Data Analysis, 3rd edition</a> by Wes McKinney: chapter 4, NumPy Basics</li>
+</ul>
+<div class="ending"><p id="finished" role="status"></p><button type="button" id="finish">Mark this lesson as finished</button>
+<nav class="pager" aria-label="Lessons"><a href="../lessons/dynamic-programming.html">Previous: Dynamic programming</a><a href="../lessons/selecting-from-arrays.html">Next: Selecting from arrays</a></nav></div>
+</main>
+</div>
+<p id="editor-help" hidden>Press Control and Enter to run. To leave the code box, press Escape and then Tab.</p>
+<dialog id="search" aria-label="Search">
+<form><label for="search-field">Search the site<input id="search-field" type="search" autocomplete="off"></label><button type="button" class="plain" id="search-close">Close</button></form>
+<p id="search-note" role="status"></p><ul id="search-results"></ul>
+</dialog>
+</body>
+</html>

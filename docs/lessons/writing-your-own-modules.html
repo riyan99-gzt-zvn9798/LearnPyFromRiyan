@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Writing your own modules | LearnFromRiyan</title>
+<meta name="description" content="Split a program over several files, and use your functions in more than one program.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%230b6238'/%3E%3Cpath d='M9 8h14M9 16h14M9 24h9' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fontsource/marcellus@5.3.1/files/marcellus-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>@view-transition { navigation: auto; }</style>
+<script>(function (page) {
+  function saved(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+  function prefers(what) { return matchMedia("(prefers-" + what + ")").matches; }
+  var themes = { emerald: "dark", gold: "dark", frost: "light" }, look = saved("pylearner-theme");
+  look = { dark: "emerald", light: "frost" }[look] || look;
+  if (!themes.hasOwnProperty(look)) look = prefers("color-scheme: dark") ? "emerald" : "frost";
+  page.look = look; page.theme = themes[look];
+  if (saved("pylearner-menu") === "closed") page.menu = "closed";
+  try {
+    var seen = +localStorage.getItem("pylearner-seen");
+    localStorage.setItem("pylearner-seen", Date.now());
+    if (Date.now() - seen > 1800000 && !prefers("reduced-motion: reduce")) page.splash = "on";
+  } catch (e) { /* without a memory it would play on every page */ }
+})(document.documentElement.dataset);</script>
+<link rel="stylesheet" href="../style.css">
+<script src="../app.js" defer></script><script src="../python.js" defer></script><script src="../code.js" defer></script><script src="../motion.js" defer></script>
+</head>
+<body data-root="../" data-kind="lesson" data-key="4.8" data-url="lessons/writing-your-own-modules.html" data-exercises="3" data-questions="3" data-word="lesson">
+<a class="skip" href="#main">Skip to the page</a>
+<div class="splash" aria-hidden="true"><div class="half"><b><span>LearnFromRiyan</span><i style="--n:0;top:0.0%"></i><i style="--n:1;top:16.6%"></i><i style="--n:2;top:33.2%"></i></b></div><div class="half"><b><span>LearnFromRiyan</span><i style="--n:3;top:49.8%"></i><i style="--n:4;top:66.4%"></i><i style="--n:5;top:83.0%"></i></b></div></div>
+<div class="glow" aria-hidden="true"><i></i><i></i><i></i></div>
+<header class="top">
+<button type="button" id="menu" aria-expanded="false" aria-controls="side"><span class="bars" aria-hidden="true"></span><span class="word">Menu</span></button>
+<a class="brand" href="../index.html">LearnFromRiyan</a>
+<button type="button" class="open-search">Search</button>
+<div class="themes"><button type="button" id="theme" aria-expanded="false" aria-controls="theme-list">Theme</button>
+<div id="theme-list" role="group" aria-label="Theme" hidden><button type="button" data-look="emerald" aria-pressed="false"><i class="swatch" aria-hidden="true"></i>Emerald</button><button type="button" data-look="gold" aria-pressed="false"><i class="swatch" aria-hidden="true"></i>Black and gold</button><button type="button" data-look="frost" aria-pressed="false"><i class="swatch" aria-hidden="true"></i>Frosted glass</button></div></div>
+</header>
+<div class="shell">
+<nav id="side" aria-label="Course"><details class="group" data-group="module-1"><summary>1. Basics<span class="tally"></span></summary><ul><li><a href="../lessons/setting-up-and-running-python.html" data-lesson="1.1">1.1 Setting up and running Python</a></li><li><a href="../lessons/your-first-program.html" data-lesson="1.2">1.2 Your first program</a></li><li><a href="../lessons/reading-error-messages.html" data-lesson="1.3">1.3 Reading error messages</a></li><li><a href="../lessons/variables.html" data-lesson="1.4">1.4 Variables</a></li><li><a href="../lessons/numbers-and-arithmetic.html" data-lesson="1.5">1.5 Numbers and arithmetic</a></li><li><a href="../lessons/strings.html" data-lesson="1.6">1.6 Strings</a></li><li><a href="../lessons/indexing-and-slicing.html" data-lesson="1.7">1.7 Indexing and slicing</a></li><li><a href="../lessons/string-methods.html" data-lesson="1.8">1.8 String methods</a></li><li><a href="../lessons/f-strings.html" data-lesson="1.9">1.9 Formatting with f-strings</a></li><li><a href="../lessons/input-and-converting-types.html" data-lesson="1.10">1.10 Input and converting types</a></li><li><a href="../lessons/true-false-and-comparisons.html" data-lesson="1.11">1.11 True, False and comparisons</a></li></ul></details><details class="group" data-group="module-2"><summary>2. Control flow and functions<span class="tally"></span></summary><ul><li><a href="../lessons/making-decisions-with-if.html" data-lesson="2.1">2.1 Making decisions with if</a></li><li><a href="../lessons/repeating-with-while.html" data-lesson="2.2">2.2 Repeating with while</a></li><li><a href="../lessons/repeating-with-for.html" data-lesson="2.3">2.3 Repeating with for</a></li><li><a href="../lessons/controlling-loops.html" data-lesson="2.4">2.4 Controlling loops</a></li><li><a href="../lessons/choosing-with-match.html" data-lesson="2.5">2.5 Choosing with match</a></li><li><a href="../lessons/using-ready-made-code.html" data-lesson="2.6">2.6 Using ready-made code</a></li><li><a href="../lessons/writing-functions.html" data-lesson="2.7">2.7 Writing functions</a></li><li><a href="../lessons/return-values.html" data-lesson="2.8">2.8 Return values</a></li><li><a href="../lessons/default-and-keyword-arguments.html" data-lesson="2.9">2.9 Default and keyword arguments</a></li><li><a href="../lessons/scope-and-the-call-stack.html" data-lesson="2.10">2.10 Scope and the call stack</a></li><li><a href="../lessons/breaking-a-problem-into-functions.html" data-lesson="2.11">2.11 Breaking a problem into functions</a></li><li><a href="../lessons/recursion-a-first-look.html" data-lesson="2.12">2.12 Recursion, a first look</a></li></ul></details><details class="group" data-group="module-3"><summary>3. Data structures and comprehensions<span class="tally"></span></summary><ul><li><a href="../lessons/lists.html" data-lesson="3.1">3.1 Lists</a></li><li><a href="../lessons/list-methods.html" data-lesson="3.2">3.2 List methods</a></li><li><a href="../lessons/looping-over-collections.html" data-lesson="3.3">3.3 Looping over collections</a></li><li><a href="../lessons/tuples-and-unpacking.html" data-lesson="3.4">3.4 Tuples and unpacking</a></li><li><a href="../lessons/dictionaries.html" data-lesson="3.5">3.5 Dictionaries</a></li><li><a href="../lessons/references-and-copying.html" data-lesson="3.6">3.6 References and copying</a></li><li><a href="../lessons/sets.html" data-lesson="3.7">3.7 Sets</a></li><li><a href="../lessons/nested-data.html" data-lesson="3.8">3.8 Nested data</a></li><li><a href="../lessons/comprehensions.html" data-lesson="3.9">3.9 Comprehensions</a></li><li><a href="../lessons/functions-as-values.html" data-lesson="3.10">3.10 Functions as values</a></li><li><a href="../lessons/flexible-arguments.html" data-lesson="3.11">3.11 Flexible arguments</a></li><li><a href="../lessons/matching-the-shape-of-data.html" data-lesson="3.12">3.12 Matching the shape of data</a></li></ul></details><details class="group" data-group="module-4" open><summary>4. Files, errors, modules and packages<span class="tally"></span></summary><ul><li><a href="../lessons/handling-exceptions.html" data-lesson="4.1">4.1 Handling exceptions</a></li><li><a href="../lessons/raising-exceptions.html" data-lesson="4.2">4.2 Raising exceptions</a></li><li><a href="../lessons/reading-and-writing-text-files.html" data-lesson="4.3">4.3 Reading and writing text files</a></li><li><a href="../lessons/paths-and-folders.html" data-lesson="4.4">4.4 Paths and folders</a></li><li><a href="../lessons/text-unicode-and-bytes.html" data-lesson="4.5">4.5 Text, Unicode and bytes</a></li><li><a href="../lessons/csv-files.html" data-lesson="4.6">4.6 CSV files</a></li><li><a href="../lessons/json-data.html" data-lesson="4.7">4.7 JSON data</a></li><li><a href="../lessons/writing-your-own-modules.html" data-lesson="4.8" aria-current=page>4.8 Writing your own modules</a><ul><li><a href="#what-it-is-and-when-to-use-it">What it is and when to use it</a></li><li><a href="#the-syntax">The syntax</a></li><li><a href="#examples">Examples</a></li><li><a href="#common-mistakes">Common mistakes</a></li><li><a href="#exercises">Exercises</a></li><li><a href="#quiz">Quiz</a></li></ul></li><li><a href="../lessons/packages.html" data-lesson="4.9">4.9 Packages</a></li><li><a href="../lessons/virtual-environments.html" data-lesson="4.10">4.10 Virtual environments and installing packages</a></li><li><a href="../lessons/laying-out-a-project.html" data-lesson="4.11">4.11 Laying out a project</a></li><li><a href="../lessons/command-line-programs.html" data-lesson="4.12">4.12 Command-line programs</a></li></ul></details><details class="group" data-group="module-5"><summary>5. Object-oriented Python<span class="tally"></span></summary><ul><li><a href="../lessons/classes-and-objects.html" data-lesson="5.1">5.1 Classes and objects</a></li><li><a href="../lessons/methods-and-attributes.html" data-lesson="5.2">5.2 Methods and attributes</a></li><li><a href="../lessons/printing-and-comparing-objects.html" data-lesson="5.3">5.3 Printing and comparing objects</a></li><li><a href="../lessons/properties.html" data-lesson="5.4">5.4 Properties</a></li><li><a href="../lessons/class-methods-and-static-methods.html" data-lesson="5.5">5.5 Class methods and static methods</a></li><li><a href="../lessons/inheritance.html" data-lesson="5.6">5.6 Inheritance</a></li><li><a href="../lessons/composition.html" data-lesson="5.7">5.7 Composition</a></li><li><a href="../lessons/making-objects-feel-built-in.html" data-lesson="5.8">5.8 Making objects feel built in</a></li><li><a href="../lessons/type-hints-the-basics.html" data-lesson="5.9">5.9 Type hints, the basics</a></li><li><a href="../lessons/data-classes.html" data-lesson="5.10">5.10 Data classes</a></li><li><a href="../lessons/enumerations.html" data-lesson="5.11">5.11 Enumerations</a></li><li><a href="../lessons/your-own-exceptions.html" data-lesson="5.12">5.12 Your own exceptions</a></li><li><a href="../lessons/interfaces.html" data-lesson="5.13">5.13 Interfaces</a></li></ul></details><details class="group" data-group="module-6"><summary>6. Advanced Python<span class="tally"></span></summary><ul><li><a href="../lessons/iterators.html" data-lesson="6.1">6.1 Iterators</a></li><li><a href="../lessons/generators.html" data-lesson="6.2">6.2 Generators</a></li><li><a href="../lessons/generator-expressions-and-itertools.html" data-lesson="6.3">6.3 Generator expressions and itertools</a></li><li><a href="../lessons/closures.html" data-lesson="6.4">6.4 Closures</a></li><li><a href="../lessons/decorators.html" data-lesson="6.5">6.5 Decorators</a></li><li><a href="../lessons/decorators-with-arguments-and-functools.html" data-lesson="6.6">6.6 Decorators with arguments, and functools</a></li><li><a href="../lessons/context-managers.html" data-lesson="6.7">6.7 Context managers</a></li><li><a href="../lessons/type-hints-in-depth.html" data-lesson="6.8">6.8 Type hints in depth</a></li><li><a href="../lessons/attribute-lookup-and-descriptors.html" data-lesson="6.9">6.9 Attribute lookup and descriptors</a></li><li><a href="../lessons/metaclasses-and-class-creation.html" data-lesson="6.10">6.10 Metaclasses and how classes are made</a></li><li><a href="../lessons/how-python-runs-your-code.html" data-lesson="6.11">6.11 How Python runs your code</a></li><li><a href="../lessons/concurrency-choosing-a-tool.html" data-lesson="6.12">6.12 Doing several things at once: choosing a tool</a></li><li><a href="../lessons/threads-and-processes.html" data-lesson="6.13">6.13 Threads and processes</a></li><li><a href="../lessons/async-programming.html" data-lesson="6.14">6.14 Async programming</a></li></ul></details><details class="group" data-group="module-7"><summary>7. Standard library, testing and clean code<span class="tally"></span></summary><ul><li><a href="../lessons/regular-expressions.html" data-lesson="7.1">7.1 Regular expressions</a></li><li><a href="../lessons/dates-and-times.html" data-lesson="7.2">7.2 Dates and times</a></li><li><a href="../lessons/the-collections-module.html" data-lesson="7.3">7.3 The collections module</a></li><li><a href="../lessons/numbers-done-right.html" data-lesson="7.4">7.4 Numbers done right</a></li><li><a href="../lessons/databases-with-sqlite.html" data-lesson="7.5">7.5 Databases with SQLite</a></li><li><a href="../lessons/getting-data-from-the-web.html" data-lesson="7.6">7.6 Getting data from the web</a></li><li><a href="../lessons/logging.html" data-lesson="7.7">7.7 Logging</a></li><li><a href="../lessons/debugging.html" data-lesson="7.8">7.8 Debugging</a></li><li><a href="../lessons/testing-with-pytest.html" data-lesson="7.9">7.9 Testing with pytest</a></li><li><a href="../lessons/better-tests.html" data-lesson="7.10">7.10 Better tests</a></li><li><a href="../lessons/measuring-and-improving-speed.html" data-lesson="7.11">7.11 Measuring and improving speed</a></li><li><a href="../lessons/clean-code.html" data-lesson="7.12">7.12 Clean code</a></li><li><a href="../lessons/designing-larger-programs.html" data-lesson="7.13">7.13 Designing larger programs</a></li><li><a href="../lessons/version-control-with-git.html" data-lesson="7.14">7.14 Version control with Git</a></li></ul></details><details class="group" data-group="module-8"><summary>8. Algorithms and data structures<span class="tally"></span></summary><ul><li><a href="../lessons/big-o.html" data-lesson="8.1">8.1 Big O</a></li><li><a href="../lessons/searching.html" data-lesson="8.2">8.2 Searching</a></li><li><a href="../lessons/simple-sorts.html" data-lesson="8.3">8.3 Simple sorts</a></li><li><a href="../lessons/fast-sorts.html" data-lesson="8.4">8.4 Fast sorts</a></li><li><a href="../lessons/stacks-and-queues.html" data-lesson="8.5">8.5 Stacks and queues</a></li><li><a href="../lessons/linked-lists.html" data-lesson="8.6">8.6 Linked lists</a></li><li><a href="../lessons/hash-tables.html" data-lesson="8.7">8.7 Hash tables</a></li><li><a href="../lessons/recursion-in-depth.html" data-lesson="8.8">8.8 Recursion in depth and backtracking</a></li><li><a href="../lessons/trees.html" data-lesson="8.9">8.9 Trees</a></li><li><a href="../lessons/heaps-and-priority-queues.html" data-lesson="8.10">8.10 Heaps and priority queues</a></li><li><a href="../lessons/graphs.html" data-lesson="8.11">8.11 Graphs</a></li><li><a href="../lessons/shortest-paths.html" data-lesson="8.12">8.12 Shortest paths</a></li><li><a href="../lessons/dynamic-programming.html" data-lesson="8.13">8.13 Dynamic programming</a></li></ul></details><details class="group" data-group="module-9"><summary>9. Data, charts, machine learning and language<span class="tally"></span></summary><ul><li><a href="../lessons/numpy-arrays.html" data-lesson="9.1">9.1 NumPy arrays</a></li><li><a href="../lessons/selecting-from-arrays.html" data-lesson="9.2">9.2 Selecting from arrays</a></li><li><a href="../lessons/array-maths-and-broadcasting.html" data-lesson="9.3">9.3 Array maths and broadcasting</a></li><li><a href="../lessons/series-and-dataframes.html" data-lesson="9.4">9.4 Series and DataFrames</a></li><li><a href="../lessons/loading-and-selecting-data.html" data-lesson="9.5">9.5 Loading and selecting data</a></li><li><a href="../lessons/cleaning-data.html" data-lesson="9.6">9.6 Cleaning data</a></li><li><a href="../lessons/grouping-and-summarising.html" data-lesson="9.7">9.7 Grouping and summarising</a></li><li><a href="../lessons/joining-and-reshaping.html" data-lesson="9.8">9.8 Joining and reshaping</a></li><li><a href="../lessons/dates-in-pandas.html" data-lesson="9.9">9.9 Dates in pandas</a></li><li><a href="../lessons/charts-with-matplotlib.html" data-lesson="9.10">9.10 Charts with Matplotlib</a></li><li><a href="../lessons/charts-that-explain.html" data-lesson="9.11">9.11 Charts that explain</a></li><li><a href="../lessons/statistics-for-data-work.html" data-lesson="9.12">9.12 Statistics for data work</a></li><li><a href="../lessons/machine-learning-predicting-numbers.html" data-lesson="9.13">9.13 Machine learning: predicting numbers</a></li><li><a href="../lessons/machine-learning-predicting-categories.html" data-lesson="9.14">9.14 Machine learning: predicting categories</a></li><li><a href="../lessons/machine-learning-a-full-workflow.html" data-lesson="9.15">9.15 Machine learning: a full workflow</a></li><li><a href="../lessons/working-with-language.html" data-lesson="9.16">9.16 Working with language</a></li></ul></details><details class="group" data-group="module-10"><summary>10. Web development<span class="tally"></span></summary><ul><li><a href="../lessons/how-the-web-works.html" data-lesson="10.1">10.1 How the web works</a></li><li><a href="../lessons/flask-your-first-app.html" data-lesson="10.2">10.2 Flask: your first app</a></li><li><a href="../lessons/flask-templates-and-forms.html" data-lesson="10.3">10.3 Flask: templates and forms</a></li><li><a href="../lessons/flask-storing-data.html" data-lesson="10.4">10.4 Flask: storing data</a></li><li><a href="../lessons/flask-users-and-security.html" data-lesson="10.5">10.5 Flask: users and security</a></li><li><a href="../lessons/flask-structure-and-tests.html" data-lesson="10.6">10.6 Flask: structure and tests</a></li><li><a href="../lessons/fastapi-your-first-api.html" data-lesson="10.7">10.7 FastAPI: your first API</a></li><li><a href="../lessons/fastapi-validating-data.html" data-lesson="10.8">10.8 FastAPI: validating data</a></li><li><a href="../lessons/fastapi-dependencies-and-databases.html" data-lesson="10.9">10.9 FastAPI: dependencies and databases</a></li><li><a href="../lessons/fastapi-security-and-tests.html" data-lesson="10.10">10.10 FastAPI: security and tests</a></li><li><a href="../lessons/django-your-first-project.html" data-lesson="10.11">10.11 Django: your first project</a></li><li><a href="../lessons/django-models-and-admin.html" data-lesson="10.12">10.12 Django: models and admin</a></li><li><a href="../lessons/django-templates-and-forms.html" data-lesson="10.13">10.13 Django: templates and forms</a></li><li><a href="../lessons/django-users-and-tests.html" data-lesson="10.14">10.14 Django: users and tests</a></li><li><a href="../lessons/putting-a-site-online.html" data-lesson="10.15">10.15 Putting a site online</a></li></ul></details><details class="group" data-group="module-11"><summary>11. Specialist guides<span class="tally"></span></summary><ul><li><a href="../lessons/tkinter.html" data-lesson="11.1">11.1 Desktop apps with Tkinter</a></li><li><a href="../lessons/pygame.html" data-lesson="11.2">11.2 Games with Pygame</a></li><li><a href="../lessons/kivy.html" data-lesson="11.3">11.3 Touch and mobile apps with Kivy</a></li><li><a href="../lessons/office-files-and-email.html" data-lesson="11.4">11.4 Office files and email</a></li><li><a href="../lessons/images.html" data-lesson="11.5">11.5 Working with images</a></li><li><a href="../lessons/sockets.html" data-lesson="11.6">11.6 Network programming with sockets</a></li><li><a href="../lessons/scipy-and-sympy.html" data-lesson="11.7">11.7 Science maths with SciPy and SymPy</a></li><li><a href="../lessons/simulation.html" data-lesson="11.8">11.8 Simulation and complex systems</a></li><li><a href="../lessons/sound-and-signals.html" data-lesson="11.9">11.9 Sound and signals</a></li><li><a href="../lessons/maps.html" data-lesson="11.10">11.10 Maps and geographic data</a></li><li><a href="../lessons/biology.html" data-lesson="11.11">11.11 Biology with Biopython</a></li><li><a href="../lessons/gpu-computing.html" data-lesson="11.12">11.12 GPU computing with PyOpenCL</a></li><li><a href="../lessons/pyramid-and-tornado.html" data-lesson="11.13">11.13 Other web frameworks: Pyramid and Tornado</a></li></ul></details><details class="group" data-group="module-12"><summary>12. Projects<span class="tally"></span></summary><ul><li><a href="../lessons/number-guessing-game.html" data-lesson="12.1">12.1 Number guessing game</a></li><li><a href="../lessons/tip-and-bill-splitter.html" data-lesson="12.2">12.2 Tip and bill splitter</a></li><li><a href="../lessons/hangman.html" data-lesson="12.3">12.3 Hangman</a></li><li><a href="../lessons/quiz-game.html" data-lesson="12.4">12.4 Quiz game</a></li><li><a href="../lessons/secret-messages.html" data-lesson="12.5">12.5 Secret messages</a></li><li><a href="../lessons/expense-tracker.html" data-lesson="12.6">12.6 Expense tracker</a></li><li><a href="../lessons/to-do-command-line.html" data-lesson="12.7">12.7 To-do list for the command line</a></li><li><a href="../lessons/text-adventure.html" data-lesson="12.8">12.8 Text adventure</a></li><li><a href="../lessons/contact-book.html" data-lesson="12.9">12.9 Contact book with a database</a></li><li><a href="../lessons/log-analyser.html" data-lesson="12.10">12.10 Log file analyser</a></li><li><a href="../lessons/unbeatable-tic-tac-toe.html" data-lesson="12.11">12.11 Unbeatable tic-tac-toe</a></li><li><a href="../lessons/maze-maker.html" data-lesson="12.12">12.12 Maze maker and solver</a></li><li><a href="../lessons/sales-report.html" data-lesson="12.13">12.13 Sales data report</a></li><li><a href="../lessons/spam-filter.html" data-lesson="12.14">12.14 Spam filter</a></li><li><a href="../lessons/small-language.html" data-lesson="12.15">12.15 A small programming language</a></li><li><a href="../lessons/static-site-generator.html" data-lesson="12.16">12.16 Static site generator</a></li><li><a href="../lessons/blog-with-flask.html" data-lesson="12.17">12.17 A blog with Flask</a></li><li><a href="../lessons/task-api-with-fastapi.html" data-lesson="12.18">12.18 A task API with FastAPI</a></li><li><a href="../lessons/library-with-django.html" data-lesson="12.19">12.19 Library catalogue with Django</a></li></ul></details><details class="group" data-group="how-to"><summary>How do I…<span class="tally"></span></summary><ul><li><a href="../how-to/average-per-group.html">calculate an average per group?</a></li><li><a href="../how-to/calculate-days-between-two-dates.html">calculate the days between two dates?</a></li><li><a href="../how-to/check-if-a-file-exists.html">check if a file exists?</a></li><li><a href="../how-to/check-the-type-of-a-value.html">check the type of a value?</a></li><li><a href="../how-to/copy-a-list-or-dictionary.html">copy a list or dictionary?</a></li><li><a href="../how-to/copy-move-or-delete-a-file.html">copy, move or delete a file?</a></li><li><a href="../how-to/count-the-words-in-a-text.html">count the words in a text?</a></li><li><a href="../how-to/find-the-most-common-item.html">count things and find the most common one?</a></li><li><a href="../how-to/deal-with-missing-values.html">deal with missing values in a table?</a></li><li><a href="../how-to/do-several-things-at-once.html">do several slow things at the same time?</a></li><li><a href="../how-to/download-a-file.html">download a file from the web?</a></li><li><a href="../how-to/find-all-numbers-in-a-text.html">find all the numbers in a text?</a></li><li><a href="../how-to/find-the-largest-items.html">find the largest few items?</a></li><li><a href="../how-to/find-the-position-of-an-item.html">find the position of an item?</a></li><li><a href="../how-to/find-similar-words.html">find words that are nearly the same?</a></li><li><a href="../how-to/flatten-a-nested-list.html">flatten a list of lists?</a></li><li><a href="../how-to/install-a-package.html">install a package?</a></li><li><a href="../how-to/remember-results.html">keep a function from doing the same work twice?</a></li><li><a href="../how-to/read-a-setting-from-the-environment.html">keep a password or key out of my code?</a></li><li><a href="../how-to/ask-until-the-answer-is-valid.html">keep asking until the answer is valid?</a></li><li><a href="../how-to/filter-a-list.html">keep only some items of a list?</a></li><li><a href="../how-to/line-up-text-in-columns.html">line up text in columns?</a></li><li><a href="../how-to/list-all-files-in-a-folder.html">list all the files in a folder?</a></li><li><a href="../how-to/make-a-bar-chart.html">make a bar chart?</a></li><li><a href="../how-to/make-a-random-choice.html">make a random choice?</a></li><li><a href="../how-to/make-a-safe-password.html">make a safe password or a random code?</a></li><li><a href="../how-to/zip-and-unzip-files.html">make or open a zip file?</a></li><li><a href="../how-to/print-an-object-nicely.html">make print show something useful for my object?</a></li><li><a href="../how-to/measure-how-long-something-takes.html">measure how long something takes?</a></li><li><a href="../how-to/merge-two-dictionaries.html">merge two dictionaries?</a></li><li><a href="../how-to/print-without-a-new-line.html">print without starting a new line?</a></li><li><a href="../how-to/read-a-csv-file.html">read a CSV file?</a></li><li><a href="../how-to/read-a-file.html">read a text file?</a></li><li><a href="../how-to/read-an-excel-file.html">read an Excel file?</a></li><li><a href="../how-to/read-and-write-json.html">read and write JSON?</a></li><li><a href="../how-to/remove-an-item-from-a-list.html">remove an item from a list or a dictionary?</a></li><li><a href="../how-to/remove-duplicates-from-a-list.html">remove duplicates from a list?</a></li><li><a href="../how-to/rename-many-files.html">rename many files at once?</a></li><li><a href="../how-to/repeat-something-n-times.html">repeat something a number of times?</a></li><li><a href="../how-to/replace-text-in-a-file.html">replace text in a file?</a></li><li><a href="../how-to/reverse-a-list-or-text.html">reverse a list or a text?</a></li><li><a href="../how-to/round-a-number.html">round a number?</a></li><li><a href="../how-to/run-a-python-file.html">run a Python file?</a></li><li><a href="../how-to/save-objects-to-a-file.html">save my own objects to a file?</a></li><li><a href="../how-to/send-an-email.html">send an email?</a></li><li><a href="../how-to/send-data-to-an-api.html">send data to an API?</a></li><li><a href="../how-to/share-a-folder-on-your-network.html">share a folder on my network?</a></li><li><a href="../how-to/show-the-date-and-time.html">show today&#x27;s date and the time?</a></li><li><a href="../how-to/sort-a-dictionary-by-value.html">sort a dictionary by its values?</a></li><li><a href="../how-to/sort-a-list-of-dictionaries.html">sort a list of dictionaries?</a></li><li><a href="../how-to/sort-a-list-of-objects.html">sort a list of my own objects?</a></li><li><a href="../how-to/sort-a-list.html">sort a list?</a></li><li><a href="../how-to/split-a-list-into-chunks.html">split a list into chunks?</a></li><li><a href="../how-to/split-a-text-at-several-signs.html">split a text at several different signs?</a></li><li><a href="../how-to/run-another-program.html">start another program from Python?</a></li><li><a href="../how-to/stop-a-program.html">stop a program early?</a></li><li><a href="../how-to/swap-two-variables.html">swap two variables?</a></li><li><a href="../how-to/join-a-list-into-text.html">turn a list into text?</a></li><li><a href="../how-to/turn-text-into-a-number.html">turn text into a number?</a></li><li><a href="../how-to/write-to-a-file.html">write to a file?</a></li></ul></details><details class="group" data-group="syntax"><summary>Syntax reference<span class="tally"></span></summary><ul><li><a href="../syntax/values-and-operators.html">Values and operators</a></li><li><a href="../syntax/strings.html">Strings</a></li><li><a href="../syntax/control-flow.html">Control flow</a></li><li><a href="../syntax/functions.html">Functions</a></li><li><a href="../syntax/collections.html">Lists, tuples, dictionaries and sets</a></li><li><a href="../syntax/files-and-errors.html">Files and errors</a></li><li><a href="../syntax/classes.html">Classes</a></li><li><a href="../syntax/advanced-features.html">Advanced features</a></li></ul></details><a class="single" href="../progress.html">Your progress</a></nav>
+<main id="main" class="lesson">
+<h1>Writing your own modules</h1>
+<p class="lead">Split a program over several files, and use your functions in more than one program.</p>
+<p class="facts">Lesson 4.8, in Files, errors, modules and packages.
+ You should already know functions and importing modules (lesson 1.10).
+</p>
+<h2 id="what-it-is-and-when-to-use-it">What it is and when to use it</h2>
+<p>A <strong>module</strong> is a file with Python code. That’s all. Every <code class="short">.py</code> file you’ve written is one. If it has functions in it, another program can import them, exactly as you do with <code class="short">math</code> and <code class="short">random</code>.</p>
+<p>You’d make a module of your own when:</p>
+<ul><li>a program gets so long that you’re scrolling all the time</li><li>you copied a function from one program to another. Copies start to differ. With a module, both use the same one</li><li>you want to test your functions separately</li></ul>
+<h2 id="the-syntax">The syntax</h2>
+<p>The file <code class="short">shapes.py</code> is next to <code class="short">main.py</code>, in the same folder:</p>
+<div class="syntax"><pre class="show"><code>import shapes
+from shapes import area
+import shapes as sh
+from shapes import area as rectangle_area</code></pre><dl><div><dt><code>import shapes</code></dt><dd>Runs <code class="short">shapes.py</code>, and gives you the module. No <code class="short">.py</code> at the end. Use it as <code class="short">shapes.area(2, 3)</code>.</dd></div><div><dt><code>from shapes import area</code></dt><dd>Gives you one name out of it. Use it as <code class="short">area(2, 3)</code>.</dd></div><div><dt><code>as sh</code></dt><dd>Another, shorter name for the module.</dd></div><div><dt><code>as rectangle_area</code></dt><dd>Another name for the function, if you already have an <code class="short">area</code>.</dd></div></dl></div>
+<p><code class="short">import shapes</code> is usually the best choice. In the rest of the program, you can see where <code class="short">shapes.area</code> comes from.</p>
+<p>There’s also <code class="short">from shapes import *</code>, which takes everything. Don’t use it in a program: nobody can tell which names came in, and they can replace names of your own.</p>
+<h3 id="only-when-it-s-the-main-program">Only when it’s the main program</h3>
+<div class="syntax"><pre class="show"><code>if __name__ == &quot;__main__&quot;:
+    print(area(2, 3))</code></pre><dl><div><dt><code>__name__</code></dt><dd>A variable that every module has. It holds the name of the module.</dd></div><div><dt><code>&quot;__main__&quot;</code></dt><dd>That’s the name of the file you started. For an imported file, it’s something like <code class="short">&quot;shapes&quot;</code>.</dd></div></dl></div>
+<p>So this block runs when you start the file itself, and not when another file imports it. It’s the place for a demonstration, or for the start of the program.</p>
+<h3 id="where-does-python-look">Where does Python look?</h3>
+<p>When you write <code class="short">import shapes</code>, Python looks in these places, in this order. The first <code class="short">shapes</code> it finds, wins:</p>
+<ol><li>the modules you’ve already imported in this run, and the ones built into Python</li><li>the folder of the program you started</li><li>the standard library</li><li>the packages you’ve installed</li></ol>
+<p>The list of folders is in <code class="short">sys.path</code>.</p>
+<h2 id="examples">Examples</h2>
+<p>These two files are in the folder of every code box on this page:</p>
+<figure class="still"><figcaption>A module with two functions<span class="mark name">shapes.py</span></figcaption><pre class="show"><code>&quot;&quot;&quot;Sizes of simple shapes.&quot;&quot;&quot;
+
+PI = 3.14159
+
+def area(width, height):
+    &quot;&quot;&quot;Area of a rectangle.&quot;&quot;&quot;
+    return width * height
+
+def circle(radius):
+    &quot;&quot;&quot;Area of a circle.&quot;&quot;&quot;
+    return PI * radius ** 2
+
+if __name__ == &quot;__main__&quot;:
+    print(&quot;A small test:&quot;, area(2, 3))</code></pre></figure><p class="note">The code on this page finds this file in its folder. Every run starts with a fresh copy.</p>
+<figure class="still"><figcaption>A module that prints something<span class="mark name">greet.py</span></figcaption><pre class="show"><code>print(&quot;greet.py is running&quot;)
+
+def hello(name):
+    return f&quot;Hello, {name}&quot;
+
+if __name__ == &quot;__main__&quot;:
+    print(&quot;A test:&quot;, hello(&quot;test&quot;))</code></pre></figure>
+<h3 id="use-your-own-module">Use your own module</h3>
+<figure class="code" id="code-1" data-typed=""><figcaption>As if it came with Python</figcaption><div class="editor"><div class="layers"><pre aria-hidden="true"><code>import shapes
+
+print(shapes.area(4, 5))
+print(round(shapes.circle(2), 2))
+print(shapes.PI)
+print(shapes.__doc__)
+</code></pre><textarea rows="6" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code: As if it came with Python" aria-describedby="editor-help">
+import shapes
+
+print(shapes.area(4, 5))
+print(round(shapes.circle(2), 2))
+print(shapes.PI)
+print(shapes.__doc__)</textarea></div></div><div class="actions"><button type="button" class="run">Run</button><button type="button" class="plain reset" hidden>Undo my changes</button><span class="state" role="status"></span></div><div class="paper"><p>Output</p><pre tabindex="0" aria-label="Output">20
+12.57
+3.14159
+Sizes of simple shapes.</pre></div></figure>
+<p>“A small test” isn’t printed, because <code class="short">shapes.py</code> wasn’t the file that was started. Start it yourself, and it is:</p>
+<figure class="terminal"><figcaption>Start the module itself</figcaption><pre tabindex="0" aria-label="Start the module itself"><span class="prompt">$ </span><kbd>python shapes.py</kbd>
+<samp>A small test: 6</samp></pre></figure>
+<h3 id="importing-runs-the-file-once">Importing runs the file once</h3>
+<figure class="code" id="code-2" data-typed=""><figcaption>The second time, it’s already there</figcaption><div class="editor"><div class="layers"><pre aria-hidden="true"><code>import greet
+import greet
+
+print(greet.hello(&quot;Ana&quot;))
+print(greet.__name__, __name__)
+</code></pre><textarea rows="5" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code: The second time, it&#x27;s already there" aria-describedby="editor-help">
+import greet
+import greet
+
+print(greet.hello(&quot;Ana&quot;))
+print(greet.__name__, __name__)</textarea></div></div><div class="actions"><button type="button" class="run">Run</button><button type="button" class="plain reset" hidden>Undo my changes</button><span class="state" role="status"></span></div><div class="paper"><p>Output</p><pre tabindex="0" aria-label="Output">greet.py is running
+Hello, Ana
+greet __main__</pre></div></figure>
+<p>Python runs all the code of a module at the first <code class="short">import</code>. After that, it uses the same module again. So a module should only <em>make</em> things: functions, classes, constants. Anything it prints or asks at the top would bother everyone who imports it.</p>
+<h3 id="see-what-s-in-a-module">See what’s in a module</h3>
+<figure class="code" id="code-3" data-typed=""><figcaption>Look inside</figcaption><div class="editor"><div class="layers"><pre aria-hidden="true"><code>import shapes
+
+names = [name for name in dir(shapes) if not name.startswith(&quot;_&quot;)]
+print(names)
+print(shapes.area.__doc__)
+</code></pre><textarea rows="5" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code: Look inside" aria-describedby="editor-help">
+import shapes
+
+names = [name for name in dir(shapes) if not name.startswith(&quot;_&quot;)]
+print(names)
+print(shapes.area.__doc__)</textarea></div></div><div class="actions"><button type="button" class="run">Run</button><button type="button" class="plain reset" hidden>Undo my changes</button><span class="state" role="status"></span></div><div class="paper"><p>Output</p><pre tabindex="0" aria-label="Output">[&#x27;PI&#x27;, &#x27;area&#x27;, &#x27;circle&#x27;]
+Area of a rectangle.</pre></div></figure>
+<p><code class="short">help(shapes)</code> shows all the explanations together. That’s what the text in triple quotes is for.</p>
+<h3 id="a-realistic-one-split-a-program-in-two">A realistic one: split a program in two</h3>
+<p>First, the part that calculates. It knows nothing about files or the screen:</p>
+<figure class="still"><figcaption>The part that calculates<span class="mark name">bill.py</span></figcaption><pre class="show"><code>&quot;&quot;&quot;Split a restaurant bill.&quot;&quot;&quot;
+
+def per_person(total, people, tip=0.1):
+    if people &lt; 1:
+        raise ValueError(f&quot;people must be 1 or more, not {people}&quot;)
+    return round(total * (1 + tip) / people, 2)</code></pre></figure>
+<p>Then the part that talks to the user:</p>
+<figure class="code" id="code-4" data-typed=""><figcaption>The part that talks</figcaption><div class="editor"><div class="layers"><pre aria-hidden="true"><code>import bill
+
+def main():
+    for total, people in [(84.0, 4), (50.0, 0)]:
+        try:
+            print(f&quot;{people} people pay {bill.per_person(total, people)} each&quot;)
+        except ValueError as problem:
+            print(&quot;Can&#x27;t do that:&quot;, problem)
+
+if __name__ == &quot;__main__&quot;:
+    main()
+</code></pre><textarea rows="11" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code: The part that talks" aria-describedby="editor-help">
+import bill
+
+def main():
+    for total, people in [(84.0, 4), (50.0, 0)]:
+        try:
+            print(f&quot;{people} people pay {bill.per_person(total, people)} each&quot;)
+        except ValueError as problem:
+            print(&quot;Can&#x27;t do that:&quot;, problem)
+
+if __name__ == &quot;__main__&quot;:
+    main()</textarea></div></div><div class="actions"><button type="button" class="run">Run</button><button type="button" class="plain reset" hidden>Undo my changes</button><span class="state" role="status"></span></div><div class="paper"><p>Output</p><pre tabindex="0" aria-label="Output">4 people pay 23.1 each
+Can&#x27;t do that: people must be 1 or more, not 0</pre></div></figure>
+<p>Now you can use <code class="short">per_person</code> in a website or an app too, without changing it. And you can test it without typing answers all the time.</p>
+<p class="try"><strong>Try this:</strong> import only <code class="short">per_person</code> from <code class="short">bill</code>, and change the code so that it still works.</p>
+<h2 id="common-mistakes">Common mistakes</h2>
+<h3 id="a-file-with-the-name-of-a-module-you-need">A file with the name of a module you need</h3>
+<figure class="still"><figcaption>A file with an unlucky name<span class="mark name">random.py</span></figcaption><pre class="show"><code>number = 4</code></pre></figure>
+<figure class="code" id="code-5" data-typed=""><figcaption>The wrong random<span class="mark wrong">Has a bug</span></figcaption><div class="editor"><div class="layers"><pre aria-hidden="true"><code>import random
+
+print(random.randint(1, 6))
+</code></pre><textarea rows="3" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code: The wrong random" aria-describedby="editor-help">
+import random
+
+print(random.randint(1, 6))</textarea></div></div><div class="actions"><button type="button" class="run">Run</button><button type="button" class="plain reset" hidden>Undo my changes</button><span class="state" role="status"></span></div><div class="paper"><p>Output</p><pre tabindex="0" aria-label="Output"><span class="error">Traceback (most recent call last):
+  File &quot;main.py&quot;, line 3, in &lt;module&gt;
+    print(random.randint(1, 6))
+          ^^^^^^^^^^^^^^
+AttributeError: module &#x27;random&#x27; has no attribute &#x27;randint&#x27;</span></pre></div></figure>
+<p>Your own folder comes before the standard library. So <code class="short">import random</code> finds <em>your</em> <code class="short">random.py</code>. In a terminal, Python 3.14 adds a hint to this error: consider renaming your file. Do that, and choose something such as <code class="short">dice.py</code>. The names <code class="short">random</code>, <code class="short">email</code>, <code class="short">code</code>, <code class="short">test</code> and <code class="short">calendar</code> are often used by accident.</p>
+<h3 id="the-name-of-the-file-instead-of-the-module">The name of the file instead of the module</h3>
+<figure class="code" id="code-6" data-typed=""><figcaption>Without .py<span class="mark wrong">Has a bug</span></figcaption><div class="editor"><div class="layers"><pre aria-hidden="true"><code>import shapes.py
+</code></pre><textarea rows="1" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code: Without .py" aria-describedby="editor-help">
+import shapes.py</textarea></div></div><div class="actions"><button type="button" class="run">Run</button><button type="button" class="plain reset" hidden>Undo my changes</button><span class="state" role="status"></span></div><div class="paper"><p>Output</p><pre tabindex="0" aria-label="Output"><span class="error">Traceback (most recent call last):
+  File &quot;main.py&quot;, line 1, in &lt;module&gt;
+    import shapes.py
+ModuleNotFoundError: No module named &#x27;shapes.py&#x27;; &#x27;shapes&#x27; is not a package</span></pre></div></figure>
+<p>Write <code class="short">import shapes</code>. A dot in an <code class="short">import</code> means something else, as you’ll see in <a href="../lessons/packages.html">the next lesson</a>.</p>
+<h3 id="a-function-that-isn-t-there-without-the-module-name">A function that isn’t there without the module name</h3>
+<figure class="code" id="code-7" data-typed=""><figcaption>Where’s area?<span class="mark wrong">Has a bug</span></figcaption><div class="editor"><div class="layers"><pre aria-hidden="true"><code>import shapes
+
+print(area(2, 3))
+</code></pre><textarea rows="3" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code: Where&#x27;s area?" aria-describedby="editor-help">
+import shapes
+
+print(area(2, 3))</textarea></div></div><div class="actions"><button type="button" class="run">Run</button><button type="button" class="plain reset" hidden>Undo my changes</button><span class="state" role="status"></span></div><div class="paper"><p>Output</p><pre tabindex="0" aria-label="Output"><span class="error">Traceback (most recent call last):
+  File &quot;main.py&quot;, line 3, in &lt;module&gt;
+    print(area(2, 3))
+          ^^^^
+NameError: name &#x27;area&#x27; is not defined</span></pre></div></figure>
+<p><code class="short">import shapes</code> gives you one name: <code class="short">shapes</code>. Write <code class="short">shapes.area(2, 3)</code>, or import <code class="short">area</code> by itself.</p>
+<h3 id="changing-the-module-while-the-prompt-is-open">Changing the module while the prompt is open</h3>
+<p>At the <code class="short">&gt;&gt;&gt;</code> prompt, a second <code class="short">import shapes</code> does nothing, even if you’ve changed the file. Close the prompt and start it again.</p>
+<h2 id="exercises">Exercises</h2>
+<section class="exercise" id="exercise-use-the-module" data-key="use-the-module"><h3>Exercise 1: Use the functions<span class="solved" hidden>Solved</span></h3><p>Use the module <code class="short">shapes</code> to calculate how much paint you need for a wall of 4 by 2.5 metres with a round window in it, with a radius of 0.5 metres. Store the area without the window in <code class="short">wall</code>, rounded to 2 decimals.</p><figure class="code" data-typed=""><div class="editor"><div class="layers"><pre aria-hidden="true"><code>import shapes
+
+wall = 0
+print(wall)
+</code></pre><textarea rows="4" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Your code: Use the functions" aria-describedby="editor-help">
+import shapes
+
+wall = 0
+print(wall)</textarea></div></div><div class="actions"><button type="button" class="check">Check my answer</button><button type="button" class="second run">Run</button><button type="button" class="plain reset" hidden>Start again</button><span class="state" role="status"></span></div><div class="paper" hidden><p>Output</p><pre tabindex="0" aria-label="Output"></pre></div><ul class="results" aria-live="polite" hidden></ul></figure><div class="help"><button type="button" class="plain hint">Show a hint</button><ol class="hints"><li hidden>The area of the rectangle, minus the area of the circle.</li><li hidden><code class="short">round(..., 2)</code></li></ol><details><summary>Show the solution</summary><pre class="show"><code>import shapes
+
+wall = round(shapes.area(4, 2.5) - shapes.circle(0.5), 2)
+print(wall)</code></pre></details></div><script type="application/json" class="tests">"# The wall is 9.21 square metres\nassert wall == 9.21, f\"I got {wall}.\"\n# The functions of the module did the work\nassert \"shapes.area\" in _source.replace(\"sh.area\", \"shapes.area\") or \"from shapes import\" in _source, \"Use the functions from shapes.py.\""</script></section>
+<section class="exercise" id="exercise-own-module" data-key="own-module"><h3>Exercise 2: Make a module that behaves<span class="solved" hidden>Solved</span></h3><p>Your code is used in two ways here: started as a program, and imported by another file. Change it so that the test line is only printed when it’s started. Nothing should be printed when it’s imported.</p><figure class="code" data-typed=""><div class="editor"><div class="layers"><pre aria-hidden="true"><code>def fahrenheit(celsius):
+    return celsius * 9 / 5 + 32
+
+print(&quot;Test:&quot;, fahrenheit(100))
+</code></pre><textarea rows="4" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Your code: Make a module that behaves" aria-describedby="editor-help">
+def fahrenheit(celsius):
+    return celsius * 9 / 5 + 32
+
+print(&quot;Test:&quot;, fahrenheit(100))</textarea></div></div><div class="actions"><button type="button" class="check">Check my answer</button><button type="button" class="second run">Run</button><button type="button" class="plain reset" hidden>Start again</button><span class="state" role="status"></span></div><div class="paper" hidden><p>Output</p><pre tabindex="0" aria-label="Output"></pre></div><ul class="results" aria-live="polite" hidden></ul></figure><div class="help"><button type="button" class="plain hint">Show a hint</button><ol class="hints"><li hidden>Which variable tells you whether this file was started or imported?</li><li hidden><code>if __name__ == &quot;__main__&quot;:</code></li></ol><details><summary>Show the solution</summary><pre class="show"><code>def fahrenheit(celsius):
+    return celsius * 9 / 5 + 32
+
+if __name__ == &quot;__main__&quot;:
+    print(&quot;Test:&quot;, fahrenheit(100))</code></pre></details></div><script type="application/json" class="tests">"# Started as a program, it prints the test\nassert _output.strip() == \"Test: 212.0\", f\"It printed {_output.strip()!r}.\"\n# Imported, it prints nothing\nimport contextlib as _c, io as _io, pathlib as _p\n_p.Path(\"temperature.py\").write_text(_source, encoding=\"utf-8\")\n_screen = _io.StringIO()\nwith _c.redirect_stdout(_screen):\n    import temperature as _module\nassert _screen.getvalue() == \"\", f\"When it's imported, it prints {_screen.getvalue().strip()!r}.\"\nassert _module.fahrenheit(0) == 32, \"The function should still work after importing.\""</script></section>
+<section class="exercise" id="exercise-write-module" data-key="write-module"><h3>Exercise 3: Write the module yourself<span class="solved" hidden>Solved</span></h3><p>Let your program write the file <code class="short">counter.py</code>, with one function in it: <code class="short">count_vowels(text)</code>, which counts the letters a, e, i, o and u, also as capitals. Then import it and use it.</p>
+<p>It’s unusual for a program to write its own module, but in this box it’s the only way to make a second file.</p><figure class="code" data-typed=""><div class="editor"><div class="layers"><pre aria-hidden="true"><code>from pathlib import Path
+
+Path(&quot;counter.py&quot;).write_text(&#x27;&#x27;&#x27;
+def count_vowels(text):
+    return 0
+&#x27;&#x27;&#x27;, encoding=&quot;utf-8&quot;)
+
+import counter
+print(counter.count_vowels(&quot;Umbrella&quot;))
+</code></pre><textarea rows="9" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Your code: Write the module yourself" aria-describedby="editor-help">
+from pathlib import Path
+
+Path(&quot;counter.py&quot;).write_text(&#x27;&#x27;&#x27;
+def count_vowels(text):
+    return 0
+&#x27;&#x27;&#x27;, encoding=&quot;utf-8&quot;)
+
+import counter
+print(counter.count_vowels(&quot;Umbrella&quot;))</textarea></div></div><div class="actions"><button type="button" class="check">Check my answer</button><button type="button" class="second run">Run</button><button type="button" class="plain reset" hidden>Start again</button><span class="state" role="status"></span></div><div class="paper" hidden><p>Output</p><pre tabindex="0" aria-label="Output"></pre></div><ul class="results" aria-live="polite" hidden></ul></figure><div class="help"><button type="button" class="plain hint">Show a hint</button><ol class="hints"><li hidden>Change the function between the triple quotes.</li><li hidden><code>sum(1 for letter in text.lower() if letter in &quot;aeiou&quot;)</code></li></ol><details><summary>Show the solution</summary><pre class="show"><code>from pathlib import Path
+
+Path(&quot;counter.py&quot;).write_text(&#x27;&#x27;&#x27;
+def count_vowels(text):
+    return sum(1 for letter in text.lower() if letter in &quot;aeiou&quot;)
+&#x27;&#x27;&#x27;, encoding=&quot;utf-8&quot;)
+
+import counter
+print(counter.count_vowels(&quot;Umbrella&quot;))</code></pre></details></div><script type="application/json" class="tests">"# Umbrella has three\nassert counter.count_vowels(\"Umbrella\") == 3, f\"I got {counter.count_vowels('Umbrella')}.\"\n# It works for other words\nassert counter.count_vowels(\"sky\") == 0 and counter.count_vowels(\"AEIOU\") == 5"</script></section>
+<h2 id="quiz">Quiz</h2>
+<div class="quiz"><ol><li class="question"><p>The file <code class="short">tools.py</code> has a function <code class="short">clean</code>. After <code class="short">import tools</code>, how do you call it?</p><ul class="answers"><li><button type="button" class="answer"><code class="short">clean(text)</code></button><p class="why" hidden>That name isn’t there, only <code class="short">tools</code> is.</p></li><li><button type="button" class="answer" data-right><code class="short">tools.clean(text)</code></button><p class="why" hidden>The module name comes first.</p></li><li><button type="button" class="answer"><code class="short">tools.py.clean(text)</code></button><p class="why" hidden>The extension is never part of it.</p></li></ul></li><li class="question"><p>When does the code under <code>if __name__ == &quot;__main__&quot;:</code> run?</p><ul class="answers"><li><button type="button" class="answer">Every time the module is imported</button><p class="why" hidden>Then <code class="short">__name__</code> is the name of the module.</p></li><li><button type="button" class="answer" data-right>Only if this file is the one you started</button><p class="why" hidden>Then its name is <code class="short">&quot;__main__&quot;</code>.</p></li><li><button type="button" class="answer">Only if there’s a function called <code class="short">main</code></button><p class="why" hidden>That’s a habit, not a rule.</p></li></ul></li><li class="question"><p>You have a file <code class="short">email.py</code>, and now a program that uses Python’s module <code class="short">email</code> breaks. Why?</p><ul class="answers"><li><button type="button" class="answer">A file can’t be called <code class="short">email</code></button><p class="why" hidden>It can, but it’s asking for trouble.</p></li><li><button type="button" class="answer" data-right>Python finds your file first</button><p class="why" hidden>The folder of the program comes before the standard library.</p></li><li><button type="button" class="answer">You have to import it twice</button><p class="why" hidden>The second import would find the same file.</p></li></ul></li></ol><p class="score" role="status"></p></div>
+<script type="application/json" class="given">{"shapes.py": "\"\"\"Sizes of simple shapes.\"\"\"\n\nPI = 3.14159\n\ndef area(width, height):\n    \"\"\"Area of a rectangle.\"\"\"\n    return width * height\n\ndef circle(radius):\n    \"\"\"Area of a circle.\"\"\"\n    return PI * radius ** 2\n\nif __name__ == \"__main__\":\n    print(\"A small test:\", area(2, 3))\n", "greet.py": "print(\"greet.py is running\")\n\ndef hello(name):\n    return f\"Hello, {name}\"\n\nif __name__ == \"__main__\":\n    print(\"A test:\", hello(\"test\"))\n", "bill.py": "\"\"\"Split a restaurant bill.\"\"\"\n\ndef per_person(total, people, tip=0.1):\n    if people < 1:\n        raise ValueError(f\"people must be 1 or more, not {people}\")\n    return round(total * (1 + tip) / people, 2)\n", "random.py": "number = 4\n"}</script>
+<h2 id="related">Related pages</h2><ul class="entry">
+<li><a href="../lessons/input-and-converting-types.html">Input and converting types</a><span>Ask the user for a value, and turn text into numbers and numbers into text.</span></li>
+<li><a href="../lessons/breaking-a-problem-into-functions.html">Breaking a problem into functions</a><span>Go from a big, vague task to a few small functions that you can build and test one by one.</span></li>
+<li><a href="../lessons/packages.html">Packages</a><span>Put modules that belong together in a folder, and import them with dots.</span></li>
+<li><a href="../lessons/laying-out-a-project.html">Laying out a project</a><span>Put the files where other people, and tools, expect them.</span></li>
+<li><a href="../lessons/testing-with-pytest.html">Testing with pytest</a><span>Let the computer check, again and again, that your program still works.</span></li>
+</ul>
+<h2 id="sources">Sources</h2><p>The explanations, examples and exercises here were written for this site. These are the books and pages they draw on, and all are free to read online.</p><ul>
+<li><a href="https://docs.python.org/3/tutorial/modules.html">Python documentation</a> by Python Software Foundation: tutorial, chapter 6, Modules</li>
+<li><a href="https://docs.python-guide.org/writing/structure/">The Hitchhiker&#x27;s Guide to Python</a> by Kenneth Reitz and others: Structuring Your Project, Modules</li>
+</ul>
+<div class="ending"><p id="finished" role="status"></p><button type="button" id="finish">Mark this lesson as finished</button>
+<nav class="pager" aria-label="Lessons"><a href="../lessons/json-data.html">Previous: JSON data</a><a href="../lessons/packages.html">Next: Packages</a></nav></div>
+</main>
+</div>
+<p id="editor-help" hidden>Press Control and Enter to run. To leave the code box, press Escape and then Tab.</p>
+<dialog id="search" aria-label="Search">
+<form><label for="search-field">Search the site<input id="search-field" type="search" autocomplete="off"></label><button type="button" class="plain" id="search-close">Close</button></form>
+<p id="search-note" role="status"></p><ul id="search-results"></ul>
+</dialog>
+</body>
+</html>
